@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createDb, migrate } from '@/db/client';
 import { seed } from '@/db/seed';
 import { getPlate, publicUrl } from '@/plate/getPlate';
+import { loadTypefaces } from '@/content/load';
 
 async function dbWith(files: Record<string, string>) {
   const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
@@ -22,7 +23,7 @@ describe('getPlate', () => {
     const p = (await getPlate(await dbWith({ 'f.yaml': fraunces }), 'fraunces'))!;
     expect(p.measured.axes.length).toBe(4);
     expect(p.fontUrl).toBe('/fonts/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf');
-    expect(p.credits.foundry).toBeNull();
+    expect(p.credits.foundry).toEqual(loadTypefaces().find(t => t.slug === 'fraunces')!.foundry);
   });
   it('drops pairings that point at missing typefaces', async () => {
     const y = fraunces + 'pairings:\n  - { slug: ghost, reason: none }\n';
