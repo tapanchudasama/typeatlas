@@ -21,7 +21,7 @@
 .specRow { border-top: 1px solid var(--ink); padding: 8px 0 18px; }
 .specRow:first-child { border-top: 0; padding-top: 0; }
 .caption { display: flex; gap: 32px; color: var(--ink-2); }
-.specWord { font-size: clamp(56px, 14vw, 210px); line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; outline-offset: 4px; }
+.specWord { font-size: clamp(56px, 14vw, 210px); line-height: 1.3; padding-bottom: .08em; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .chars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .chars h3 { font: 400 32px var(--display); font-variation-settings: 'opsz' 72; }
@@ -46,3 +46,6 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .links { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; font: 12px var(--mono); text-transform: uppercase; }
 .links a { color: var(--paper); text-decoration-color: var(--vermilion); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 @media (max-width: 800px) { .block { grid-template-columns: minmax(0, 1fr); } .platenav > span { display: none; } }
+/* Editable specimen lines: the caret shows focus; the caption darkens instead of a focus box. */
+.specWord:focus-visible { outline: none; }
+.specRow:focus-within .caption { color: var(--ink); }
