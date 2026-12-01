@@ -19,5 +19,10 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
 }
 
 if (process.argv[1]?.endsWith('seed.ts')) {
-  (async () => { const db = createDb(); await migrate(db); console.log(`seeded ${await seed(db)} typeface(s)`); })();
+  (async () => {
+    const db = createDb();
+    await migrate(db);
+    console.log(`seeded ${await seed(db)} typeface(s)`);
+    await db.$client.close(); // an open PGlite handle keeps Node alive
+  })();
 }
