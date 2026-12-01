@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300..700&family=Schibsted+Grotesk:wght@400..900&family=Hanken+Grotesk:wght@100..900&family=Familjen+Grotesk:wght@400..700&family=Instrument+Serif&display=swap');
+
+:root {
+  --paper: #EFE8DA;
+  --paper-2: #E6DDCB;
+  --ink: #15130F;
+  --ink-2: #4A453C;
+  --rule: #15130F;
+  --terracotta: #B4532A;
+  --terracotta-field: #A3471F;
+  --olive: #6B6B3A;
+  --cobalt: #2340A8;
+  --vermilion: #E0412B;
+  --display: 'Fraunces', serif;
+  --ui: 'Inter Tight', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --m: 24px; /* outer margin */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; line-height: 1.4; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; text-transform: uppercase; }
+.rule { border-top: 1px solid var(--rule); }
+
+/* masthead */
+.mast { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 24px; padding: 12px var(--m); background: var(--paper); border-bottom: 1px solid var(--rule); }
+.mast .logo { font-family: var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 1; font-weight: 600; font-size: 24px; letter-spacing: -.02em; }
+.mast .logo sup { font-family: var(--mono); font-size: 9px; font-weight: 400; margin-left: 4px; vertical-align: super; }
+.mast nav { display: flex; gap: 28px; font-weight: 500; }
+.mast nav a.on { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; }
+.mast .search { font-family: var(--mono); font-size: 12px; border-bottom: 1px solid var(--ink); padding: 4px 0; width: 280px; color: var(--ink-2); display: flex; justify-content: space-between; }
+.mast .search kbd { border: 1px solid var(--ink); padding: 0 5px; font-family: var(--mono); font-size: 10px; }
+
+.stamp { position: fixed; right: 16px; bottom: 16px; z-index: 50; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 10px; padding: 6px 10px; letter-spacing: .05em; }
+
+.placeholder-img { background: repeating-linear-gradient(135deg, var(--paper-2) 0 10px, #DED3BE 10px 20px); display: flex; align-items: flex-end; padding: 10px; font-family: var(--mono); font-size: 10px; color: var(--ink-2); text-transform: uppercase; }

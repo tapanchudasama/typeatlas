@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeatlas — Plate 014: Fraunces (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  :root { --field: var(--olive); }
+  .platenav { position: sticky; top: 49px; z-index: 9; display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 10px var(--m); background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .platenav .sec { display: flex; gap: 22px; font-size: 13px; }
+  .platenav .sec a.on { font-weight: 600; }
+  .platenav .getit { font-family: var(--mono); font-size: 11px; text-transform: uppercase; border: 1px solid var(--ink); padding: 6px 12px; }
+
+  .hero { background: var(--field); color: var(--paper); padding: 24px var(--m) 0; min-height: 820px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-bottom: 1px solid var(--ink); }
+  .hero-top { display: grid; grid-template-columns: 220px 1fr 1fr 1fr 1fr; gap: 24px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid rgba(239,232,218,.4); padding-bottom: 14px; }
+  .hero-top span { opacity: .7; display: block; margin-bottom: 4px; }
+  .hero h1 { font-family: var(--display); font-size: 430px; line-height: .78; letter-spacing: -.05em; font-weight: 700; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; margin-bottom: -40px; animation: breathe 9s ease-in-out infinite alternate; }
+  @keyframes breathe { from { font-weight: 200; } to { font-weight: 900; } }
+  @media (prefers-reduced-motion: reduce) { .hero h1 { animation: none; } }
+  .hero .readout { font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: flex; gap: 24px; padding: 8px 0 16px; }
+
+  section.block { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 32px var(--m); border-bottom: 1px solid var(--ink); }
+  section.block > h2 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; font-weight: 500; }
+
+  .story p { font-family: var(--display); font-variation-settings: 'opsz' 18; font-size: 24px; line-height: 1.45; max-width: 68ch; }
+  .story p + p { margin-top: 14px; }
+  .story .src { font-family: var(--mono); font-size: 10px; vertical-align: super; color: var(--terracotta); }
+  .story .missing { background: var(--paper-2); padding: 0 6px; font-family: var(--mono); font-size: 13px; }
+
+  .specrow { border-top: 1px solid var(--ink); padding: 8px 0 18px; }
+  .specrow:first-child { border-top: 0; padding-top: 0; }
+  .specrow .cap { font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: grid; grid-template-columns: 200px 90px 90px 90px 1fr; color: var(--ink-2); }
+  .specrow .w { font-family: var(--display); font-size: 210px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; outline: none; }
+
+  .tester { background: var(--paper-2); border: 1px solid var(--ink); }
+  .tester .bar { display: flex; flex-wrap: wrap; gap: 22px; padding: 12px 16px; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 11px; text-transform: uppercase; align-items: center; }
+  .tester label { display: flex; gap: 8px; align-items: center; }
+  .tester input[type=range] { width: 110px; accent-color: var(--ink); }
+  .tester output { min-width: 34px; display: inline-block; }
+  .tester .txt { font-family: var(--display); font-size: 96px; line-height: 1.05; padding: 24px 16px 32px; outline: none; }
+  .tester .note { font-family: var(--mono); font-size: 10px; color: var(--ink-2); padding: 0 16px 12px; text-transform: uppercase; }
+
+  .chars { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .chars h3 { font-family: var(--display); font-weight: 400; font-size: 32px; font-variation-settings: 'opsz' 72; margin-bottom: 4px; }
+  .chars .sub { font-family: var(--mono); font-size: 10px; color: var(--ink-2); text-transform: uppercase; margin-bottom: 12px; }
+  .chars table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .chars td { border-top: 1px solid var(--ink); padding: 8px 0; }
+  .chars td:first-child { font-family: var(--mono); font-size: 11px; text-transform: uppercase; width: 40%; }
+  .chars td a { border-bottom: 1px solid var(--ink); }
+  .tbd { color: var(--ink-2); font-family: var(--mono); font-size: 11px; }
+
+  details { border-top: 1px solid var(--ink); padding: 12px 0; }
+  details:last-child { border-bottom: 1px solid var(--ink); }
+  summary { cursor: pointer; font-family: var(--display); font-size: 26px; font-variation-settings: 'opsz' 48; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: '+'; font-family: var(--mono); }
+  details[open] summary::after { content: '−'; }
+  details .body { font-family: var(--mono); font-size: 12px; padding-top: 10px; display: grid; grid-template-columns: 200px 1fr; row-gap: 6px; text-transform: uppercase; }
+
+  .usage { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 100px; gap: 12px; }
+  .usage .t { display: flex; flex-direction: column; }
+  .usage .placeholder-img { flex: 1; }
+  .usage .meta { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding-top: 6px; line-height: 1.5; }
+
+  .rel { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rel h3 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+  .rel a { display: block; border-top: 1px solid var(--ink); padding: 10px 0; font-size: 44px; line-height: 1.1; }
+  .rel a small { display: block; font-family: var(--mono); font-size: 10px; text-transform: uppercase; color: var(--ink-2); margin-top: 4px; }
+
+  .get { background: var(--ink); color: var(--paper); }
+  .get .big { font-family: var(--display); font-size: 64px; font-weight: 300; line-height: 1; letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .get .links { display: flex; gap: 32px; margin-top: 24px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+  .get .links a { border-bottom: 1px solid var(--vermilion); color: var(--vermilion); padding-bottom: 3px; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="logo" href="home.html">Typeatlas<sup>v0</sup></a>
+  <nav><a class="on" href="#">Explore</a><a href="#">Stories</a><a href="playground.html">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas… <kbd>/</kbd></div>
+</header>
+<div class="platenav">
+  <span class="mono">Plate 014 — Fraunces</span>
+  <div class="sec"><a class="on" href="#story">Story</a><a href="#specimen">Specimen</a><a href="#test">Test</a><a href="#chars">Characteristics</a><a href="#specs">Specs</a><a href="#usage">Usage</a><a href="#related">Related</a></div>
+  <a class="getit" href="#get">Get it ↗</a>
+</div>
+
+<section class="hero">
+  <div class="hero-top">
+    <div><span>Plate</span>014</div>
+    <div><span>Designer</span>Source needed</div>
+    <div><span>Foundry</span>Source needed</div>
+    <div><span>Released</span>Source needed</div>
+    <div><span>Class</span>Old-style display serif</div>
+  </div>
+  <div>
+    <div class="readout"><span>Fraunces VF</span><span>wght 200 ↔ 900</span><span>opsz 144</span><span>SOFT 100</span><span>WONK 1</span><span>430px</span></div>
+    <h1>Fraunces</h1>
+  </div>
+</section>
+
+<section class="block story" id="story">
+  <h2>Story</h2>
+  <div>
+    <p>Placeholder history. In the real plate, every sentence of this section carries a source<span class="src">[1]</span>, and fields we can’t verify stay empty rather than guessed: <span class="missing">designer — source needed</span>.</p>
+    <p>A longer essay lives in Stories and is linked here. The plate keeps only what helps someone understand why the letters look the way they do.<span class="src">[2]</span></p>
+  </div>
+</section>
+
+<section class="block" id="specimen">
+  <h2>Specimen<br><br><span style="color:var(--ink-2)">Click any word to type</span></h2>
+  <div>
+    <div class="specrow"><div class="cap"><span>Fraunces Thin</span><span>wght 100</span><span>210px</span><span>0.000</span><span>opsz 144</span></div><div class="w" contenteditable style="font-weight:100; font-variation-settings:'opsz' 144">Quixotic</div></div>
+    <div class="specrow"><div class="cap"><span>Fraunces Regular</span><span>wght 400</span><span>210px</span><span>−0.030</span><span>opsz 144 · WONK 1</span></div><div class="w" contenteditable style="font-weight:400; font-variation-settings:'opsz' 144, 'WONK' 1">Handgloves</div></div>
+    <div class="specrow"><div class="cap"><span>Fraunces Black Soft</span><span>wght 900</span><span>210px</span><span>−0.030</span><span>opsz 144 · SOFT 100</span></div><div class="w" contenteditable style="font-weight:900; font-variation-settings:'opsz' 144, 'SOFT' 100">Bramble</div></div>
+    <div class="specrow"><div class="cap"><span>Fraunces Text</span><span>wght 400</span><span>210px</span><span>0.000</span><span>opsz 9</span></div><div class="w" contenteditable style="font-weight:400; font-variation-settings:'opsz' 9">Rag &amp; bone</div></div>
+  </div>
+</section>
+
+<section class="block" id="test">
+  <h2>Test</h2>
+  <div class="tester">
+    <div class="bar">
+      <label>Size <input id="sz" type="range" min="12" max="240" value="96"><output id="szo">96</output></label>
+      <label>Leading <input id="ld" type="range" min="80" max="200" value="105"><output id="ldo">1.05</output></label>
+      <label>Track <input id="tr" type="range" min="-80" max="100" value="0"><output id="tro">0</output></label>
+      <label>wght <input id="wg" type="range" min="100" max="900" value="400"><output id="wgo">400</output></label>
+      <label>opsz <input id="op" type="range" min="9" max="144" value="72"><output id="opo">72</output></label>
+      <label>SOFT <input id="so" type="range" min="0" max="100" value="0"><output id="soo">0</output></label>
+      <label>WONK <input id="wo" type="range" min="0" max="1" value="0"><output id="woo">0</output></label>
+    </div>
+    <div id="tt" class="txt" contenteditable>The quick brown fox jumps over the lazy dog</div>
+    <div class="note">Axis sliders come from the font file (opsz 9–144 · wght 100–900 · SOFT 0–100 · WONK 0–1). Glyph inspector → Playground</div>
+  </div>
+</section>
+
+<section class="block" id="chars">
+  <h2>Characteristics</h2>
+  <div class="chars">
+    <div>
+      <h3>Measured</h3>
+      <div class="sub">Read from the font file</div>
+      <table>
+        <tr><td>Variable axes</td><td>opsz 9–144 · wght 100–900 · SOFT 0–100 · WONK 0–1</td></tr>
+        <tr><td>x-height ratio</td><td class="tbd">computed at ingest</td></tr>
+        <tr><td>Glyph count</td><td class="tbd">computed at ingest</td></tr>
+        <tr><td>Latin coverage</td><td class="tbd">computed at ingest</td></tr>
+        <tr><td>Monospace</td><td>No</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Tagged</h3>
+      <div class="sub">Editorial, controlled vocabulary · each links to the Index</div>
+      <table>
+        <tr><td>Class</td><td><a href="#">Old-style</a></td></tr>
+        <tr><td>a — storey</td><td class="tbd">awaiting review</td></tr>
+        <tr><td>g — storey</td><td class="tbd">awaiting review</td></tr>
+        <tr><td>Terminals</td><td class="tbd">awaiting review</td></tr>
+        <tr><td>Contrast</td><td class="tbd">awaiting review</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="specs">
+  <h2>Specs &amp; credits</h2>
+  <div>
+    <details open><summary>Credits</summary><div class="body"><span>Designer</span><span class="tbd">source needed</span><span>Foundry</span><span class="tbd">source needed</span></div></details>
+    <details><summary>Technical details</summary><div class="body"><span>Formats</span><span>WOFF2 (hosted)</span><span>Styles</span><span class="tbd">from family data</span></div></details>
+    <details><summary>Variable axes</summary><div class="body"><span>opsz</span><span>9–144</span><span>wght</span><span>100–900</span><span>SOFT</span><span>0–100</span><span>WONK</span><span>0–1</span></div></details>
+    <details><summary>Licence</summary><div class="body"><span>Licence</span><span>SIL Open Font License 1.1</span></div></details>
+  </div>
+</section>
+
+<section class="block" id="usage">
+  <h2>Usage<br><br><span style="color:var(--ink-2)">Verified only</span></h2>
+  <div class="usage">
+    <div class="t" style="grid-column: span 3; grid-row: span 4"><div class="placeholder-img">Usage photo — placeholder</div><div class="meta">Project · Studio · Photo credit<br>Artwork 20XX · Added 20XX · Source ↗</div></div>
+    <div class="t" style="grid-column: span 3; grid-row: span 2"><div class="placeholder-img">Usage photo</div><div class="meta">Project · Fraunces (headlines) + other face (body)</div></div>
+    <div class="t" style="grid-column: span 2; grid-row: span 2"><div class="placeholder-img">Usage photo</div><div class="meta">Project · Source ↗</div></div>
+    <div class="t" style="grid-column: span 1; grid-row: span 2"><div class="placeholder-img">Photo</div><div class="meta">Project</div></div>
+  </div>
+</section>
+
+<section class="block" id="related">
+  <h2>Related</h2>
+  <div class="rel">
+    <div><h3>Similar — computed from Characteristics</h3>
+      <a href="#" style="font-family:'Instrument Serif'">Instrument Serif<small>Shares: serif · display use</small></a>
+    </div>
+    <div><h3>Pairings — The Pairing Desk</h3>
+      <a href="#" style="font-family:'Space Grotesk'">Space Grotesk<small>Editor’s reason goes here, one line</small></a>
+      <a href="#" style="font-family:'Hanken Grotesk'">Hanken Grotesk<small>Editor’s reason goes here, one line</small></a>
+    </div>
+  </div>
+</section>
+
+<section class="block get" id="get">
+  <h2>Get it</h2>
+  <div>
+    <div class="big">Free under the SIL Open Font License.</div>
+    <div class="links"><a href="#">Source / Foundry ↗</a><a href="#">Licence text ↗</a><a href="playground.html">Open in Playground →</a></div>
+  </div>
+</section>
+<div class="stamp">MOCKUP · CONTENT &amp; IMAGERY ARE PLACEHOLDERS</div>
+
+<script>
+  const t = document.getElementById('tt');
+  const v = {};
+  const apply = () => {
+    t.style.fontSize = v.sz + 'px';
+    t.style.lineHeight = v.ld / 100;
+    t.style.letterSpacing = v.tr / 1000 + 'em';
+    t.style.fontWeight = v.wg;
+    t.style.fontVariationSettings = `'opsz' ${v.op}, 'SOFT' ${v.so}, 'WONK' ${v.wo}`;
+  };
+  ['sz','ld','tr','wg','op','so','wo'].forEach(id => {
+    const el = document.getElementById(id), out = document.getElementById(id + 'o');
+    v[id] = +el.value;
+    el.addEventListener('input', () => { v[id] = +el.value; out.textContent = id === 'ld' ? (v[id]/100).toFixed(2) : el.value; apply(); });
+  });
+  apply();
+</script>
+</body>
+</html>

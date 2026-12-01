@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeatlas — Terracotta field comparison (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .intro { padding: 28px var(--m); border-bottom: 1px solid var(--ink); display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  .intro h1 { font-family: var(--display); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .intro p { max-width: 70ch; font-size: 16px; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; }
+  .variant { color: var(--paper); min-height: 760px; display: grid; grid-template-rows: auto 1fr auto; border-right: 1px solid var(--ink); overflow: hidden; position: relative; }
+  .variant:last-child { border-right: 0; }
+  .head { padding: 18px var(--m); display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(239,232,218,.4); }
+  .head .name { font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+  .head .ratio { font-family: var(--mono); font-size: 12px; text-transform: uppercase; padding: 3px 8px; }
+  .pass { background: var(--paper); color: var(--ink); }
+  .fail { background: var(--ink); color: var(--paper); }
+  .body { display: grid; grid-template-columns: 220px 1fr; }
+  .meta { padding: 22px var(--m); display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgba(239,232,218,.35); }
+  .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .meta h2 { font-family: var(--display); font-weight: 300; font-size: 52px; line-height: .9; letter-spacing: -.03em; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; margin-top: 14px; }
+  .meta h2 em { font-style: normal; font-weight: 800; display: block; }
+  .meta dl { font-family: var(--mono); font-size: 11px; display: grid; grid-template-columns: 70px 1fr; row-gap: 7px; text-transform: uppercase; border-top: 1px solid rgba(239,232,218,.5); padding-top: 12px; }
+  .meta dt { opacity: .75; }
+  .stage { position: relative; display: flex; align-items: center; justify-content: center; }
+  .glyph { font-family: var(--display); font-size: 620px; line-height: 1; font-weight: 420; font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1; margin-top: -150px; }
+  .guide { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(239,232,218,.55); }
+  .guide span { position: absolute; right: 8px; top: -15px; font-family: var(--mono); font-size: 10px; text-transform: uppercase; }
+  .callout { position: absolute; font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .callout::before { content: ''; width: 50px; border-top: 1px solid var(--paper); }
+  .callout b { display: inline-flex; width: 18px; height: 18px; border: 1px solid var(--paper); border-radius: 50%; align-items: center; justify-content: center; font-weight: 500; font-size: 10px; }
+  .foot { padding: 14px var(--m); border-top: 1px solid rgba(239,232,218,.4); font-size: 14px; line-height: 1.45; display: grid; grid-template-columns: 26px 1fr; }
+  .foot b { font-family: var(--mono); font-size: 10px; font-weight: 500; padding-top: 3px; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
+  .sw { padding: 18px var(--m); border-right: 1px solid var(--ink); }
+  .sw:last-child { border-right: 0; }
+  .chip { height: 120px; display: flex; align-items: flex-end; padding: 10px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--paper); }
+  .sw p { font-family: var(--mono); font-size: 11px; text-transform: uppercase; margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="logo" href="home.html">Typeatlas<sup>v0</sup></a>
+  <nav><a class="on" href="#">Explore</a><a href="#">Stories</a><a href="playground.html">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas… <kbd>/</kbd></div>
+</header>
+
+<section class="intro">
+  <h1>Terracotta,<br>two ways</h1>
+  <p>The same Letter of the Week hero on both fields. The small paper-coloured captions (11px mono) need 4.5:1 contrast to pass WCAG AA. Left is the decided terracotta, right is the darker field variant. Large type and graphics could keep using the original.</p>
+</section>
+
+<section class="compare">
+  <div class="variant" style="background:#B4532A">
+    <div class="head"><span class="name">Current · #B4532A</span><span class="ratio fail">4.09 : 1 · fails AA</span></div>
+    <div class="body">
+      <div class="meta">
+        <div><div class="kicker">Letter of the Week · Plate 014</div><h2>The ear<br>of the <em>g</em></h2></div>
+        <dl><dt>Typeface</dt><dd>Fraunces</dd><dt>Class</dt><dd>Old-style display</dd><dt>Axes</dt><dd>opsz wght SOFT WONK</dd><dt>Licence</dt><dd>OFL — hosted</dd></dl>
+      </div>
+      <div class="stage">
+        <div class="glyph">g</div>
+        <div class="guide" style="top:150px"><span>x-height</span></div>
+        <div class="guide" style="top:390px"><span>baseline</span></div>
+        <div class="callout" style="top:170px; right:30px"><b>A</b> Ear</div>
+        <div class="callout" style="top:470px; left:20px; flex-direction:row-reverse"><b>D</b> Lower loop</div>
+      </div>
+    </div>
+    <div class="foot"><b>A</b>The ear: a small stroke off the upper bowl. Shapes the “voice” of a double-storey g.</div>
+  </div>
+
+  <div class="variant" style="background:#A3471F">
+    <div class="head"><span class="name">Darker field · #A3471F</span><span class="ratio pass">4.95 : 1 · passes AA</span></div>
+    <div class="body">
+      <div class="meta">
+        <div><div class="kicker">Letter of the Week · Plate 014</div><h2>The ear<br>of the <em>g</em></h2></div>
+        <dl><dt>Typeface</dt><dd>Fraunces</dd><dt>Class</dt><dd>Old-style display</dd><dt>Axes</dt><dd>opsz wght SOFT WONK</dd><dt>Licence</dt><dd>OFL — hosted</dd></dl>
+      </div>
+      <div class="stage">
+        <div class="glyph">g</div>
+        <div class="guide" style="top:150px"><span>x-height</span></div>
+        <div class="guide" style="top:390px"><span>baseline</span></div>
+        <div class="callout" style="top:170px; right:30px"><b>A</b> Ear</div>
+        <div class="callout" style="top:470px; left:20px; flex-direction:row-reverse"><b>D</b> Lower loop</div>
+      </div>
+    </div>
+    <div class="foot"><b>A</b>The ear: a small stroke off the upper bowl. Shapes the “voice” of a double-storey g.</div>
+  </div>
+</section>
+
+<section class="swatches">
+  <div class="sw"><div class="chip" style="background:#B4532A">Terracotta</div><p>#B4532A<br>Large type, graphics, lines</p></div>
+  <div class="sw"><div class="chip" style="background:#A3471F">Terracotta field</div><p>#A3471F<br>Plate hero backgrounds<br>4.95 : 1 on paper text</p></div>
+  <div class="sw"><div class="chip" style="background:#6B6B3A">Olive field</div><p>#6B6B3A<br>Plate hero backgrounds<br>4.55 : 1 on paper text</p></div>
+  <div class="sw"><div class="chip" style="background:#9E4524">Darker option</div><p>#9E4524<br>If more margin is wanted<br>5.17 : 1 on paper text</p></div>
+</section>
+<div class="stamp">MOCKUP · CONTRAST COMPARISON</div>
+</body>
+</html>

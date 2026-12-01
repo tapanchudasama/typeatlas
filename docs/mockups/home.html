@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeatlas — Home (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* Specimen of the week */
+  .sotw { background: var(--terracotta-field); color: var(--paper); display: grid; grid-template-columns: 340px 1fr 300px; min-height: 860px; border-bottom: 1px solid var(--ink); position: relative; overflow: hidden; }
+  .sotw .meta { padding: 28px var(--m); display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgba(239,232,218,.35); }
+  .sotw .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .sotw h1 { font-family: var(--display); font-weight: 300; font-size: 88px; line-height: .9; letter-spacing: -.03em; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; margin-top: 18px; }
+  .sotw h1 em { font-style: normal; font-weight: 800; display: block; }
+  .sotw dl { font-family: var(--mono); font-size: 11px; display: grid; grid-template-columns: 90px 1fr; row-gap: 8px; text-transform: uppercase; border-top: 1px solid rgba(239,232,218,.5); padding-top: 14px; }
+  .sotw dt { opacity: .7; }
+  .sotw .glyph-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+  .sotw .glyph { font-family: var(--display); font-size: 980px; line-height: 1; font-weight: 420; font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1; margin-top: -240px; color: var(--paper); }
+  .sotw .guides { position: absolute; inset: 0; pointer-events: none; }
+  .sotw .guide { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(239,232,218,.55); }
+  .sotw .guide span { position: absolute; right: 8px; top: -16px; font-family: var(--mono); font-size: 10px; text-transform: uppercase; }
+  .callout { position: absolute; font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+  .callout::before { content: ''; width: 70px; border-top: 1px solid var(--paper); }
+  .callout b { display: inline-flex; width: 18px; height: 18px; border: 1px solid var(--paper); border-radius: 50%; align-items: center; justify-content: center; font-weight: 500; font-size: 10px; }
+  .sotw .side { padding: 28px var(--m); border-left: 1px solid rgba(239,232,218,.35); display: flex; flex-direction: column; justify-content: space-between; }
+  .sotw .side ol { list-style: none; font-size: 14px; line-height: 1.45; }
+  .sotw .side li { padding: 10px 0; border-top: 1px solid rgba(239,232,218,.35); display: grid; grid-template-columns: 26px 1fr; }
+  .sotw .side li b { font-family: var(--mono); font-size: 10px; font-weight: 500; padding-top: 3px; }
+  .tryline { font-family: var(--display); font-size: 30px; font-variation-settings: 'opsz' 48; border-bottom: 1px solid var(--paper); padding: 6px 0; outline: none; }
+
+  /* Index strip */
+  .index { padding: 40px var(--m) 0; }
+  .index-head { display: grid; grid-template-columns: 340px 1fr; align-items: end; padding-bottom: 18px; }
+  .index-head h2 { font-family: var(--display); font-weight: 400; font-size: 56px; letter-spacing: -.02em; line-height: 1; font-variation-settings: 'opsz' 144; }
+  .facets { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink); }
+  .facet { padding: 10px 14px; border-right: 1px solid var(--ink); font-size: 13px; display: flex; flex-direction: column; gap: 4px; min-width: 150px; }
+  .facet:last-child { border-right: 0; }
+  .facet .mono { color: var(--ink-2); font-size: 10px; }
+  .facet .opts span { margin-right: 10px; }
+  .facet .opts .on { background: var(--ink); color: var(--paper); padding: 1px 6px; }
+  .results { border-top: 1px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 60px 1fr 380px; align-items: center; border-bottom: 1px solid var(--ink); padding: 8px 0; min-height: 120px; }
+  .row .no { font-family: var(--mono); font-size: 11px; }
+  .row .spec { font-size: 92px; line-height: 1; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
+  .row .info { font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+  .row .info span:nth-child(odd) { color: var(--ink-2); }
+
+  /* stories */
+  .stories { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--ink); margin-top: 64px; border-top: 1px solid var(--ink); }
+  .lead { padding: 28px var(--m) 40px; border-right: 1px solid var(--ink); }
+  .lead .byline { font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: flex; gap: 24px; margin-bottom: 18px; }
+  .lead h3 { font-family: var(--display); font-weight: 300; font-size: 84px; line-height: .95; letter-spacing: -.03em; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0; }
+  .lead h3 i { font-style: italic; font-weight: 300; }
+  .lead p { font-family: var(--display); font-variation-settings: 'opsz' 14; font-size: 20px; line-height: 1.45; max-width: 620px; margin-top: 22px; color: var(--ink-2); }
+  .series { padding: 28px var(--m); }
+  .series h4 { margin-bottom: 14px; }
+  .series a { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid var(--ink); padding: 14px 0; font-family: var(--display); font-size: 34px; font-variation-settings: 'opsz' 72; font-weight: 400; letter-spacing: -.01em; }
+  .series a .mono { align-self: center; }
+
+  /* wild */
+  .wild { padding: 40px var(--m); }
+  .wild-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 18px; }
+  .wild-head h2 { font-family: var(--display); font-weight: 400; font-size: 56px; letter-spacing: -.02em; line-height: 1; font-variation-settings: 'opsz' 144; }
+  .masonry { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 90px; gap: 12px; }
+  .tile { display: flex; flex-direction: column; }
+  .tile .placeholder-img { flex: 1; }
+  .tile .cap { font-family: var(--mono); font-size: 10px; text-transform: uppercase; padding-top: 6px; display: flex; justify-content: space-between; }
+
+  /* playground teaser */
+  .pg { background: var(--ink); color: var(--paper); padding: 40px var(--m); display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  .pg h2 { font-family: var(--display); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .pg .controls { display: flex; gap: 32px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; border-bottom: 1px solid #3a362e; padding-bottom: 14px; }
+  .pg .controls label { display: flex; align-items: center; gap: 10px; }
+  .pg input[type=range] { accent-color: var(--vermilion); width: 140px; }
+  .pg .sample { font-family: 'Space Grotesk'; font-size: 120px; line-height: 1; letter-spacing: -.03em; padding-top: 20px; outline: none; }
+  .pg .go { font-family: var(--mono); font-size: 12px; text-transform: uppercase; margin-top: 24px; display: inline-block; border-bottom: 1px solid var(--vermilion); color: var(--vermilion); }
+
+  /* atlas directory */
+  .atlas { padding: 40px var(--m) 80px; display: grid; grid-template-columns: 340px repeat(4, 1fr); gap: 24px; }
+  .atlas h2 { font-family: var(--display); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: -.02em; font-variation-settings: 'opsz' 144; }
+  .atlas ul { list-style: none; }
+  .atlas li { display: flex; justify-content: space-between; border-top: 1px solid var(--ink); padding: 7px 0; font-size: 14px; }
+  .atlas li .mono { color: var(--ink-2); }
+  .atlas .letter { font-family: var(--display); font-size: 40px; font-variation-settings: 'opsz' 144; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="logo" href="#">Typeatlas<sup>v0</sup></a>
+  <nav><a class="on" href="#">Explore</a><a href="#">Stories</a><a href="#">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas — typeface, designer, “single-storey a”… <kbd>/</kbd></div>
+</header>
+
+<section class="sotw">
+  <div class="meta">
+    <div>
+      <div class="kicker">Letter of the Week · Plate 014</div>
+      <h1>The ear<br>of the <em>g</em></h1>
+    </div>
+    <div>
+      <dl>
+        <dt>Typeface</dt><dd>Fraunces</dd>
+        <dt>Class</dt><dd>Old-style display serif</dd>
+        <dt>Axes</dt><dd>opsz · wght · SOFT · WONK</dd>
+        <dt>Licence</dt><dd>OFL — hosted</dd>
+      </dl>
+      <div style="margin-top:22px" class="kicker">Type to test ↓</div>
+      <div class="tryline" contenteditable>Wonky glyphs, soft corners</div>
+    </div>
+  </div>
+  <div class="glyph-stage">
+    <div class="glyph">g</div>
+    <div class="guides">
+      <div class="guide" style="top:226px"><span>x-height</span></div>
+      <div class="guide" style="top:604px"><span>baseline</span></div>
+      <div class="guide" style="top:820px"><span>descender</span></div>
+    </div>
+    <div class="callout" style="top:250px; right:64px;"><b>A</b> Ear</div>
+    <div class="callout" style="top:420px; left:40px; flex-direction:row-reverse"><b>B</b> Upper bowl</div>
+    <div class="callout" style="top:600px; right:40px;"><b>C</b> Link</div>
+    <div class="callout" style="top:740px; left:40px; flex-direction:row-reverse"><b>D</b> Lower loop</div>
+  </div>
+  <div class="side">
+    <ol>
+      <li><b>A</b>The ear: a small stroke off the upper bowl. Shapes the “voice” of a double-storey g.</li>
+      <li><b>B</b>Upper bowl: sits on the x-height, closed counter.</li>
+      <li><b>C</b>Link: joins the bowls, often the most expressive stroke.</li>
+      <li><b>D</b>Lower loop: open or closed, falls into the descender.</li>
+    </ol>
+    <a class="kicker" href="#" style="border-bottom:1px solid var(--paper); align-self:flex-start; padding-bottom:3px">Read: Anatomy of Type №3 →</a>
+  </div>
+</section>
+
+<section class="index">
+  <div class="index-head">
+    <h2>The Index</h2>
+    <div class="facets">
+      <div class="facet"><span class="mono">Class</span><span class="opts"><span class="on">grotesque</span><span>humanist</span><span>geometric</span></span></div>
+      <div class="facet"><span class="mono">a — storey</span><span class="opts"><span>single</span><span>double</span></span></div>
+      <div class="facet"><span class="mono">Terminals</span><span class="opts"><span>flat</span><span>rounded</span><span>angled</span></span></div>
+      <div class="facet"><span class="mono">Contrast</span><span class="opts"><span>low</span><span>mod</span><span>high</span></span></div>
+      <div class="facet"><span class="mono">Variable</span><span class="opts"><span>yes</span><span>no</span></span></div>
+      <div class="facet"><span class="mono">Monospace</span><span class="opts"><span>yes</span><span>no</span></span></div>
+    </div>
+  </div>
+  <div class="results">
+    <div class="row"><span class="no">P.021</span><span class="spec" style="font-family:'Space Grotesk'; font-weight:500">Space Grotesk</span><span class="info"><span>Class</span><span>Grotesque</span><span>Weights</span><span>300–700 var</span><span>Licence</span><span>OFL</span></span></div>
+    <div class="row"><span class="no">P.022</span><span class="spec" style="font-family:'Schibsted Grotesk'; font-weight:800">Schibsted Grotesk</span><span class="info"><span>Class</span><span>Grotesque</span><span>Weights</span><span>400–900 var</span><span>Licence</span><span>OFL</span></span></div>
+    <div class="row"><span class="no">P.023</span><span class="spec" style="font-family:'Hanken Grotesk'; font-weight:200">Hanken Grotesk</span><span class="info"><span>Class</span><span>Grotesque</span><span>Weights</span><span>100–900 var</span><span>Licence</span><span>OFL</span></span></div>
+    <div class="row"><span class="no">P.024</span><span class="spec" style="font-family:'Familjen Grotesk'; font-weight:600">Familjen Grotesk</span><span class="info"><span>Class</span><span>Grotesque</span><span>Weights</span><span>400–700 var</span><span>Licence</span><span>OFL</span></span></div>
+  </div>
+</section>
+
+<section class="stories">
+  <article class="lead">
+    <div class="byline"><span>Typeface Stories</span><span>Author TBC</span><span>12 min read</span></div>
+    <h3>Why grotesques <i>refuse</i> to be neutral</h3>
+    <p>Placeholder standfirst. A long-form Story would sit here, linking every Typeface, Designer and Foundry it mentions to their plates, with live specimens inside the text.</p>
+  </article>
+  <div class="series">
+    <h4 class="mono">Series</h4>
+    <a href="#">Anatomy of Type <span class="mono">№ 3</span></a>
+    <a href="#">Typeface Stories <span class="mono">№ 7</span></a>
+    <a href="#">Foundry Spotlight <span class="mono">№ 2</span></a>
+    <a href="#">The Pairing Desk <span class="mono">№ 5</span></a>
+    <a href="#">Type Experiments <span class="mono">№ 1</span></a>
+  </div>
+</section>
+
+<section class="wild">
+  <div class="wild-head"><h2>Type in the Wild</h2><span class="mono">Verified Usage only · credit · source · artwork date</span></div>
+  <div class="masonry">
+    <div class="tile" style="grid-column: span 5; grid-row: span 5"><div class="placeholder-img">Usage photo — placeholder</div><div class="cap"><span>Poster series · 6 images</span><span>Fraunces + Space Grotesk</span></div></div>
+    <div class="tile" style="grid-column: span 3; grid-row: span 3"><div class="placeholder-img">Usage photo</div><div class="cap"><span>Packaging</span><span>Hanken Grotesk</span></div></div>
+    <div class="tile" style="grid-column: span 4; grid-row: span 2"><div class="placeholder-img">Usage photo</div><div class="cap"><span>Website</span><span>Schibsted Grotesk</span></div></div>
+    <div class="tile" style="grid-column: span 4; grid-row: span 3"><div class="placeholder-img">Usage photo</div><div class="cap"><span>Signage · 3 images</span><span>Familjen Grotesk</span></div></div>
+    <div class="tile" style="grid-column: span 3; grid-row: span 2"><div class="placeholder-img">Usage photo</div><div class="cap"><span>Editorial</span><span>Instrument Serif</span></div></div>
+  </div>
+</section>
+
+<section class="pg">
+  <div><h2>Playground</h2><p class="mono" style="margin-top:14px; color:#A69E8E">Every hosted font. Real axes. Real features.<br>State lives in the URL.</p></div>
+  <div>
+    <div class="controls">
+      <span>Space Grotesk ▾</span>
+      <label>Size <input type="range" min="24" max="200" value="120" oninput="s.style.fontSize=this.value+'px'"></label>
+      <label>wght <input type="range" min="300" max="700" value="500" oninput="s.style.fontWeight=this.value"></label>
+      <label>Track <input type="range" min="-60" max="60" value="-30" oninput="s.style.letterSpacing=this.value/1000+'em'"></label>
+    </div>
+    <div id="s" class="sample" contenteditable>git commit -m "ship it"</div>
+    <a class="go" href="#">Take this to the Playground →</a>
+  </div>
+</section>
+
+<section class="atlas">
+  <h2>The Atlas</h2>
+  <div><div class="letter">F</div><ul><li>Familjen Grotesk<span class="mono">Grotesque</span></li><li>Fraunces<span class="mono">Old-style</span></li></ul></div>
+  <div><div class="letter">H</div><ul><li>Hanken Grotesk<span class="mono">Grotesque</span></li></ul><div class="letter" style="margin-top:14px">I</div><ul><li>Instrument Serif<span class="mono">Serif</span></li></ul></div>
+  <div><div class="letter">S</div><ul><li>Schibsted Grotesk<span class="mono">Grotesque</span></li><li>Space Grotesk<span class="mono">Grotesque</span></li></ul></div>
+  <div><h4 class="mono" style="margin-bottom:8px">Also</h4><ul><li>Designers<span class="mono">→</span></li><li>Foundries<span class="mono">→</span></li><li>Collections<span class="mono">→</span></li></ul></div>
+</section>
+<div class="stamp">MOCKUP · CONTENT &amp; IMAGERY ARE PLACEHOLDERS</div>
+</body>
+</html>

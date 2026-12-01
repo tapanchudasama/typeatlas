@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeatlas — Playground (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .pg { display: grid; grid-template-columns: 300px 1fr 440px; min-height: calc(100vh - 49px); }
+  aside.controls { border-right: 1px solid var(--ink); padding: 20px var(--m); display: flex; flex-direction: column; gap: 22px; }
+  .group h3 { font-family: var(--mono); font-size: 10px; text-transform: uppercase; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; }
+  select { width: 100%; font-family: var(--ui); font-size: 15px; padding: 8px; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; }
+  .ctl { display: grid; grid-template-columns: 1fr 64px; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+  .ctl label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; grid-column: 1 / -1; display: flex; justify-content: space-between; }
+  .ctl label span { color: var(--ink-2); }
+  .ctl input[type=range] { accent-color: var(--ink); width: 100%; }
+  .ctl input[type=number] { font-family: var(--mono); font-size: 12px; border: 1px solid var(--ink); background: var(--paper); padding: 4px 6px; width: 64px; border-radius: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pills button { font-family: var(--mono); font-size: 11px; border: 1px solid var(--ink); background: transparent; padding: 4px 8px; cursor: pointer; border-radius: 0; }
+  .pills button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+  .empty { font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
+  .url { font-family: var(--mono); font-size: 10px; word-break: break-all; background: var(--paper-2); padding: 8px; border: 1px solid var(--ink); }
+
+  main.canvas { display: flex; flex-direction: column; }
+  .canvas .ctx { display: flex; border-bottom: 1px solid var(--ink); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+  .canvas .ctx span { padding: 10px 16px; border-right: 1px solid var(--ink); }
+  .canvas .ctx span.on { background: var(--ink); color: var(--paper); }
+  .canvas .ctx span.later { color: var(--ink-2); }
+  .canvas .readout { font-family: var(--mono); font-size: 11px; text-transform: uppercase; padding: 10px 24px; display: flex; gap: 22px; color: var(--ink-2); border-bottom: 1px dashed var(--ink-2); }
+  #text { flex: 1; padding: 28px 24px; outline: none; font-size: 120px; line-height: 1.05; overflow-wrap: anywhere; }
+  .grid { border-top: 1px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); max-height: 260px; overflow: auto; }
+  .grid button { aspect-ratio: 1; border: 0; border-right: 1px solid var(--paper-2); border-bottom: 1px solid var(--paper-2); background: transparent; font-size: 28px; cursor: pointer; color: var(--ink); }
+  .grid button:hover, .grid button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+
+  aside.inspector { border-left: 1px solid var(--ink); padding: 20px var(--m); background: var(--paper-2); display: flex; flex-direction: column; gap: 16px; }
+  aside.inspector h2 { font-family: var(--mono); font-size: 10px; text-transform: uppercase; font-weight: 500; color: var(--ink-2); }
+  canvas { width: 100%; background: var(--paper); border: 1px solid var(--ink); }
+  .gmeta { font-family: var(--mono); font-size: 11px; text-transform: uppercase; display: grid; grid-template-columns: 140px 1fr; row-gap: 6px; }
+  .gmeta span:nth-child(odd) { color: var(--ink-2); }
+  .hint { font-family: var(--mono); font-size: 10px; color: var(--ink-2); text-transform: uppercase; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="logo" href="home.html">Typeatlas<sup>v0</sup></a>
+  <nav><a href="#">Explore</a><a href="#">Stories</a><a class="on" href="#">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas… <kbd>/</kbd></div>
+</header>
+
+<div class="pg">
+  <aside class="controls" aria-label="Type controls">
+    <div class="group">
+      <h3>Typeface</h3>
+      <select id="font" aria-label="Typeface"></select>
+    </div>
+    <div class="group">
+      <h3>Setting</h3>
+      <div class="ctl"><label for="size">Size <span>px</span></label><input id="size" type="range" min="12" max="300" value="120"><input type="number" data-for="size" aria-label="Size value"></div>
+      <div class="ctl"><label for="lead">Leading <span>×</span></label><input id="lead" type="range" min="0.7" max="2.2" step="0.01" value="1.05"><input type="number" step="0.01" data-for="lead" aria-label="Leading value"></div>
+      <div class="ctl"><label for="track">Tracking <span>em/1000</span></label><input id="track" type="range" min="-100" max="200" value="0"><input type="number" data-for="track" aria-label="Tracking value"></div>
+    </div>
+    <div class="group">
+      <h3>Variable axes — from font file</h3>
+      <div id="axes"></div>
+    </div>
+    <div class="group">
+      <h3>OpenType features</h3>
+      <div class="pills" id="feats"></div>
+      <p class="hint" style="margin-top:8px">Mockup: feature list illustrative. Product reads it from the font’s GSUB/GPOS tables and shows only what exists.</p>
+    </div>
+    <div class="group">
+      <h3>Share — state lives in the URL</h3>
+      <div class="url" id="url"></div>
+    </div>
+  </aside>
+
+  <main class="canvas">
+    <div class="ctx" role="tablist" aria-label="Context">
+      <span class="on">Free text</span><span class="later">Terminal · later</span><span class="later">Dashboard · later</span><span class="later">Editorial · later</span><span class="later">Compare · later</span>
+    </div>
+    <div class="readout" id="readout"></div>
+    <div id="text" contenteditable role="textbox" aria-multiline="true" aria-label="Sample text">Sphinx of black quartz, judge my vow. 0123456789</div>
+    <div class="grid" id="grid" aria-label="Glyphs"></div>
+  </main>
+
+  <aside class="inspector" aria-label="Glyph inspector">
+    <h2>Glyph inspector</h2>
+    <canvas id="cv" width="760" height="760" aria-label="Selected glyph with metric lines"></canvas>
+    <div class="gmeta" id="gmeta"></div>
+    <p class="hint">Metric lines measured live in the browser from the loaded font (canvas text metrics). Product will read exact values from the font tables, and add an outline / point view.</p>
+  </aside>
+</div>
+<div class="stamp">MOCKUP · CONTEXTS &amp; COMPARE ARE LATER SLICES</div>
+
+<script>
+const FONTS = {
+  'Fraunces':         { axes: { wght: [100, 900, 400], opsz: [9, 144, 72], SOFT: [0, 100, 0], WONK: [0, 1, 0] }, feats: ['liga', 'onum', 'tnum'] },
+  'Space Grotesk':    { axes: { wght: [300, 700, 500] }, feats: ['liga', 'tnum'] },
+  'Hanken Grotesk':   { axes: { wght: [100, 900, 400] }, feats: ['liga', 'tnum'] },
+  'Schibsted Grotesk':{ axes: { wght: [400, 900, 500] }, feats: ['liga'] },
+  'Familjen Grotesk': { axes: { wght: [400, 700, 400] }, feats: ['liga'] },
+  'Instrument Serif': { axes: {}, feats: ['liga'] },
+};
+const state = { font: 'Fraunces', size: 120, lead: 1.05, track: 0, axes: {}, feats: {}, glyph: 'g' };
+const $ = id => document.getElementById(id);
+const text = $('text');
+
+const sel = $('font');
+Object.keys(FONTS).forEach(f => { const o = document.createElement('option'); o.textContent = f; sel.appendChild(o); });
+sel.addEventListener('change', () => { state.font = sel.value; buildFontControls(); render(); });
+
+['size', 'lead', 'track'].forEach(id => {
+  const r = $(id), n = document.querySelector(`[data-for=${id}]`);
+  n.value = r.value;
+  r.addEventListener('input', () => { n.value = r.value; state[id] = +r.value; render(); });
+  n.addEventListener('input', () => { r.value = n.value; state[id] = +n.value; render(); });
+});
+
+function buildFontControls() {
+  const f = FONTS[state.font];
+  state.axes = {}; state.feats = {};
+  const ax = $('axes'); ax.innerHTML = '';
+  const names = Object.keys(f.axes);
+  if (!names.length) ax.innerHTML = '<p class="empty">This font has no variable axes — so there are no sliders.</p>';
+  names.forEach(a => {
+    const [min, max, def] = f.axes[a];
+    state.axes[a] = def;
+    const d = document.createElement('div'); d.className = 'ctl';
+    d.innerHTML = `<label for="ax-${a}">${a} <span>${min}–${max}</span></label><input id="ax-${a}" type="range" min="${min}" max="${max}" step="${max - min <= 1 ? 0.01 : 1}" value="${def}"><input type="number" value="${def}" aria-label="${a} value">`;
+    const [r, n] = d.querySelectorAll('input');
+    r.addEventListener('input', () => { n.value = r.value; state.axes[a] = +r.value; render(); });
+    n.addEventListener('input', () => { r.value = n.value; state.axes[a] = +n.value; render(); });
+    ax.appendChild(d);
+  });
+  const fe = $('feats'); fe.innerHTML = '';
+  f.feats.forEach(t => {
+    const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => { state.feats[t] = !state.feats[t]; b.setAttribute('aria-pressed', state.feats[t]); render(); });
+    fe.appendChild(b);
+  });
+}
+
+function css() {
+  const a = Object.entries(state.axes).filter(([k]) => k !== 'wght').map(([k, v]) => `'${k}' ${v}`).join(', ');
+  const ff = Object.entries(state.feats).filter(([, v]) => v).map(([k]) => `'${k}' 1`).join(', ');
+  return { family: `'${state.font}'`, weight: state.axes.wght ?? 400, vs: a || 'normal', fs: ff || 'normal' };
+}
+
+function render() {
+  const c = css();
+  Object.assign(text.style, { fontFamily: c.family, fontSize: state.size + 'px', lineHeight: state.lead, letterSpacing: state.track / 1000 + 'em', fontWeight: c.weight, fontVariationSettings: c.vs, fontFeatureSettings: c.fs });
+  $('grid').style.fontFamily = c.family;
+  $('grid').style.fontWeight = c.weight;
+  $('grid').style.fontVariationSettings = c.vs;
+  const ax = Object.entries(state.axes).map(([k, v]) => `${k} ${v}`).join(' · ');
+  $('readout').innerHTML = `<span>${state.font}</span><span>${state.size}px</span><span>lh ${(+state.lead).toFixed(2)}</span><span>tr ${state.track}</span><span>${ax || 'static'}</span>`;
+  const q = new URLSearchParams({ f: state.font, s: state.size, lh: state.lead, tr: state.track, ...Object.fromEntries(Object.entries(state.axes).map(([k, v]) => ['ax.' + k, v])), ft: Object.keys(state.feats).filter(k => state.feats[k]).join(',') });
+  $('url').textContent = 'typeatlas/playground?' + q.toString();
+  drawGlyph();
+  document.fonts.load(`${c.weight} 40px ${c.family}`).then(drawGlyph);
+}
+
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&?!@%(),.;:’“”-–—';
+[...GLYPHS].forEach(ch => {
+  const b = document.createElement('button'); b.textContent = ch; b.setAttribute('aria-label', `Inspect ${ch}`);
+  b.setAttribute('aria-pressed', ch === state.glyph);
+  b.addEventListener('click', () => { document.querySelectorAll('.grid button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); state.glyph = ch; drawGlyph(); });
+  $('grid').appendChild(b);
+});
+
+function drawGlyph() {
+  const cv = $('cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height, c = css();
+  const px = 420;
+  g.clearRect(0, 0, W, H);
+  // canvas can't apply variation settings directly; weight is applied, other axes approximate
+  g.font = `${c.weight} ${px}px ${c.family}`;
+  const m = (s) => g.measureText(s);
+  const base = H * 0.66;
+  const xh = m('x').actualBoundingBoxAscent, cap = m('H').actualBoundingBoxAscent;
+  const asc = m('d').actualBoundingBoxAscent, desc = m('p').actualBoundingBoxDescent;
+  const gm = m(state.glyph), adv = gm.width, x0 = (W - adv) / 2;
+  const line = (y, label, color) => { g.strokeStyle = color; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]); g.fillStyle = color; g.font = '500 18px "JetBrains Mono"'; g.fillText(label, 10, y - 8); };
+  line(base, 'BASELINE', '#15130F'); line(base - xh, 'X-HEIGHT', '#B4532A'); line(base - cap, 'CAP HEIGHT', '#2340A8'); line(base - asc, 'ASCENDER', '#6B6B3A'); line(base + desc, 'DESCENDER', '#6B6B3A');
+  g.strokeStyle = '#E0412B'; g.beginPath(); g.moveTo(x0, 40); g.lineTo(x0, H - 30); g.moveTo(x0 + adv, 40); g.lineTo(x0 + adv, H - 30); g.stroke();
+  g.font = `${c.weight} ${px}px ${c.family}`; g.fillStyle = '#15130F'; g.fillText(state.glyph, x0, base);
+  const cp = state.glyph.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+  $('gmeta').innerHTML = `<span>Glyph</span><span>${state.glyph}</span><span>Unicode</span><span>U+${cp}</span><span>Advance</span><span>${(adv / px * 1000).toFixed(0)} / 1000 em</span><span>x-height</span><span>${(xh / px * 1000).toFixed(0)} / 1000 em</span><span>Cap height</span><span>${(cap / px * 1000).toFixed(0)} / 1000 em</span><span>x / cap</span><span>${(xh / cap).toFixed(3)}</span>`;
+}
+
+buildFontControls();
+document.fonts.ready.then(render);
+render();
+</script>
+</body>
+</html>
