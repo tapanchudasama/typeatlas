@@ -35,4 +35,9 @@ describe('GlyphInspector', () => {
     render(<GlyphInspector family="X" measured={{ ...M, glyphs: [] }} />);
     expect(screen.getByText(/no latin glyphs/i)).toBeInTheDocument();
   });
+  it('draws the default instance so metric lines match the measured facts', () => {
+    const { container } = render(<GlyphInspector family="Fraunces" measured={M} />);
+    const glyph = [...container.querySelectorAll('svg text')].find(t => t.textContent === 'g')!;
+    expect(glyph.getAttribute('style')).toMatch(/font-optical-sizing:\s*none/);
+  });
 });

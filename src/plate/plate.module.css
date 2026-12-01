@@ -22,16 +22,16 @@
 .specRow:first-child { border-top: 0; padding-top: 0; }
 .caption { display: flex; gap: 32px; color: var(--ink-2); }
 .specWord { font-size: clamp(56px, 14vw, 210px); line-height: 1.05; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; outline-offset: 4px; }
-.stack { display: grid; gap: 24px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .chars { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .chars h3 { font: 400 32px var(--display); font-variation-settings: 'opsz' 72; }
 .sub { color: var(--ink-2); margin: 4px 0 12px; }
 .chars table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .chars th, .chars td { border-top: 1px solid var(--ink); padding: 8px 0; text-align: left; vertical-align: top; }
 .chars th { font: 500 11px var(--mono); text-transform: uppercase; width: 40%; }
-details { border-top: 1px solid var(--ink); padding: 12px 0; }
-details:last-child { border-bottom: 1px solid var(--ink); }
-summary { cursor: pointer; font: 26px var(--display); font-variation-settings: 'opsz' 48; }
+details.disclosure { border-top: 1px solid var(--ink); padding: 12px 0; }
+details.disclosure:last-child { border-bottom: 1px solid var(--ink); }
+details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-variation-settings: 'opsz' 48; }
 .dl { display: grid; grid-template-columns: 200px 1fr; gap: 6px; padding-top: 10px; }
 .usage { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .usage img { width: 100%; height: auto; display: block; }
@@ -45,4 +45,4 @@ summary { cursor: pointer; font: 26px var(--display); font-variation-settings: '
 .big { font: 300 clamp(36px, 5vw, 64px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
 .links { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; font: 12px var(--mono); text-transform: uppercase; }
 .links a { color: var(--paper); text-decoration-color: var(--vermilion); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-@media (max-width: 800px) { .block { grid-template-columns: 1fr; } .platenav > span { display: none; } }
+@media (max-width: 800px) { .block { grid-template-columns: minmax(0, 1fr); } .platenav > span { display: none; } }

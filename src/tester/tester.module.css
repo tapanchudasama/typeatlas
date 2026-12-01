@@ -11,4 +11,3 @@
 .empty { font: 11px var(--mono); color: var(--ink-2); }
 .readout { font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); padding: 8px 16px; }
 .sample { display: block; width: 100%; min-height: 1.4em; field-sizing: content; resize: vertical; border: 0; background: transparent; color: var(--ink); padding: 16px 16px 28px; outline-offset: -4px; }
-:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; }

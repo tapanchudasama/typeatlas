@@ -36,7 +36,7 @@ export function GlyphInspector({ family, measured: m, variationSettings }: Props
           <line x1={PAD} x2={PAD} y1={0} y2={height} className={css.advance} />
           <line x1={PAD + g.advance} x2={PAD + g.advance} y1={0} y2={height} className={css.advance} />
           <text x={PAD} y={base} fontSize={m.unitsPerEm}
-            style={{ fontFamily: `'${family}'`, fontVariationSettings: variationSettings ?? 'normal' }}>{g.char}</text>
+            style={{ fontFamily: `'${family}'`, fontVariationSettings: variationSettings ?? 'normal', fontOpticalSizing: 'none' }}>{g.char}</text>
         </svg>
         <dl className={css.meta}>
           <dt>Glyph</dt><dd>{g.char}</dd>

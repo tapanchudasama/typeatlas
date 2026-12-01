@@ -117,17 +117,17 @@ export function Specs({ view }: { view: PlateView }) {
   const c = view.credits, m = view.measured;
   return (
     <Block id="specs" title="Specs & credits">
-      <details open><summary>Credits</summary><dl className={css.dl}>
+      <details open className={css.disclosure}><summary>Credits</summary><dl className={css.dl}>
         <dt>Designer</dt><dd>{c.designers.length ? c.designers.map(d => <span key={d.name}>{d.name} ({d.role}) <a href={d.sources[0]} {...ext}>source</a> </span>) : <Missing />}</dd>
         <dt>Foundry</dt><dd>{c.foundry ? <>{c.foundry.name} <a href={c.foundry.sources[0]} {...ext}>source</a></> : <Missing />}</dd>
         <dt>Released</dt><dd>{c.released ? <>{c.released.year} <a href={c.released.sources[0]} {...ext}>source</a></> : <Missing />}</dd>
       </dl></details>
-      <details><summary>Technical</summary><dl className={css.dl}>
+      <details className={css.disclosure}><summary>Technical</summary><dl className={css.dl}>
         <dt>Format</dt><dd>{m.axes.length ? 'TrueType, variable' : 'TrueType'}</dd>
         <dt>Units per em</dt><dd>{m.unitsPerEm}</dd>
         <dt>Glyphs</dt><dd>{m.glyphCount}</dd>
       </dl></details>
-      <details><summary>Licence</summary><dl className={css.dl}>
+      <details className={css.disclosure}><summary>Licence</summary><dl className={css.dl}>
         <dt>Licence</dt><dd>{view.licence.name} — <a href={view.licence.url}>read the licence</a></dd>
       </dl></details>
     </Block>
