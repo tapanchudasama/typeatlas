@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup } from '@testing-library/react';
+import { Plate } from '@/plate/Plate';
+import { defaultState } from '@/tester/urlState';
+import { plateView } from '../fixtures/plateView';
+
+afterEach(cleanup);
+const show = (over = {}) => { const v = plateView(over); render(<Plate view={v} tester={defaultState(v.measured.axes)} />); };
+
+describe('Plate', () => {
+  it('shows Source needed for every unverified credit', () => {
+    show();
+    expect(screen.getAllByText('Source needed').length).toBeGreaterThanOrEqual(3);
+  });
+  it('says history is unwritten rather than inventing it', () => {
+    show();
+    expect(screen.getByText(/History not yet written/)).toBeInTheDocument();
+  });
+  it('numbers story sources and links them', () => {
+    show({ story: [{ text: 'A sourced claim.', sources: ['https://example.org/a'] }] });
+    expect(screen.getByRole('link', { name: '[1]' })).toHaveAttribute('href', '#src-1');
+    expect(screen.getByRole('link', { name: 'https://example.org/a' })).toBeInTheDocument();
+  });
+  it('marks unreviewed tags as Awaiting review', () => {
+    show();
+    expect(screen.getAllByText('Awaiting review').length).toBeGreaterThanOrEqual(6);
+  });
+  it('lists measured axes from the font file', () => {
+    show();
+    expect(screen.getByRole('row', { name: /Variable axes/ })).toHaveTextContent('wght 100–900');
+  });
+  it('has honest empty states for Usage, Similar and Pairings', () => {
+    show();
+    expect(screen.getByText('No verified Usage yet.')).toBeInTheDocument();
+    expect(screen.getByText(/Similar typefaces appear once/)).toBeInTheDocument();
+    expect(screen.getByText(/No pairings from The Pairing Desk yet/)).toBeInTheDocument();
+  });
+  it('links out to get the font safely', () => {
+    show();
+    const a = screen.getByRole('link', { name: /Source on GitHub/ });
+    expect(a).toHaveAttribute('href', 'https://github.com/google/fonts/tree/main/ofl/fraunces');
+    expect(a.getAttribute('rel')).toContain('noopener');
+  });
+  it('renders the tester and the glyph inspector', () => {
+    show();
+    expect(screen.getByRole('textbox', { name: /Sample text/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Inspect g' })).toBeInTheDocument();
+  });
+});
