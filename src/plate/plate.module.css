@@ -5,9 +5,9 @@
 .getit { font: 11px var(--mono); text-transform: uppercase; border: 1px solid var(--ink); padding: 6px 12px; white-space: nowrap; }
 .hero { color: var(--paper); padding: 24px var(--m) 0; min-height: min(820px, 90vh); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-bottom: 1px solid var(--ink); }
 .heroMeta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; font: 11px var(--mono); text-transform: uppercase; border-bottom: 1px solid rgba(239,232,218,.4); padding-bottom: 14px; }
-.heroMeta dt { opacity: .75; margin-bottom: 4px; }
-.hero .missing { background: rgba(239,232,218,.15); color: inherit; }
-.title { font-size: clamp(96px, 28vw, 430px); line-height: .8; letter-spacing: -.05em; font-weight: 700; margin-bottom: -.09em; animation: breathe 9s ease-in-out infinite alternate; overflow-wrap: anywhere; }
+.heroMeta dt { margin-bottom: 4px; }
+.hero .missing { background: var(--ink); color: var(--paper); }
+.title { font-size: min(430px, calc((100vw - 2 * var(--m)) / 3.7)); white-space: nowrap; /* 3.7em ≈ "Fraunces" width at wght 900, opsz 144, −0.05em tracking */ line-height: .8; letter-spacing: -.05em; font-weight: 700; margin-bottom: -.09em; animation: breathe 9s ease-in-out infinite alternate; }
 @keyframes breathe { from { font-weight: 200; } to { font-weight: 900; } }
 .block { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 32px var(--m); border-bottom: 1px solid var(--ink); }
 .label h2 { font: 500 11px var(--mono); text-transform: uppercase; }
@@ -16,7 +16,7 @@
 .missing { background: var(--paper-2); padding: 1px 6px; color: var(--ink-2); }
 .story p { font-family: var(--display); font-variation-settings: 'opsz' 18; font-size: 22px; line-height: 1.5; max-width: 68ch; }
 .story p + p { margin-top: 14px; }
-.story sup a { font: 10px var(--mono); color: var(--terracotta); text-decoration: none; margin-left: 2px; }
+.story sup a { font: 10px var(--mono); color: var(--ink); text-decoration: underline; text-decoration-color: var(--terracotta); text-underline-offset: 2px; margin-left: 2px; }
 .sources { margin-top: 24px; font: 11px var(--mono); padding-left: 2em; overflow-wrap: anywhere; }
 .specRow { border-top: 1px solid var(--ink); padding: 8px 0 18px; }
 .specRow:first-child { border-top: 0; padding-top: 0; }
@@ -41,6 +41,7 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .rel a { display: block; border-top: 1px solid var(--ink); padding: 10px 0; font-size: 40px; text-decoration: none; }
 .rel small { display: block; font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
 .get { background: var(--ink); color: var(--paper); }
+.get :focus-visible { outline-color: var(--paper); }
 .get .label h2 { color: var(--paper); }
 .big { font: 300 clamp(36px, 5vw, 64px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
 .links { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; font: 12px var(--mono); text-transform: uppercase; }
