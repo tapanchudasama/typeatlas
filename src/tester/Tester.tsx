@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Axis } from '@/fonts/measure';
-import { LIMITS, serialiseState, styleFor, type TesterState } from './urlState';
+import { DEFAULT_ON, LIMITS, serialiseState, styleFor, userFeatures, type TesterState } from './urlState';
 import { NumberSlider } from './NumberSlider';
 import css from './tester.module.css';
 
@@ -13,9 +13,16 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
 
   useEffect(() => {
     if (!syncUrl) return;
-    const q = serialiseState(s, axes);
-    window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
+    // Debounced: Safari/Firefox throw after ~100 replaceState calls in 10s, and a slider drag fires many.
+    const t = setTimeout(() => {
+      const q = serialiseState(s, axes);
+      try { window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname); }
+      catch { /* the URL is a convenience; never let it break the tester */ }
+    }, 250);
+    return () => clearTimeout(t);
   }, [s, axes, syncUrl]);
+
+  const toggles = userFeatures(features);
 
   const readout = [family, `${s.size}px`, `lh ${s.leading}`, `tr ${s.tracking}`, ...axes.map(a => `${a.tag} ${s.axes[a.tag]}`)];
 
@@ -31,12 +38,13 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
             min={a.min} max={a.max} step={a.max - a.min <= 1 ? 0.01 : 1}
             onChange={v => patch({ axes: { ...s.axes, [a.tag]: v } })} />
         ))}
-        {features.length > 0 && (
+        {toggles.length > 0 && (
           <div className={css.pills} role="group" aria-label="OpenType features">
-            {features.map(f => {
-              const on = s.features.includes(f);
+            {toggles.map(f => {
+              const toggled = s.features.includes(f);
+              const on = DEFAULT_ON.includes(f) !== toggled;
               return <button key={f} type="button" aria-pressed={on}
-                onClick={() => patch({ features: on ? s.features.filter(x => x !== f) : [...s.features, f] })}>{f}</button>;
+                onClick={() => patch({ features: toggled ? s.features.filter(x => x !== f) : [...s.features, f] })}>{f}</button>;
             })}
           </div>
         )}

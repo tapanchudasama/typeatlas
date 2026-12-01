@@ -5,6 +5,7 @@ import { GlyphInspector } from '@/glyphs/GlyphInspector';
 
 afterEach(cleanup);
 const M = {
+  axes: [{ tag: 'wght', name: 'Weight', min: 100, max: 900, default: 900 }, { tag: 'opsz', name: 'Optical size', min: 9, max: 144, default: 9 }],
   unitsPerEm: 1000, ascender: 900, descender: -250, capHeight: 700, xHeight: 500,
   glyphs: [
     { char: 'A', codePoint: 0x41, name: 'A', advance: 640 },
@@ -39,5 +40,12 @@ describe('GlyphInspector', () => {
     const { container } = render(<GlyphInspector family="Fraunces" measured={M} />);
     const glyph = [...container.querySelectorAll('svg text')].find(t => t.textContent === 'g')!;
     expect(glyph.getAttribute('style')).toMatch(/font-optical-sizing:\s*none/);
+  });
+  it('draws every axis at its default, not the inherited weight', () => {
+    const { container } = render(<GlyphInspector family="Fraunces" measured={M} />);
+    const style = [...container.querySelectorAll('svg text')].find(t => t.textContent === 'g')!.getAttribute('style')!;
+    expect(style).toMatch(/["']wght["'] 900/);
+    expect(style).toMatch(/["']opsz["'] 9/);
+    expect(style).toMatch(/font-weight:\s*900/);
   });
 });

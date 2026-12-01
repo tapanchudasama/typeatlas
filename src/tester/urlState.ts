@@ -7,6 +7,13 @@ export const DEFAULT_TEXT = 'Sphinx of black quartz, judge my vow';
 const DEFAULTS = { size: 96, leading: 1.1, tracking: 0 };
 const MAX_TEXT = 500;
 
+// Shaping features the browser always applies; toggling them does nothing visible.
+const REQUIRED_FEATURES = ['rvrn', 'ccmp', 'locl', 'mark', 'mkmk', 'rlig', 'abvm', 'blwm', 'curs', 'dist', 'init', 'medi', 'fina', 'isol', 'ljmo', 'vjmo', 'tjmo', 'rclt', 'calt', 'clig', 'vert', 'vrt2'];
+// On by default in browsers: their pill starts pressed and toggling emits 'x' 0.
+export const DEFAULT_ON = ['kern', 'liga'];
+/** Features worth offering as toggles. `TesterState.features` holds those toggled away from the browser default. */
+export const userFeatures = (features: string[]) => features.filter(f => !REQUIRED_FEATURES.includes(f));
+
 export const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 const num = (raw: string | null) => (raw === null || raw.trim() === '' ? NaN : Number(raw));
 
@@ -44,7 +51,7 @@ export function serialiseState(s: TesterState, axes: Axis[]): string {
 
 export function styleFor(s: TesterState): CSSProperties {
   const vs = Object.entries(s.axes).map(([t, v]) => `'${t}' ${v}`).join(', ');
-  const fs = s.features.map(f => `'${f}' 1`).join(', ');
+  const fs = s.features.map(f => `'${f}' ${DEFAULT_ON.includes(f) ? 0 : 1}`).join(', ');
   return {
     fontSize: `${s.size}px`, lineHeight: s.leading, letterSpacing: `${s.tracking / 1000}em`,
     fontVariationSettings: vs || 'normal', fontFeatureSettings: fs || 'normal',

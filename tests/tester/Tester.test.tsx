@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { Tester } from '@/tester/Tester';
 import { defaultState } from '@/tester/urlState';
 
@@ -13,7 +13,8 @@ describe('Tester', () => {
   it('renders one slider per axis and one toggle per feature', () => {
     setup();
     expect(screen.getByRole('slider', { name: /Weight/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'liga' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'onum' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'liga' })).toHaveAttribute('aria-pressed', 'true'); // on by default in browsers
     expect(screen.queryByRole('button', { name: 'ss01' })).toBeNull();
   });
   it('shows no axis sliders for a static font, and says why', () => {
@@ -41,9 +42,12 @@ describe('Tester', () => {
     expect(t).toHaveAttribute('placeholder');
   });
   it('writes state to the URL', () => {
+    vi.useFakeTimers();
     const spy = vi.spyOn(window.history, 'replaceState');
     setup();
     fireEvent.click(screen.getByRole('button', { name: 'onum' }));
+    act(() => { vi.advanceTimersByTime(300); });
     expect(spy).toHaveBeenLastCalledWith(null, '', expect.stringContaining('ft=onum'));
+    vi.useRealTimers();
   });
 });
