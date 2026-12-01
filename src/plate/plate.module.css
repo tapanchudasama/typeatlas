@@ -49,3 +49,4 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 /* Editable specimen lines: the caret shows focus; the caption darkens instead of a focus box. */
 .specWord:focus-visible { outline: none; }
 .specRow:focus-within .caption { color: var(--ink); }
+.creditSources { text-transform: none; overflow-wrap: anywhere; }

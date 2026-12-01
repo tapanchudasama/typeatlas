@@ -7,6 +7,7 @@ const Missing = () => <span className={css.missing}>Source needed</span>;
 const Pending = () => <span className={css.missing}>Awaiting review</span>;
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 const pad = (n: number) => String(n).padStart(3, '0');
+const sourceLabel = (u: string) => { const url = new URL(u); return url.pathname.split('/').filter(Boolean).pop() ?? url.hostname; };
 
 function Block({ id, title, aside, children }: { id: string; title: string; aside?: ReactNode; children: ReactNode }) {
   return (
@@ -115,12 +116,16 @@ export function Characteristics({ view }: { view: PlateView }) {
 
 export function Specs({ view }: { view: PlateView }) {
   const c = view.credits, m = view.measured;
+  const creditSources = [...new Set([...c.designers.flatMap(d => d.sources), ...(c.foundry?.sources ?? []), ...(c.released?.sources ?? [])])];
   return (
     <Block id="specs" title="Specs & credits">
       <details open className={css.disclosure}><summary>Credits</summary><dl className={css.dl}>
-        <dt>Designer</dt><dd>{c.designers.length ? c.designers.map(d => <span key={d.name}>{d.name} ({d.role}) <a href={d.sources[0]} {...ext}>source</a> </span>) : <Missing />}</dd>
-        <dt>Foundry</dt><dd>{c.foundry ? <>{c.foundry.name} <a href={c.foundry.sources[0]} {...ext}>source</a></> : <Missing />}</dd>
-        <dt>Released</dt><dd>{c.released ? <>{c.released.year} <a href={c.released.sources[0]} {...ext}>source</a></> : <Missing />}</dd>
+        <dt>Designer</dt><dd>{c.designers.length ? c.designers.map(d => `${d.name} (${d.role})`).join(', ') : <Missing />}</dd>
+        <dt>Foundry</dt><dd>{c.foundry?.name ?? <Missing />}</dd>
+        <dt>Released</dt><dd>{c.released?.year ?? <Missing />}</dd>
+        {creditSources.length > 0 && <><dt>Sources</dt><dd className={css.creditSources}>
+          {creditSources.map((u, i) => <a key={u} href={u} {...ext}>{sourceLabel(u)}{i < creditSources.length - 1 ? ', ' : ''}</a>)}
+        </dd></>}
       </dl></details>
       <details className={css.disclosure}><summary>Technical</summary><dl className={css.dl}>
         <dt>Format</dt><dd>{m.axes.length ? 'TrueType, variable' : 'TrueType'}</dd>

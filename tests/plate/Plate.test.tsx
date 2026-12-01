@@ -47,4 +47,14 @@ describe('Plate', () => {
     expect(screen.getByRole('textbox', { name: /Sample text/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Inspect g' })).toBeInTheDocument();
   });
+  it('lists credit sources once, not after every name', () => {
+    const A = 'https://example.org/a', B = 'https://example.org/b';
+    show({ credits: {
+      designers: [{ name: 'One', role: 'Design', sources: [A] }, { name: 'Two', role: 'Design', sources: [A] }],
+      foundry: { name: 'Foundry', sources: [A, B] }, released: null,
+    } });
+    expect(screen.queryAllByRole('link', { name: 'source' })).toHaveLength(0);
+    const row = screen.getByText('Sources').nextElementSibling as HTMLElement;
+    expect([...row.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual([A, B]);
+  });
 });
