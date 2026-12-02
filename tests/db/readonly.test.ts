@@ -12,7 +12,8 @@ afterEach(() => { vi.resetModules(); delete process.env.PGLITE_DIR; });
 describe('on a host with a read-only filesystem', () => {
   it('createDb() by default does not touch the disk', async () => {
     delete process.env.PGLITE_DIR;
-    const { createDb, migrate } = await import('@/db/client');
+    const { migrate } = await import('@/db/client');
+    const { createDb } = await import('@/db/local');
     await expect(migrate(createDb())).resolves.toBeUndefined();
   });
   it('getDb() returns a database already holding the repo content', async () => {

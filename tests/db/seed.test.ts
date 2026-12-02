@@ -3,7 +3,8 @@ import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { eq } from 'drizzle-orm';
-import { createDb, migrate } from '@/db/client';
+import { migrate } from '@/db/client';
+import { createDb } from '@/db/local';
 import { typefaces } from '@/db/schema';
 import { seed } from '@/db/seed';
 

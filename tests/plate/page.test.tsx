@@ -7,7 +7,7 @@ vi.mock('@/db/client', async importOriginal => {
   return {
     ...m,
     getDb: async () => {
-      if (!db) { db = m.createDb('memory://'); await m.migrate(db); await (await import('@/db/seed')).seed(db); }
+      if (!db) { db = (await import('@/db/local')).createDb('memory://'); await m.migrate(db); await (await import('@/db/seed')).seed(db); }
       return db;
     },
   };

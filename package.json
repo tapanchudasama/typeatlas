@@ -12,7 +12,6 @@
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/db-seed.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "^0.6.1",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
     "fontkit": "^3.0.0",
@@ -23,6 +22,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",

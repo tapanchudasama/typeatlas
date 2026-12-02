@@ -2,9 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { mkdtempSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { createDb, migrate } from '@/db/client';
+import { migrate } from '@/db/client';
+import { createDb } from '@/db/local';
 
-describe('createDb', () => {
+describe('createDb (dev/test database)', () => {
   it('creates a missing nested data directory', async () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), 'ta-')), 'nested', 'pglite');
     await migrate(createDb(dir));
