@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Typeatlas — Pairings (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Source+Sans+3:wght@200..900&family=Space+Grotesk:wght@300..700&family=Bitter:wght@100..900&family=Outfit:wght@100..900&display=swap');
+  .rel { padding: 32px var(--m) 64px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; border-bottom: 1px solid var(--ink); }
+  .rel > h2 { font: 500 11px var(--mono); text-transform: uppercase; }
+  .rel > h2 + p { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-top: 12px; }
+  h3 { font: 500 11px var(--mono); text-transform: uppercase; margin: 0 0 8px; }
+  .sub { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+
+  .pair { border: 1px solid var(--ink); margin-bottom: 28px; background: var(--paper); }
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--ink); font: 11px var(--mono); text-transform: uppercase; }
+  .bar button { font: 11px var(--mono); text-transform: uppercase; border: 1px solid var(--ink); background: transparent; padding: 5px 10px; cursor: pointer; }
+  .bar button:hover { background: var(--ink); color: var(--paper); }
+
+  /* the two fonts, side by side, each with its role */
+  .roles { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--ink); }
+  .role { padding: 14px 16px 18px; }
+  .role + .role { border-left: 1px solid var(--ink); }
+  .tag { display: inline-block; font: 500 10px var(--mono); text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--ink); }
+  .tag.main { background: var(--ink); color: var(--paper); }
+  .role .name { font-size: 54px; line-height: 1.05; letter-spacing: -.02em; margin: 10px 0 2px; }
+  .role .meta { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); display: flex; gap: 14px; flex-wrap: wrap; }
+  .role .link { font: 11px var(--mono); text-transform: uppercase; display: inline-block; margin-top: 10px; }
+
+  /* together: headline in the main face, body in the secondary */
+  .together { padding: 28px 16px 32px; max-width: 760px; }
+  .together .kicker { font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
+  .together h4 { font-weight: 700; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 14px; }
+  .together p { font-size: 18px; line-height: 1.55; max-width: 62ch; }
+  .why { padding: 12px 16px; border-top: 1px solid var(--ink); font-size: 14px; background: var(--paper-2); }
+  .why b { font: 500 10px var(--mono); text-transform: uppercase; margin-right: 8px; }
+  .note { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="mast">
+  <a class="logo" href="home.html">Typeatlas<sup>v0</sup></a>
+  <nav><a class="on" href="#">Explore</a><a href="#">Stories</a><a href="playground.html">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas… <kbd>/</kbd></div>
+</header>
+
+<section class="rel">
+  <div><h2>Related</h2><p>On: Playfair Display</p></div>
+  <div>
+    <h3>Pairings — The Pairing Desk</h3>
+    <p class="sub">Each pairing fixes the roles: one face for headings, one for text. The roles are our recommendation, not a toggle.</p>
+
+    <!-- Pairing 1 -->
+    <article class="pair" id="p1">
+      <div class="bar"><span>Pairing 1 of 2</span></div>
+      <div class="roles">
+        <div class="role" data-slot="a">
+          <span class="tag main" data-tag>Heading &amp; display</span>
+          <div class="name" style="font-family:'Playfair Display'">Playfair Display</div>
+          <div class="meta"><span>Transitional</span><span>wght 400–900</span></div>
+          <a class="link" href="#">Open typeface →</a>
+        </div>
+        <div class="role" data-slot="b">
+          <span class="tag" data-tag>Text</span>
+          <div class="name" style="font-family:'Source Sans 3'">Source Sans 3</div>
+          <div class="meta"><span>Humanist</span><span>wght 200–900</span></div>
+          <a class="link" href="#">Open typeface →</a>
+        </div>
+      </div>
+      <div class="together">
+        <div class="kicker">Together · heading in the first face, text in the second</div>
+        <h4 data-head style="font-family:'Playfair Display'">Letters have a voice</h4>
+        <p data-body style="font-family:'Source Sans 3'">Every typeface in the atlas can be set against another. This is how the headline and the running text look when they share a page. Replace this with the editor's own sentence for each pairing.</p>
+      </div>
+      <div class="why"><b>Why this role split</b>Playfair Display is a display design; its own publisher names a separate face for body text. Bitter is described as a slab serif "for text". <b style="margin-left:12px">Relation</b>editorial · <b style="margin-left:12px">Basis</b>principle</div>
+    </article>
+
+    <!-- Pairing 2 -->
+    <article class="pair" id="p2">
+      <div class="bar"><span>Pairing 2 of 2</span></div>
+      <div class="roles">
+        <div class="role" data-slot="a">
+          <span class="tag main" data-tag>Heading &amp; display</span>
+          <div class="name" style="font-family:'Space Grotesk'">Space Grotesk</div>
+          <div class="meta"><span>Grotesque</span><span>wght 300–700</span></div>
+          <a class="link" href="#">Open typeface →</a>
+        </div>
+        <div class="role" data-slot="b">
+          <span class="tag" data-tag>Text</span>
+          <div class="name" style="font-family:'Bitter'">Bitter</div>
+          <div class="meta"><span>Slab</span><span>wght 100–900</span></div>
+          <a class="link" href="#">Open typeface →</a>
+        </div>
+      </div>
+      <div class="together">
+        <div class="kicker">Together · heading in the first face, text in the second</div>
+        <h4 data-head style="font-family:'Space Grotesk'">Type for tools and text</h4>
+        <p data-body style="font-family:'Bitter'">A sans headline over a slab body, and the reverse. The swap button flips which face leads, so you can judge the pairing both ways before you decide.</p>
+      </div>
+      <div class="why"><b>Why this role split</b>Space Grotesk heads short lines; Bitter carries the reading. <b style="margin-left:12px">Relation</b>editorial · <b style="margin-left:12px">Basis</b>convention</div>
+    </article>
+
+    <p class="note">Mockup · pairings and wording are illustrative until the editor approves them</p>
+  </div>
+</section>
+<div class="stamp">MOCKUP · PAIRINGS ARE EXAMPLES</div>
+
+
+</body>
+</html>
