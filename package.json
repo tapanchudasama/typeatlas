@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "fonts": "bash scripts/fetch-fonts.sh",
-    "db:seed": "tsx scripts/db-seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/db-seed.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
