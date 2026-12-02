@@ -163,7 +163,6 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
     <article className={css.pair} aria-label={`${p.main.name} with ${p.secondary.name}`}>
       <div className={css.pairBar}>
         <span>Pairing {n}</span>
-        <span>Roles {p.score.evidence}</span>
       </div>
       <div className={css.pairRoles}>
         {faces.map(([f, role], i) => (
@@ -220,7 +219,7 @@ export function Related({ view }: { view: PlateView }) {
       <div className={css.rel}>
         <div><h3>Similar — computed from Characteristics</h3>
           {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more typefaces.</p>
-            : view.similar.map(s => <a key={s.slug} href={`/typefaces/${s.slug}`}>{s.name}<small>Shares: {s.shared.join(', ')}</small></a>)}</div>
+            : view.similar.slice(0, SHOWN).map(s => <a key={s.slug} href={`/typefaces/${s.slug}`}>{s.name}<small>Shares: {s.shared.join(', ')}</small></a>)}</div>
         <Pairings view={view} />
       </div>
     </Block>

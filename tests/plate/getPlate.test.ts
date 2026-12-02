@@ -68,6 +68,14 @@ describe('getPlate', () => {
     const p = (await getPlate(await dbWith({ 'a.yaml': a, 'b.yaml': b }), 'fraunces'))!;
     expect(p.similar).toEqual([{ slug: 'other', name: 'Other', shared: ['class'] }]);
   });
+  it('lists the most similar typefaces first', async () => {
+    const t = (cls: string, a: string) => `tags: { class: ${cls}, aStorey: ${a}, gStorey: null, terminals: null, apertures: null, contrast: null }`;
+    const base = fraunces.replace(/^tags: .*$/m, t('old-style', 'double-storey'));
+    const clone = (slug: string, n: number, tags: string) => base.replace(/slug: fraunces/, `slug: ${slug}`).replace('name: Fraunces', `name: ${slug}`).replace('plateNumber: 14', `plateNumber: ${n}`).replace(/^tags: .*$/m, tags);
+    const files = { 'a.yaml': base, 'b.yaml': clone('b-one', 15, t('old-style', 'single-storey')), 'c.yaml': clone('a-two', 16, t('old-style', 'double-storey')) };
+    const p = (await getPlate(await dbWith(files), 'fraunces'))!;
+    expect(p.similar.map(x => x.slug)).toEqual(['a-two', 'b-one']);
+  });
   it('encodes each path segment', () => {
     expect(publicUrl('fonts/a b/[x].ttf')).toBe('/fonts/a%20b/%5Bx%5D.ttf');
   });

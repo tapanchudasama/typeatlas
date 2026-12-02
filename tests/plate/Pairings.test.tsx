@@ -24,9 +24,9 @@ describe('Pairings on the typeface page', () => {
     expect(screen.getByText('1 more pairing').closest('details')).toContainElement(cards[3]);
     expect(screen.getByText('1 more pairing').closest('details')).not.toContainElement(cards[2]);
   });
-  it('shows how well the roles are evidenced but never a number', () => {
+  it('shows no score and no evidence label on the card, only the reasons in the fold', () => {
     show([pairing('a', 8)]);
-    expect(screen.getByText(/Roles sourced/)).toBeInTheDocument();
+    expect(screen.queryByText(/Roles (sourced|inferred|partly)/)).toBeNull();
     expect(screen.queryByText(/score/i)).toBeNull();
     expect(screen.queryByText(/\d+ of \d+/)).toBeNull();
     expect(screen.queryByText(/\d\/\d/)).toBeNull();
@@ -46,5 +46,14 @@ describe('Pairings on the typeface page', () => {
     show([pairing('mono', 7, { kind: 'code', sample: { heading: 'H', text: 'T', code: 'pnpm dev' } })]);
     expect(screen.getByText('pnpm dev').tagName).toBe('PRE');
     expect(screen.getByText('Code')).toBeInTheDocument();
+  });
+});
+
+describe('Similar on the typeface page', () => {
+  it('shows at most three, most similar first', () => {
+    const similar = ['a', 'b', 'c', 'd'].map(s => ({ slug: s, name: s.toUpperCase(), shared: ['class'] }));
+    const v = plateView({ similar }); render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
+    const links = screen.getAllByRole('link').filter(l => /^\/typefaces\/[abcd]$/.test(l.getAttribute('href') ?? ''));
+    expect(links.map(l => l.getAttribute('href'))).toEqual(['/typefaces/a', '/typefaces/b', '/typefaces/c']);
   });
 });
