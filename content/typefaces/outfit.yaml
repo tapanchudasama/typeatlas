@@ -1,0 +1,24 @@
+slug: outfit
+name: Outfit
+plateNumber: 19
+fieldColour: olive
+fontFile: fonts/outfit/Outfit[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/outfit/OFL.txt }
+designers:
+  - { name: Rodrigo Fuenzalida, role: Designer, sources: [https://github.com/google/fonts/blob/main/ofl/outfit/METADATA.pb, https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/main/AUTHORS.txt] }
+foundry: { name: Outfit.io, sources: [https://github.com/google/fonts/blob/main/ofl/outfit/DESCRIPTION.en_us.html, https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/main/README.md] }
+released: { year: 2021, sources: [https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/main/README.md] }
+story:
+  - text: Outfit is a geometric sans serif made as the official typeface of outfit.io, a brand automation company. The company took its cue from the ligature-rich wordmark of its own name and released a type family of its own.
+    sources: [https://github.com/google/fonts/blob/main/ofl/outfit/DESCRIPTION.en_us.html, https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/main/README.md]
+  - text: Its stated job is to connect the company's written voice to its product marks, so that text is on brand by default. The project's README opens with Beatrice Warde's line that typefaces are the clothes words wear.
+    sources: [https://raw.githubusercontent.com/Outfitio/Outfit-Fonts/main/README.md]
+  - text: The family ships on Google Fonts as a single variable font with one weight axis, running from 100 to 900. The font was updated in 2023 to support more languages.
+    sources: [https://github.com/google/fonts/blob/main/ofl/outfit/METADATA.pb, https://github.com/google/fonts/blob/main/ofl/outfit/DESCRIPTION.en_us.html]
+tags: { class: geometric, aStorey: single-storey, gStorey: single-storey, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Handgloves, wght: 300 }
+  - { text: Quixotic, wght: 600 }
+  - { text: "Outfit 0123456789", wght: 400 }
+  - { text: Bold wordmark, wght: 900 }
+getIt: { label: Outfit on GitHub, url: https://github.com/Outfitio/Outfit-Fonts }

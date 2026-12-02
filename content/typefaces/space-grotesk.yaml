@@ -1,0 +1,24 @@
+slug: space-grotesk
+name: Space Grotesk
+plateNumber: 17
+fieldColour: olive
+fontFile: fonts/space-grotesk/SpaceGrotesk[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/space-grotesk/OFL.txt }
+designers:
+  - { name: Florian Karsten, role: Designer, sources: [https://github.com/floriankarsten/space-grotesk/blob/master/README.md, https://floriankarsten.github.io/space-grotesk/, https://github.com/google/fonts/blob/main/ofl/spacegrotesk/DESCRIPTION.en_us.html] }
+foundry: null
+released: null
+story:
+  - text: Space Grotesk is a proportional sans-serif based on Space Mono, the fixed-width family from Colophon Foundry (2016). It keeps the monospace's idiosyncratic details, but is adjusted for better readability at sizes below display.
+    sources: [https://github.com/floriankarsten/space-grotesk/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/spacegrotesk/DESCRIPTION.en_us.html, https://floriankarsten.github.io/space-grotesk/]
+  - text: The project's own specimen sets the two side by side, showing Space Mono with fixed widths next to Space Grotesk with proportional spacing. The family has a single weight axis, running from Light at 300 to Bold at 700, with Regular and Medium between.
+    sources: [https://floriankarsten.github.io/space-grotesk/, https://github.com/google/fonts/blob/main/ofl/spacegrotesk/METADATA.pb]
+  - text: Language support covers Latin, Vietnamese, Pinyin and the Western, Central and South-Eastern European languages. OpenType features include old-style and tabular figures, superscript and subscript numerals, fractions and stylistic alternates. The specimen shows four stylistic sets, which swap alternate forms in sample words such as Space, Dragon, Skylab and Discovery.
+    sources: [https://github.com/floriankarsten/space-grotesk/blob/master/README.md, https://floriankarsten.github.io/space-grotesk/]
+tags: { class: grotesque, aStorey: double-storey, gStorey: single-storey, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Handgloves, wght: 300 }
+  - { text: "1906 1964 0123", wght: 500 }
+  - { text: Skylab, wght: 400 }
+  - { text: Quixotic, wght: 700 }
+getIt: { label: Space Grotesk site, url: https://floriankarsten.github.io/space-grotesk/ }

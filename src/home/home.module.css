@@ -1,0 +1,52 @@
+.letter { color: var(--paper); display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr) minmax(220px, 320px); min-height: min(860px, 92vh); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.letterMeta { padding: 28px var(--m); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; border-right: 1px solid rgba(239,232,218,.4); }
+.kicker { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.letterMeta h1 { font: 300 clamp(44px, 6vw, 88px)/.92 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.03em; margin-top: 16px; }
+.letterLink { font: 11px var(--mono); text-transform: uppercase; color: var(--paper); text-decoration-color: var(--paper); text-underline-offset: 4px; }
+.letterGlyph { width: 100%; height: 100%; max-height: 92vh; display: block; }
+.letterGlyph line { stroke: rgba(239,232,218,.6); stroke-width: 3; stroke-dasharray: 14 14; }
+.letterGlyph .lineLabel { font: 500 40px var(--mono); fill: var(--paper); }
+.letterGlyph .bigGlyph { fill: var(--paper); }
+.notes { padding: 28px var(--m); border-left: 1px solid rgba(239,232,218,.4); display: flex; flex-direction: column; justify-content: flex-end; gap: 0; }
+.notes div { border-top: 1px solid rgba(239,232,218,.4); padding: 12px 0; }
+.notes dt { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 4px; }
+.notes dd { font-size: 14px; line-height: 1.45; }
+.notes a { color: var(--paper); font: 10px var(--mono); text-transform: uppercase; margin-left: 6px; }
+
+.index { padding: 40px var(--m) 0; }
+.indexHead { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 24px; align-items: end; padding-bottom: 18px; }
+.indexHead h2, .atlas h2 { font: 400 clamp(36px, 4.5vw, 56px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+.facets { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); }
+.facet { padding: 10px 14px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 6px; min-width: 130px; font-size: 13px; }
+.facet:last-child { border-right: 0; }
+.facetLabel { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.facet a { margin-right: 10px; text-decoration: none; padding: 1px 4px; display: inline-block; }
+.facet a:hover { text-decoration: underline; }
+.facet a small { font: 10px var(--mono); color: var(--ink-2); }
+.facet a.on { background: var(--ink); color: var(--paper); }
+.facet a.on small { color: var(--paper); }
+.count { font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); padding: 8px 0; border-top: 1px solid var(--ink); }
+.empty { border-top: 1px solid var(--ink); padding: 32px 0; font: 14px var(--mono); }
+.results { list-style: none; }
+.results a { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(160px, 320px); align-items: center; gap: 16px; border-top: 1px solid var(--ink); padding: 8px 0; min-height: 110px; text-decoration: none; }
+.results li:last-child a { border-bottom: 1px solid var(--ink); }
+.results a:hover .spec { text-decoration: underline; text-decoration-thickness: 2px; }
+.no { font: 11px var(--mono); text-transform: uppercase; }
+.spec { font-size: clamp(40px, 7vw, 92px); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
+.facts { font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+
+.atlas { padding: 56px var(--m) 80px; display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 24px; }
+.atlasCols { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+.letterHead { font: 400 40px var(--display); font-variation-settings: 'opsz' 144; margin-bottom: 6px; }
+.atlasCols ul { list-style: none; }
+.atlasCols li { border-top: 1px solid var(--ink); padding: 7px 0; font-size: 14px; }
+.atlasCols a { text-decoration: none; }
+.atlasCols a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .letter { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .letterMeta, .notes { border: 0; }
+  .letterGlyph { max-height: 70vh; }
+  .indexHead, .atlas { grid-template-columns: minmax(0, 1fr); }
+  .results a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

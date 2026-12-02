@@ -1,0 +1,26 @@
+slug: playfair-display
+name: Playfair Display
+plateNumber: 18
+fieldColour: terracotta
+fontFile: fonts/playfair-display/PlayfairDisplay[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/playfair-display/OFL.txt }
+designers:
+  - { name: Claus Eggers Sørensen, role: Designer, sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/METADATA.pb] }
+foundry: null
+released: { year: 2011, sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html] }
+story:
+  - text: Playfair Display is a transitional design. In the late 18th century, pointed steel pens replaced broad nib quills, and with better printing technology, ink and paper, it became possible to print letterforms of high contrast and delicate hairlines that were increasingly detached from the written ones.
+    sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt]
+  - text: It is not a revival of any particular design. Its influences are the printer and type designer John Baskerville, the punchcutter William Martin's typeface for the Boydell Shakespeare edition, and the Scotch Roman designs that followed.
+    sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt]
+  - text: As the name indicates, it is well suited to titling and headlines. It has an extra large x-height and short descenders, and can be set with no leading when space is tight. Capitals are extra short and only slightly heavier than the lowercase, which gives a more even colour when setting proper nouns, as in German.
+    sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt]
+  - text: The variable version has a single weight axis, running from 400 to 900. The files include small caps, common ligatures and discretionary ligatures. The Google Fonts description suggests Georgia or Gelasio for body text alongside it, and notes that the later Playfair family succeeded it in 2023.
+    sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/METADATA.pb, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html]
+tags: { class: transitional, aStorey: double-storey, gStorey: double-storey, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Handgloves, wght: 400 }
+  - { text: Quixotic, wght: 900 }
+  - { text: "1234567890", wght: 600 }
+  - { text: Bramble, wght: 700 }
+getIt: { label: Source on GitHub, url: https://github.com/google/fonts/tree/main/ofl/playfairdisplay }

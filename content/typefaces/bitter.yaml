@@ -1,0 +1,26 @@
+slug: bitter
+name: Bitter
+plateNumber: 21
+fieldColour: olive
+fontFile: fonts/bitter/Bitter[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/bitter/OFL.txt }
+designers:
+  - { name: Sol Matas, role: Type designer, sources: [https://github.com/googlefonts/BitterPro/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/bitter/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/bitter/METADATA.pb] }
+foundry: null
+released: null
+story:
+  - text: Bitter is a "contemporary" slab serif made for text. Sol Matas designed it to be read comfortably on any computer or device, at a time when reading on screens was becoming more important than reading printed pages.
+    sources: [https://github.com/google/fonts/blob/main/ofl/bitter/DESCRIPTION.en_us.html, https://github.com/googlefonts/BitterPro/blob/master/README.md]
+  - text: The design started from the austerity of the pixel grid, and the first stage of drawing was done entirely on a pixel grid. It pairs the large x-height and legibility of the humanistic tradition with subtle details in the characters that give flowing text a certain rhythm. The spacing is done by hand so that very few kerning pairs are needed.
+    sources: [https://github.com/google/fonts/blob/main/ofl/bitter/DESCRIPTION.en_us.html, https://github.com/googlefonts/BitterPro/blob/master/README.md]
+  - text: Stroke weight varies little, and the Regular is heavier than a usual print Regular. Serifs are as thick as the strokes and end in square terminals, which gives paragraphs an intense colour.
+    sources: [https://github.com/google/fonts/blob/main/ofl/bitter/DESCRIPTION.en_us.html, https://github.com/googlefonts/BitterPro/blob/master/README.md]
+  - text: The current version is the Bitter Pro extension that Google commissioned from Matas, with a new weight distribution across the variable range, extended Latin and Cyrillic support, small caps and a wider set of figures and symbols. Its one axis is weight, running from 100 to 900.
+    sources: [https://github.com/googlefonts/BitterPro/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/bitter/METADATA.pb]
+tags: { class: slab, aStorey: double-storey, gStorey: double-storey, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Handgloves, wght: 400 }
+  - { text: Quixotic, wght: 100 }
+  - { text: "Slab 0123456789", wght: 700 }
+  - { text: Bramble, wght: 900 }
+getIt: { label: Bitter Pro project on GitHub, url: https://github.com/googlefonts/BitterPro }

@@ -1,0 +1,22 @@
+slug: source-sans-3
+name: Source Sans 3
+plateNumber: 20
+fieldColour: terracotta
+fontFile: fonts/source-sans-3/SourceSans3[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/source-sans-3/OFL.txt }
+designers:
+  - { name: Paul D. Hunt, role: Type designer, sources: [https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/sourcesans3/METADATA.pb, https://github.com/adobe-fonts/source-sans/blob/release/README.md] }
+foundry: { name: Adobe, sources: [https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/sourcesans3/METADATA.pb] }
+released: null
+story:
+  - text: Source Sans is a sans serif family designed to work well in user interface environments. Its description calls it Adobe's first open source typeface family.
+    sources: [https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html, https://github.com/adobe-fonts/source-sans/blob/release/README.md]
+  - text: The version catalogued here, Source Sans 3, is a variable font with a single weight axis running from 200 to 900, with a matching italic. Earlier releases were named Source Sans Pro.
+    sources: [https://github.com/google/fonts/blob/main/ofl/sourcesans3/METADATA.pb, https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html]
+tags: { class: humanist, aStorey: double-storey, gStorey: double-storey, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Handgloves, wght: 400 }
+  - { text: "Quixotic", wght: 200 }
+  - { text: "0123456789", wght: 600 }
+  - { text: "Interface", wght: 900 }
+getIt: { label: Source Sans on GitHub, url: https://github.com/adobe-fonts/source-sans }

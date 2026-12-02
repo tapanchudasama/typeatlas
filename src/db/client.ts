@@ -23,6 +23,19 @@ export async function migrate(db: Db) {
     measured jsonb NOT NULL,
     updated_at timestamp NOT NULL DEFAULT now()
   )`);
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS letters (
+    slug text PRIMARY KEY,
+    week text NOT NULL,
+    typeface text NOT NULL,
+    content jsonb NOT NULL
+  )`);
+  // Keep the read-only app role able to read new tables (no-op where the role does not exist).
+  await db.execute(sql`DO $$ BEGIN
+    IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'app_reader') THEN
+      GRANT USAGE ON SCHEMA public TO app_reader;
+      GRANT SELECT ON typefaces, letters TO app_reader;
+    END IF;
+  END $$`);
 }
 
 let shared: Promise<Db> | undefined;
