@@ -83,9 +83,9 @@ export function styleFor(s: TesterState): CSSProperties {
 const PROOF: Record<string, string> = {
   Ligatures: 'office affluent fjord — fi fl ffi ffl   ->  =>  !=  ==  <=  >=  www',
   Numerals: '0123456789   1,234.56   $1,000   2026-12-02   O0 l1I',
-  Capitals: 'Quick brown fox — (HALF-TIME) [A-Z] @ # &',
+  Capitals: 'Quick brown fox (HALF-TIME) [A-Z] @ # &',
   'Fractions & positions': '1/2  3/4  5/8   H2O  x2 + y3   1st 2nd 3rd   No. 1a 2o',
-  Alternates: 'Rag & bone, quirky jumbo — agyRGQ & @ ? Il1 O0 ß',
+  Alternates: 'Rag & bone, quirky jumbo agyRGQ & @ ? Il1 O0 ß',
 };
 /** One line of proof text for each feature group the font has. "Other" features have none. */
 export function proofLines(features: string[]): { label: string; text: string }[] {

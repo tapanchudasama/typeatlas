@@ -63,7 +63,7 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
         style={{ fontFamily: `'${family}'`, ...styleFor(s) }} spellCheck={false} />
       {proof.length > 0 && (
         <section className={css.proof} aria-label="Feature proof">
-          <p className={css.groupLabel}>Proof: test text for this font&apos;s features, with your settings</p>
+          <p className={css.groupLabel}>Feature test</p>
           {proof.map(l => (
             <div key={l.label} className={css.proofLine}>
               <span className={css.groupLabel}>{l.label}</span>
