@@ -21,7 +21,14 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
   for (const l of loadLetters(opts.lettersDir)) {
     const m = measuredBySlug.get(l.typeface);
     if (!m) throw new Error(`${l.slug}: unknown typeface "${l.typeface}"`);
-    if (!m.glyphs.some(g => g.char === l.glyph)) throw new Error(`${l.slug}: glyph "${l.glyph}" is not in ${l.typeface}`);
+    const glyph = m.glyphs.find(g => g.char === l.glyph);
+    if (!glyph) throw new Error(`${l.slug}: glyph "${l.glyph}" is not in ${l.typeface}`);
+    for (const n of l.notes) {
+      // A callout point must lie on (or very near) the glyph: inside its advance box and between descender and ascender, +10%.
+      if (n.at && (n.at.x < -0.1 * glyph.advance || n.at.x > 1.1 * glyph.advance || n.at.y < 1.1 * m.descender || n.at.y > 1.1 * m.ascender)) {
+        throw new Error(`${l.slug}: callout "${n.term}" at (${n.at.x}, ${n.at.y}) is outside the glyph "${l.glyph}"`);
+      }
+    }
     const row = { slug: l.slug, week: l.week, typeface: l.typeface, content: l };
     await db.insert(letters).values(row).onConflictDoUpdate({ target: letters.slug, set: row });
   }

@@ -7,7 +7,7 @@ import { applyFilters, buildFacets, parseFilters, type Card, type Facet, type Fi
 
 export type LetterView = {
   title: string; week: string; glyph: string; notes: LetterContentT['notes'];
-  typeface: { slug: string; name: string; fontUrl: string; fieldColour: 'terracotta' | 'olive' | null; wght: [number, number] | null; defaults: string };
+  typeface: { slug: string; name: string; fontUrl: string; fieldColour: 'terracotta' | 'olive' | null; wght: [number, number] | null; defaults: string; classTag: string | null; axesSummary: string; licence: string };
   metrics: { unitsPerEm: number; ascender: number; descender: number; capHeight: number; xHeight: number; advance: number };
 };
 export type HomeView = { all: Card[]; cards: Card[]; facets: Facet[]; filters: Filters; letter: LetterView | null };
@@ -17,7 +17,7 @@ export async function getHome(db: Db, sp: Record<string, string | string[] | und
   const all: Card[] = rows.map(r => {
     const wght = r.measured.axes.find(a => a.tag === 'wght');
     return {
-      slug: r.slug, name: r.name, plateNumber: r.plateNumber, fontUrl: publicUrl(r.content.fontFile),
+      slug: r.slug, name: r.name, licence: r.content.licence.name, plateNumber: r.plateNumber, fontUrl: publicUrl(r.content.fontFile),
       wght: wght ? [wght.min, wght.max] : null, tags: r.content.tags,
       isMonospace: r.measured.isMonospace, axes: r.measured.axes.map(a => a.tag),
     };
@@ -33,6 +33,8 @@ export async function getHome(db: Db, sp: Record<string, string | string[] | und
       slug: host.slug, name: host.name, fontUrl: publicUrl(host.content.fontFile), fieldColour: host.content.fieldColour,
       wght: (() => { const w = host.measured.axes.find(a => a.tag === 'wght'); return w ? [w.min, w.max] : null; })(),
       defaults: host.measured.axes.map(a => `'${a.tag}' ${a.default}`).join(', ') || 'normal',
+      classTag: host.content.tags.class, licence: host.content.licence.name,
+      axesSummary: host.measured.axes.map(a => `${a.tag} ${a.min}–${a.max}`).join(' · ') || 'static',
     },
     metrics: { unitsPerEm: host.measured.unitsPerEm, ascender: host.measured.ascender, descender: host.measured.descender, capHeight: host.measured.capHeight, xHeight: host.measured.xHeight, advance: glyph.advance },
   } : null;

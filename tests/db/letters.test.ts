@@ -30,4 +30,14 @@ describe('seeding letters', () => {
     const { go } = await run(letter().replace('glyph: g', 'glyph: "Ж"'));
     await expect(go()).rejects.toThrow(/glyph/);
   });
+  it('rejects a callout point far outside the glyph', async () => {
+    const y = letter().replace('{ term: Ear, text: A short stroke., sources: [https://example.org/a] }', '{ term: Ear, text: A short stroke., at: { x: 99999, y: 500 }, sources: [https://example.org/a] }');
+    const { go } = await run(y);
+    await expect(go()).rejects.toThrow(/outside/);
+  });
+  it('accepts a callout point on the glyph', async () => {
+    const y = letter().replace('{ term: Ear, text: A short stroke., sources: [https://example.org/a] }', '{ term: Ear, text: A short stroke., at: { x: 700, y: 800 }, sources: [https://example.org/a] }');
+    const { go } = await run(y);
+    await expect(go()).resolves.toBeGreaterThan(0);
+  });
 });

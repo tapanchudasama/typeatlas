@@ -45,4 +45,10 @@ describe('getHome', () => {
   it('has no letter, not a fake one, when none is published', async () => {
     expect((await home({ letter: false })).letter).toBeNull();
   });
+  it('gives the letter hero its typeface details and every card its licence', async () => {
+    const h = await home();
+    expect(h.letter!.typeface).toMatchObject({ classTag: 'old-style', licence: 'SIL Open Font License 1.1' });
+    expect(h.letter!.typeface.axesSummary).toContain('wght 100–900');
+    expect(h.all.every(c => c.licence === 'SIL Open Font License 1.1')).toBe(true);
+  });
 });

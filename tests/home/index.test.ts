@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { parseFilters, applyFilters, buildFacets, hrefFor, type Card } from '@/home/index';
 
 const card = (slug: string, o: Partial<Card> = {}): Card => ({
-  slug, name: slug, plateNumber: 1, fontUrl: `/f/${slug}.ttf`, wght: null,
+  slug, name: slug, licence: 'SIL Open Font License 1.1', plateNumber: 1, fontUrl: `/f/${slug}.ttf`, wght: null,
   tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null },
   isMonospace: false, axes: [], ...o,
 });

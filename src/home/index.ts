@@ -2,7 +2,7 @@ import { VOCAB } from '@/content/schema';
 
 export type Tags = { class: string | null; aStorey: string | null; gStorey: string | null; terminals: string | null; apertures: string | null; contrast: string | null };
 export type Card = {
-  slug: string; name: string; plateNumber: number; fontUrl: string;
+  slug: string; name: string; licence: string; plateNumber: number; fontUrl: string;
   wght: [number, number] | null;      // weight range of the font, for the specimen row
   tags: Tags; isMonospace: boolean; axes: string[];   // axis tags, e.g. ['wght', 'opsz']
 };

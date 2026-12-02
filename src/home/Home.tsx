@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { HomeView, LetterView } from './getHome';
 import type { Card } from './index';
+import { TryLine } from './TryLine';
 import css from './home.module.css';
 
 const pad = (n: number) => String(n).padStart(3, '0');
@@ -16,18 +17,34 @@ function faces(view: HomeView, showLetter: boolean) {
 }
 
 function LetterHero({ letter }: { letter: LetterView }) {
-  const m = letter.metrics, PAD = 160;
+  const m = letter.metrics, PAD = 160, R = 46;
   const width = m.advance + PAD * 2, height = m.ascender - m.descender + PAD * 2, base = PAD + m.ascender;
   const lines = [['ascender', m.ascender], ['cap-height', m.capHeight], ['x-height', m.xHeight], ['baseline', 0], ['descender', m.descender]] as const;
   const field = letter.typeface.fieldColour ? `var(--${letter.typeface.fieldColour}-field)` : 'var(--ink)';
+  const t = letter.typeface;
+  // Notes with a point get a lettered callout, A, B, C… in note order. Notes without one are listed without a letter.
+  let next = 0;
+  const notes = letter.notes.map(n => ({ ...n, marker: n.at ? String.fromCharCode(65 + next++) : null }));
   return (
     <section className={css.letter} style={{ background: field }} aria-label="Letter of the Week">
       <div className={css.letterMeta}>
-        <p className={css.kicker}>Letter of the Week · week of {weekLabel(letter.week)}</p>
-        <h1>{letter.title}</h1>
-        <Link className={css.letterLink} href={`/typefaces/${letter.typeface.slug}`}>{letter.typeface.name} — see the typeface →</Link>
+        <div>
+          <p className={css.kicker}>Letter of the Week · week of {weekLabel(letter.week)}</p>
+          <h1>{letter.title}</h1>
+        </div>
+        <div>
+          <dl className={css.details}>
+            <dt>Typeface</dt><dd>{t.name}</dd>
+            {t.classTag && <><dt>Class</dt><dd>{t.classTag}</dd></>}
+            <dt>Axes</dt><dd>{t.axesSummary}</dd>
+            <dt>Licence</dt><dd>{t.licence}</dd>
+          </dl>
+          <p className={css.tryLabel}>Type to test ↓</p>
+          <TryLine name={t.name} variationSettings={t.defaults} />
+          <Link className={css.letterLink} href={`/typefaces/${t.slug}`}>{t.name} — see the typeface →</Link>
+        </div>
       </div>
-      <svg className={css.letterGlyph} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`The letter ${letter.glyph} in ${letter.typeface.name}, with its metric lines`}>
+      <svg className={css.letterGlyph} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`The letter ${letter.glyph} in ${t.name}, with its metric lines and labelled parts`}>
         {lines.map(([name, y]) => (
           <g key={name}>
             <line x1={0} x2={width} y1={base - y} y2={base - y} />
@@ -35,12 +52,24 @@ function LetterHero({ letter }: { letter: LetterView }) {
           </g>
         ))}
         <text x={PAD} y={base} fontSize={m.unitsPerEm} className={css.bigGlyph}
-          style={{ fontFamily: 'letter-face', fontWeight: 400, fontVariationSettings: letter.typeface.defaults, fontOpticalSizing: 'none' }}>{letter.glyph}</text>
+          style={{ fontFamily: 'letter-face', fontWeight: 400, fontVariationSettings: t.defaults, fontOpticalSizing: 'none' }}>{letter.glyph}</text>
+        {notes.filter(n => n.at && n.marker).map(n => {
+          const px = PAD + n.at!.x, py = base - n.at!.y;
+          const cx = n.side === 'left' ? R + 24 : width - R - 24;
+          return (
+            <g key={n.marker} data-callout={n.marker} className={css.callout}>
+              <line x1={px} y1={py} x2={cx} y2={py} />
+              <circle cx={px} cy={py} r={9} className={css.dot} />
+              <circle cx={cx} cy={py} r={R} />
+              <text x={cx} y={py + 22} textAnchor="middle" className={css.calloutLetter}>{n.marker}</text>
+            </g>
+          );
+        })}
       </svg>
       <dl className={css.notes}>
-        {letter.notes.map(n => (
+        {notes.map(n => (
           <div key={n.term}>
-            <dt>{n.term}</dt>
+            <dt>{n.marker && <span className={css.marker}>{n.marker}</span>}{n.term}</dt>
             <dd>{n.text} {n.sources.map((u, i) => <a key={u} href={u} {...ext}>source{n.sources.length > 1 ? ` ${i + 1}` : ''}</a>)}</dd>
           </div>
         ))}
@@ -86,13 +115,16 @@ function Index({ view, filtered }: { view: HomeView; filtered: boolean }) {
 
 function Row({ c }: { c: Card }) {
   const weight = c.wght ? Math.min(Math.max(400, c.wght[0]), c.wght[1]) : 400;
-  const facts = [c.tags.class, c.axes.length ? `variable ${c.axes.join(' ')}` : 'static'].filter(Boolean).join(' · ');
   return (
     <li>
       <Link href={`/typefaces/${c.slug}`}>
         <span className={css.no}>No. {pad(c.plateNumber)}</span>
         <span className={css.spec} style={{ fontFamily: `'idx-${c.slug}'`, fontWeight: weight }}>{c.name}</span>
-        <span className={css.facts}>{facts}</span>
+        <span className={css.facts}>
+          <span>Class</span><span>{c.tags.class ?? '—'}</span>
+          <span>Weights</span><span>{c.wght ? `${c.wght[0]}–${c.wght[1]}` : 'single'}</span>
+          <span>Licence</span><span>{c.licence}</span>
+        </span>
       </Link>
     </li>
   );

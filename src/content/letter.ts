@@ -15,6 +15,10 @@ export const LetterContent = z.object({
   notes: z.array(z.object({
     term: z.string().min(1),
     text: z.string().min(1),
+    // Optional callout: a point ON the glyph in font units (x from the glyph's left origin, y up from the baseline),
+    // and which side of the glyph its label sits on. Placed by an editor.
+    at: z.object({ x: z.number(), y: z.number() }).optional(),
+    side: z.enum(['left', 'right']).default('right'),
     sources: z.array(httpsUrl).min(1, 'at least one source is required'),
   })).min(1),
 });

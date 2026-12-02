@@ -22,6 +22,23 @@ describe('LetterContent', () => {
   });
 });
 
+describe('callout positions', () => {
+  const note = valid.notes[0];
+  it('accepts a note with a point on the glyph and a side', () => {
+    const l = LetterContent.parse({ ...valid, notes: [{ ...note, at: { x: 500, y: 900 }, side: 'left' }] });
+    expect(l.notes[0].at).toEqual({ x: 500, y: 900 });
+    expect(l.notes[0].side).toBe('left');
+  });
+  it('defaults the side to right and leaves "at" optional', () => {
+    const l = LetterContent.parse(valid);
+    expect(l.notes[0].at).toBeUndefined();
+    expect(l.notes[0].side).toBe('right');
+  });
+  it('rejects a half-given point', () => {
+    expect(() => LetterContent.parse({ ...valid, notes: [{ ...note, at: { x: 500 } }] })).toThrow();
+  });
+});
+
 describe('loadLetters', () => {
   it('loads the repo letters', () => expect(loadLetters().length).toBeGreaterThan(0));
   it('names the file when invalid', () => {
