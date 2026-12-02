@@ -201,7 +201,6 @@ function Pairings({ view }: { view: PlateView }) {
       {view.pairings.length === 0 ? <p className={css.note}>No pairings from The Pairing Desk yet.</p> : (
         <>
           <style>{fontFaces}</style>
-          <p className={css.sub}>Best match first. Each pairing fixes the roles: one face for headings, one for text, as our recommendation.</p>
           {shown.map((p, i) => <PairingCard key={`${p.main.slug}-${p.secondary.slug}`} p={p} n={i + 1} self={view.slug} />)}
           {more.length > 0 && (
             <details className={css.pairMore}>
