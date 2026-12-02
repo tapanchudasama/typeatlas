@@ -18,7 +18,7 @@ story:
     sources: [https://www.jetbrains.com/lp/mono/]
   - text: Code ligatures join operator sequences such as -> or != into single shapes, either to reduce noise by removing details or to balance whitespace by shifting glyphs. A version without ligatures, JetBrains Mono NL, is offered for editors that lack OpenType support. The weight axis runs through eight styles from Thin to ExtraBold, each with a matching italic.
     sources: [https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://www.jetbrains.com/lp/mono/]
-tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }
+tags: { class: monospace, aStorey: double-storey, gStorey: single-storey, terminals: null, apertures: null, contrast: null }
 specimenWords:
   - { text: "0O 1lI {[()]}", wght: 400 }
   - { text: "Handgloves", wght: 100 }

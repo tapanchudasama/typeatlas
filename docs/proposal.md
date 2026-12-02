@@ -1,5 +1,7 @@
 # Typeatlas: design proposal (draft v0)
 
+> **Naming update:** this document says "plate" throughout. Visitors now see "typeface page" and "Typeface No. 014" instead; "plate" survives only in internal code names. See `CONTEXT.md`.
+
 Vocabulary follows `CONTEXT.md`. Decisions already made are in `docs/adr/`. Evidence for the claims about reference sites is in `docs/research/reference-sites.md`. Nothing here is built yet. Specific typefaces named as candidates are unverified choices to be tested, not decisions.
 
 ## 1. Where Typeatlas differs

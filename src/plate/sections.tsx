@@ -23,7 +23,7 @@ const SECTIONS = [['story', 'Story'], ['specimen', 'Specimen'], ['test', 'Test']
 export function PlateNav({ view }: { view: PlateView }) {
   return (
     <nav className={css.platenav} aria-label="Plate sections">
-      <span className={css.mono}>Plate {pad(view.plateNumber)} — {view.name}</span>
+      <span className={css.mono}>No. {pad(view.plateNumber)} — {view.name}</span>
       <ul>{SECTIONS.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
       <a className={css.getit} href="#get">Get it ↗</a>
     </nav>
@@ -37,7 +37,7 @@ export function Header({ view, family }: { view: PlateView; family: string }) {
   return (
     <header className={css.hero} style={{ background: field }}>
       <dl className={css.heroMeta}>
-        <div><dt>Plate</dt><dd>{pad(view.plateNumber)}</dd></div>
+        <div><dt>Typeface No.</dt><dd>{pad(view.plateNumber)}</dd></div>
         <div><dt>Designer</dt><dd>{c.designers.length ? c.designers.map(d => d.name).join(', ') : <Missing />}</dd></div>
         <div><dt>Foundry</dt><dd>{c.foundry?.name ?? <Missing />}</dd></div>
         <div><dt>Released</dt><dd>{c.released?.year ?? <Missing />}</dd></div>
@@ -79,7 +79,7 @@ export function Specimen({ view, family }: { view: PlateView; family: string }) 
         const vs = Object.entries(w.axes).map(([t, v]) => `'${t}' ${v}`).join(', ');
         return (
           <div key={i} className={css.specRow}>
-            <p className={css.caption}><span>{view.name}</span><span>wght {w.wght}</span>{Object.entries(w.axes).map(([t, v]) => <span key={t}>{t} {v}</span>)}</p>
+            <p className={css.caption}><span>wght {w.wght}</span>{Object.entries(w.axes).map(([t, v]) => <span key={t}>{t} {v}</span>)}</p>
             <div className={css.specWord} contentEditable suppressContentEditableWarning spellCheck={false}
               role="textbox" aria-label={`Specimen line ${i + 1}, editable`}
               style={{ fontFamily: `'${family}'`, fontWeight: w.wght, fontVariationSettings: vs || 'normal' }}>{w.text}</div>
@@ -160,7 +160,7 @@ export function Related({ view }: { view: PlateView }) {
     <Block id="related" title="Related">
       <div className={css.rel}>
         <div><h3>Similar — computed from Characteristics</h3>
-          {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more plates.</p>
+          {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more typefaces.</p>
             : view.similar.map(s => <a key={s.slug} href={`/typefaces/${s.slug}`}>{s.name}<small>Shares: {s.shared.join(', ')}</small></a>)}</div>
         <div><h3>Pairings — The Pairing Desk</h3>
           {view.pairings.length === 0 ? <p className={css.note}>No pairings from The Pairing Desk yet.</p>

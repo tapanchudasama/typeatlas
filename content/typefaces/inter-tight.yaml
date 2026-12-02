@@ -15,7 +15,7 @@ story:
     sources: [https://github.com/rsms/inter-gf-tight]
   - text: The parent project describes Inter as a typeface designed for computer screens, with a tall x-height. Inter Tight has a single weight axis running from 100 to 900, and the Google Fonts release includes Roman and Italic styles.
     sources: [https://github.com/rsms/inter, https://github.com/google/fonts/blob/main/ofl/intertight/METADATA.pb, https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html]
-tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }
+tags: { class: neo-grotesque, aStorey: double-storey, gStorey: single-storey, terminals: null, apertures: null, contrast: null }
 specimenWords:
   - { text: Hamburgefonstiv, wght: 100 }
   - { text: Gypsy quiz, wght: 400 }

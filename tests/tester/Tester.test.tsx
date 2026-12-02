@@ -50,4 +50,10 @@ describe('Tester', () => {
     expect(spy).toHaveBeenLastCalledWith(null, '', expect.stringContaining('ft=onum'));
     vi.useRealTimers();
   });
+  it('shows settings in the readout, not a font name', () => {
+    setup();
+    const readout = screen.getByText(/96px/);
+    expect(readout.textContent).not.toMatch(/fraunces/i);
+    expect(readout.textContent).toContain('wght 400');
+  });
 });

@@ -7,8 +7,8 @@ An independent typography discovery, research and experimentation platform: a pl
 ### Type objects
 
 **Typeface**:
-A type design as a whole (e.g. a named design by a Designer), and the subject of a profile page.
-_Avoid_: Font (for the design), font family
+A type design as a whole (e.g. a named design by a Designer). Its page is the **typeface page**, shown with a number ("Typeface No. 014").
+_Avoid_: Font (for the design), font family, plate (visitor-facing; "plate" survives only in internal code names)
 
 **Family**:
 A set of related styles distributed together. A Typeface may ship as more than one Family (e.g. Text, Mono).
@@ -44,10 +44,6 @@ The editorial surface: histories, interviews, anatomy, comparisons and real-worl
 
 **Playground**:
 The surface for testing catalogue Fonts with custom text, controls and realistic contexts. Only Fonts hosted by Typeatlas can be tested.
-
-**Plate**:
-The profile page of a single Typeface, numbered in the atlas.
-_Avoid_: Font page, product page, detail page
 
 **Letter of the Week**:
 A weekly editorial feature on one glyph of one Typeface, annotated with its anatomy. It leads the homepage.

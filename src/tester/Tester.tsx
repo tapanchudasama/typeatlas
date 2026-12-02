@@ -24,7 +24,7 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
 
   const toggles = userFeatures(features);
 
-  const readout = [family, `${s.size}px`, `lh ${s.leading}`, `tr ${s.tracking}`, ...axes.map(a => `${a.tag} ${s.axes[a.tag]}`)];
+  const readout = [`${s.size}px`, `lh ${s.leading}`, `tr ${s.tracking}`, ...axes.map(a => `${a.tag} ${s.axes[a.tag]}`)];
 
   return (
     <div className={css.tester}>

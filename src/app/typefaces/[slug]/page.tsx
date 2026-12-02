@@ -24,5 +24,5 @@ export default async function Page({ params, searchParams }: Props) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const view = await getPlate(await getDb(), slug);
-  return { title: view ? `Plate ${view.plateNumber}: ${view.name} — Typeatlas` : 'Not found — Typeatlas' };
+  return { title: view ? `${view.name} · Typeface No. ${view.plateNumber} — Typeatlas` : 'Not found — Typeatlas' };
 }

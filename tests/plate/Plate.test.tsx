@@ -57,4 +57,17 @@ describe('Plate', () => {
     const row = screen.getByText('Sources').nextElementSibling as HTMLElement;
     expect([...row.querySelectorAll('a')].map(a => a.getAttribute('href'))).toEqual([A, B]);
   });
+  it('never shows the word "Plate" to visitors; the number reads "No. 014"', () => {
+    show();
+    const body = document.body.cloneNode(true) as HTMLElement;
+    body.querySelectorAll('style').forEach(n => n.remove()); // CSS names are not visible text
+    expect(body.textContent).not.toMatch(/\bplates?\b/i);
+    expect(body.textContent).toContain('No. 014');
+  });
+  it('specimen captions list settings only; the page already names the typeface', () => {
+    show();
+    const captions = [...document.querySelectorAll('#specimen [class*="caption"]')].map(p => p.textContent ?? '');
+    expect(captions.length).toBeGreaterThan(0);
+    captions.forEach(c => { expect(c).not.toMatch(/fraunces/i); expect(c).toMatch(/wght \d+/); });
+  });
 });

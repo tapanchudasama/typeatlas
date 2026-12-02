@@ -13,7 +13,7 @@ vi.mock('@/db/client', async importOriginal => {
   };
 });
 
-import Page from '@/app/typefaces/[slug]/page';
+import Page, { generateMetadata } from '@/app/typefaces/[slug]/page';
 const call = (slug: string, sp: Record<string, string> = {}) =>
   Page({ params: Promise.resolve({ slug }), searchParams: Promise.resolve(sp) });
 
@@ -26,5 +26,9 @@ describe('/typefaces/[slug]', () => {
     expect(el.props.view.slug).toBe('fraunces');
     expect(el.props.tester.axes.wght).toBe(900);
     expect(el.props.tester.axes).not.toHaveProperty('XXXX');
+  });
+  it('titles the page with the typeface, not the word "plate"', async () => {
+    const m = await generateMetadata({ params: Promise.resolve({ slug: 'fraunces' }), searchParams: Promise.resolve({}) });
+    expect(String(m.title)).toBe('Fraunces · Typeface No. 14 — Typeatlas');
   });
 });
