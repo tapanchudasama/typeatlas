@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import type { PairingFace, PairingView, PlateView, TagKey } from './getPlate';
 import { publicUrl } from './getPlate';
 import css from './plate.module.css';
@@ -167,7 +168,7 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
             <span className={`${css.pairTag} ${i === 0 ? css.pairTagMain : ''}`}>{role}</span>
             <div className={css.pairName} style={{ fontFamily: `'${familyOf(f.slug)}'` }}>{f.name}</div>
             <div className={css.pairMeta}>{f.cls ?? 'Class not tagged'}{f.wght ? ` · wght ${f.wght.min}–${f.wght.max}` : ''}</div>
-            {f.slug === self ? <span className={css.pairHere}>This typeface</span> : <a className={css.pairLink} href={`/typefaces/${f.slug}`}>Open typeface →</a>}
+            {f.slug === self ? <span className={css.pairHere}>This typeface</span> : <Link className={css.pairLink} href={`/typefaces/${f.slug}`}>Open typeface →</Link>}
           </div>
         ))}
       </div>
@@ -215,10 +216,10 @@ export function Related({ view }: { view: PlateView }) {
               <style>{view.similar.slice(0, SHOWN).map(fontFaceCss).join('')}</style>
               <ul className={css.similarRow} aria-label="Similar typefaces">
                 {view.similar.slice(0, SHOWN).map(s => (
-                  <li key={s.slug}><a href={`/typefaces/${s.slug}`}>
+                  <li key={s.slug}><Link href={`/typefaces/${s.slug}`}>
                     <span className={css.similarName} style={{ fontFamily: `'${familyOf(s.slug)}'` }}>{s.name}</span>
                     <small>Shares: {s.shared.join(', ')}</small>
-                  </a></li>
+                  </Link></li>
                 ))}
               </ul>
             </>

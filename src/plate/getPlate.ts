@@ -1,4 +1,4 @@
-import { eq, ne } from 'drizzle-orm';
+import { eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { typefaces } from '@/db/schema';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
@@ -35,9 +35,10 @@ function sharedTags(a: TypefaceContentT['tags'], b: TypefaceContentT['tags']) {
 }
 
 type Row = typeof typefaces.$inferSelect;
+type Other = Pick<Row, 'slug' | 'name' | 'content'> & { measured: Omit<MeasuredFacts, 'glyphs'> };
 const EVIDENCE_RANK = { sourced: 0, 'partly sourced': 1, inferred: 2 } as const;
 
-function faceOf(r: Row): PairingFace & { roles: TypefaceContentT['roles'] } {
+function faceOf(r: Other): PairingFace & { roles: TypefaceContentT['roles'] } {
   const wght = r.measured.axes.find(a => a.tag === 'wght');
   return {
     slug: r.slug, name: r.name, cls: r.content.tags.class, roles: r.content.roles, fontUrl: publicUrl(r.content.fontFile),
@@ -46,10 +47,10 @@ function faceOf(r: Row): PairingFace & { roles: TypefaceContentT['roles'] } {
   };
 }
 
-function pairingsFor(self: Row, others: Row[]): PairingView[] {
+function pairingsFor(self: Other, others: Other[]): PairingView[] {
   const partnerName = (p: PairingView) => (p.main.slug === self.slug ? p.secondary.name : p.main.name);
   const bySlug = new Map([self, ...others].map(r => [r.slug, r]));
-  const pairs: { lead: Row; p: TypefaceContentT['pairings'][number] }[] = [
+  const pairs: { lead: Other; p: TypefaceContentT['pairings'][number] }[] = [
     ...self.content.pairings.map(p => ({ lead: self, p })),
     ...others.flatMap(o => o.content.pairings.filter(p => p.with === self.slug).map(p => ({ lead: o, p }))),
   ];
@@ -68,7 +69,11 @@ function pairingsFor(self: Row, others: Row[]): PairingView[] {
 export async function getPlate(db: Db, slug: string): Promise<PlateView | null> {
   const [row] = await db.select().from(typefaces).where(eq(typefaces.slug, slug));
   if (!row) return null;
-  const others = await db.select().from(typefaces).where(ne(typefaces.slug, slug));
+  // Other typefaces only need their content and summary facts, not their full glyph lists.
+  const others: Other[] = await db.select({
+    slug: typefaces.slug, name: typefaces.name, content: typefaces.content,
+    measured: sql<Omit<MeasuredFacts, 'glyphs'>>`${typefaces.measured} - 'glyphs'`,
+  }).from(typefaces).where(ne(typefaces.slug, slug));
   const c = row.content;
 
   const similar = others.flatMap(o => {

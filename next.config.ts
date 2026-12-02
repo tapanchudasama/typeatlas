@@ -6,5 +6,10 @@ const nextConfig: NextConfig = {
   // The plate route reads content and font files at runtime to build its database;
   // make sure a serverless bundle ships them.
   outputFileTracingIncludes: { '/typefaces/[slug]': ['./content/**/*', './public/fonts/**/*'] },
+  // Font files are large and rarely change. Cache them for a week, then revalidate in the background,
+  // so moving between pages does not re-check every font.
+  async headers() {
+    return [{ source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }];
+  },
 };
 export default nextConfig;
