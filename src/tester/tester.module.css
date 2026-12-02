@@ -17,3 +17,8 @@
 .featureGroups { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 14px 28px; border-top: 1px solid var(--ink); padding-top: 12px; }
 .featureGroup { display: flex; flex-direction: column; gap: 6px; }
 .groupLabel { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+
+.proof { border-top: 1px solid var(--ink); padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.proofLine { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: baseline; border-top: 1px solid rgba(21,19,15,.2); padding-top: 8px; }
+.proofText { overflow-wrap: anywhere; color: var(--ink); }
+@media (max-width: 700px) { .proofLine { grid-template-columns: minmax(0, 1fr); gap: 2px; } }

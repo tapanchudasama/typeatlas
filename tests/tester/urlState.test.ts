@@ -63,3 +63,26 @@ describe('featureGroups', () => {
     expect(featureGroups([])).toEqual([]);
   });
 });
+
+import { proofLines } from '@/tester/urlState';
+
+describe('proofLines', () => {
+  it('gives a line of test text for each feature group the font has, in group order', () => {
+    const lines = proofLines(['liga', 'onum', 'smcp', 'frac', 'ss01']);
+    expect(lines.map(l => l.label)).toEqual(['Ligatures', 'Numerals', 'Capitals', 'Fractions & positions', 'Alternates']);
+  });
+  it('uses text that can actually show the feature', () => {
+    const t = Object.fromEntries(proofLines(['liga', 'onum', 'smcp', 'frac', 'sups', 'ordn', 'ss01', 'case']).map(l => [l.label, l.text]));
+    expect(t.Ligatures).toMatch(/ffi/);                 // letter pairs that ligate
+    expect(t.Numerals).toMatch(/0123456789/);           // every digit
+    expect(t.Capitals).toMatch(/[a-z]/);                // lowercase for small caps...
+    expect(t.Capitals).toMatch(/\([A-Z-]+\)/);          // ...and capitals beside brackets for case-sensitive forms
+    expect(t['Fractions & positions']).toMatch(/1\/2/); // fractions
+    expect(t['Fractions & positions']).toMatch(/\d(st|nd|a|o)/); // ordinals
+    expect(t.Alternates).toMatch(/[gaRQ]/);
+  });
+  it('has no line for "Other" features and none when the font has no groups', () => {
+    expect(proofLines(['kern', 'size'])).toEqual([]);
+    expect(proofLines([])).toEqual([]);
+  });
+});

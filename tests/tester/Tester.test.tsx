@@ -64,4 +64,20 @@ describe('Tester', () => {
     expect(within(screen.getByRole('group', { name: 'Numerals' })).getByRole('button', { name: 'onum' })).toBeInTheDocument();
     expect(within(screen.getByRole('group', { name: 'Alternates' })).getByRole('button', { name: 'ss01' })).toBeInTheDocument();
   });
+  it('shows proof text for the feature groups the font has, using the same feature settings', () => {
+    setup(AXES, ['liga', 'onum', 'kern']);
+    const proof = screen.getByRole('region', { name: 'Feature proof' });
+    expect(within(proof).getByText('Ligatures')).toBeInTheDocument();
+    expect(within(proof).getByText('Numerals')).toBeInTheDocument();
+    expect(within(proof).queryByText('Capitals')).toBeNull();      // the font has none
+    const numerals = within(proof).getByText(/0123456789/);
+    expect(numerals.style.fontFeatureSettings).not.toMatch(/onum/);
+    fireEvent.click(screen.getByRole('button', { name: 'onum' }));
+    expect(numerals.style.fontFeatureSettings).toMatch(/["']onum["']/);   // jsdom drops the default value 1
+    expect(numerals.style.fontFeatureSettings).not.toMatch(/onum["'] 0/);
+  });
+  it('shows no proof panel for a font without any grouped features', () => {
+    setup([], ['kern']);
+    expect(screen.queryByRole('region', { name: 'Feature proof' })).toBeNull();
+  });
 });

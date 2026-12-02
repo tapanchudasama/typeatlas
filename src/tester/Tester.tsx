@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Axis } from '@/fonts/measure';
-import { DEFAULT_ON, LIMITS, featureGroups, serialiseState, styleFor, userFeatures, type TesterState } from './urlState';
+import { DEFAULT_ON, LIMITS, featureGroups, proofLines, serialiseState, styleFor, userFeatures, type TesterState } from './urlState';
 import { NumberSlider } from './NumberSlider';
 import css from './tester.module.css';
 
@@ -23,6 +23,7 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
   }, [s, axes, syncUrl]);
 
   const toggles = userFeatures(features);
+  const proof = proofLines(toggles);
 
   const readout = [`${s.size}px`, `lh ${s.leading}`, `tr ${s.tracking}`, ...axes.map(a => `${a.tag} ${s.axes[a.tag]}`)];
 
@@ -60,6 +61,17 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
       <textarea className={css.sample} aria-label="Sample text" placeholder="Type something to test"
         value={s.text} maxLength={500} onChange={e => patch({ text: e.target.value })}
         style={{ fontFamily: `'${family}'`, ...styleFor(s) }} spellCheck={false} />
+      {proof.length > 0 && (
+        <section className={css.proof} aria-label="Feature proof">
+          <p className={css.groupLabel}>Proof: test text for this font&apos;s features, with your settings</p>
+          {proof.map(l => (
+            <div key={l.label} className={css.proofLine}>
+              <span className={css.groupLabel}>{l.label}</span>
+              <div className={css.proofText} style={{ fontFamily: `'${family}'`, ...styleFor(s), fontSize: '32px' }}>{l.text}</div>
+            </div>
+          ))}
+        </section>
+      )}
     </div>
   );
 }
