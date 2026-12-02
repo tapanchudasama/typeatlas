@@ -1,6 +1,7 @@
 .inspector { display: grid; grid-template-columns: minmax(280px, 420px) 1fr; gap: 24px; }
-.view { background: var(--paper); border: 1px solid var(--ink); align-self: start; }
-.view svg { width: 100%; height: auto; display: block; }
+/* Pinned under the two sticky bars (52px + ~45px) so the glyph stays in view while the grid scrolls. */
+.view { background: var(--paper); border: 1px solid var(--ink); align-self: start; position: sticky; top: 112px; }
+.view svg { width: 100%; height: auto; display: block; max-height: calc(100vh - 112px - 160px); } /* leave room for the metrics list */
 .view svg line { stroke-width: 3; stroke-dasharray: 12 12; }
 .baseline { stroke: var(--ink); } .xheight { stroke: var(--terracotta); } .capheight { stroke: var(--cobalt); }
 .ascender, .descender { stroke: var(--olive); }
@@ -12,4 +13,4 @@
 .grid button { aspect-ratio: 1; font-family: inherit; font-size: 26px; background: transparent; border: 0; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); cursor: pointer; color: var(--ink); }
 .grid button:hover, .grid button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 .empty { font: 12px var(--mono); color: var(--ink-2); }
-@media (max-width: 800px) { .inspector { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 800px) { .inspector { grid-template-columns: minmax(0, 1fr); } .view { position: static; } .view svg { max-height: none; } }
