@@ -4,7 +4,8 @@ import { sql } from 'drizzle-orm';
 import { mkdirSync } from 'node:fs';
 import * as schema from './schema';
 
-export function createDb(dataDir = process.env.PGLITE_DIR ?? '.data/pglite') {
+// In-memory by default: hosts like serverless can't write to the app folder. Set PGLITE_DIR to persist.
+export function createDb(dataDir = process.env.PGLITE_DIR ?? 'memory://') {
   if (!dataDir.includes('://')) mkdirSync(dataDir, { recursive: true });
   return drizzle(new PGlite(dataDir), { schema });
 }
@@ -23,6 +24,12 @@ export async function migrate(db: Db) {
 
 let shared: Promise<Db> | undefined;
 export function getDb(): Promise<Db> {
-  shared ??= (async () => { const db = createDb(); await migrate(db); return db; })();
+  shared ??= (async () => {
+    const db = createDb();
+    await migrate(db);
+    const { seed } = await import('./seed'); // lazy: seed.ts imports this module
+    await seed(db);                          // content lives in the repo; build the DB from it on first request
+    return db;
+  })();
   return shared;
 }

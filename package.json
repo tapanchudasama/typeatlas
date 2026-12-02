@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "seed": "tsx src/db/seed.ts",
     "fonts": "bash scripts/fetch-fonts.sh"
   },
   "dependencies": {
