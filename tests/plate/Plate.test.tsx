@@ -17,10 +17,11 @@ describe('Plate', () => {
     show();
     expect(screen.getByText(/History not yet written/)).toBeInTheDocument();
   });
-  it('numbers story sources and links them', () => {
+  it('shows the story text without reference markers or a source list', () => {
     show({ story: [{ text: 'A sourced claim.', sources: ['https://example.org/a'] }] });
-    expect(screen.getByRole('link', { name: '[1]' })).toHaveAttribute('href', '#src-1');
-    expect(screen.getByRole('link', { name: 'https://example.org/a' })).toBeInTheDocument();
+    expect(screen.getByText('A sourced claim.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '[1]' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'https://example.org/a' })).toBeNull();
   });
   it('marks unreviewed tags as Awaiting review', () => {
     show();

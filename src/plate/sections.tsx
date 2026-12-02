@@ -52,20 +52,13 @@ export function Header({ view, family }: { view: PlateView; family: string }) {
 }
 
 export function Story({ view }: { view: PlateView }) {
-  const sources = [...new Set(view.story.flatMap(s => s.sources))];
   return (
     <Block id="story" title="Story">
       {view.story.length === 0 ? (
         <p className={css.note}>History not yet written. Typeatlas only publishes sourced history.</p>
       ) : (
         <div className={css.story}>
-          {view.story.map((s, i) => (
-            <p key={i}>{s.text}{s.sources.map(u => {
-              const n = sources.indexOf(u) + 1;
-              return <sup key={u}><a href={`#src-${n}`}>[{n}]</a></sup>;
-            })}</p>
-          ))}
-          <ol className={css.sources}>{sources.map((u, i) => <li key={u} id={`src-${i + 1}`}><a href={u} {...ext}>{u}</a></li>)}</ol>
+          {view.story.map((s, i) => <p key={i}>{s.text}</p>)}
         </div>
       )}
     </Block>
