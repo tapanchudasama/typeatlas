@@ -66,7 +66,7 @@ describe('getPlate', () => {
     const a = noTags;
     const b = a.replace(/slug: fraunces/, 'slug: other').replace('name: Fraunces', 'name: Other').replace('plateNumber: 14', 'plateNumber: 15');
     const p = (await getPlate(await dbWith({ 'a.yaml': a, 'b.yaml': b }), 'fraunces'))!;
-    expect(p.similar).toEqual([{ slug: 'other', name: 'Other', shared: ['class'] }]);
+    expect(p.similar).toEqual([{ slug: 'other', name: 'Other', shared: ['class'], fontUrl: p.fontUrl, wght: { min: 100, max: 900 } }]);
   });
   it('lists the most similar typefaces first', async () => {
     const t = (cls: string, a: string) => `tags: { class: ${cls}, aStorey: ${a}, gStorey: null, terminals: null, apertures: null, contrast: null }`;

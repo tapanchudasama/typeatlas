@@ -25,7 +25,7 @@ export type PlateView = {
   usage: TypefaceContentT['usage'];
   roles: TypefaceContentT['roles'];
   pairings: PairingView[];
-  similar: { slug: string; name: string; shared: string[] }[];
+  similar: { slug: string; name: string; shared: string[]; fontUrl: string; wght: { min: number; max: number } | null }[];
 };
 
 export const publicUrl = (file: string) => '/' + file.split('/').map(encodeURIComponent).join('/');
@@ -75,7 +75,8 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     const shared = sharedTags(c.tags, o.content.tags);
     const sameMono = o.measured.isMonospace === row.measured.isMonospace;
     const hit = shared.includes('class') || (sameMono && shared.length >= 1);
-    return hit ? [{ slug: o.slug, name: o.name, shared }] : [];
+    const { fontUrl, wght } = faceOf(o);
+    return hit ? [{ slug: o.slug, name: o.name, shared, fontUrl, wght }] : [];
   }).sort((a, b) => b.shared.length - a.shared.length || a.name.localeCompare(b.name));
 
   return {

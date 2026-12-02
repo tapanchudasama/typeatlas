@@ -51,9 +51,17 @@ describe('Pairings on the typeface page', () => {
 
 describe('Similar on the typeface page', () => {
   it('shows at most three, most similar first', () => {
-    const similar = ['a', 'b', 'c', 'd'].map(s => ({ slug: s, name: s.toUpperCase(), shared: ['class'] }));
+    const similar = ['a', 'b', 'c', 'd'].map(s => ({ slug: s, name: s.toUpperCase(), shared: ['class'], fontUrl: `/fonts/${s}.ttf`, wght: { min: 100, max: 900 } }));
     const v = plateView({ similar }); render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
     const links = screen.getAllByRole('link').filter(l => /^\/typefaces\/[abcd]$/.test(l.getAttribute('href') ?? ''));
     expect(links.map(l => l.getAttribute('href'))).toEqual(['/typefaces/a', '/typefaces/b', '/typefaces/c']);
+  });
+  it('sets each similar typeface name in its own font, side by side in one list', () => {
+    const similar = ['a', 'b'].map(s => ({ slug: s, name: s.toUpperCase(), shared: ['class'], fontUrl: `/fonts/${s}.ttf`, wght: { min: 100, max: 900 } }));
+    const v = plateView({ similar }); const { container } = render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
+    const list = screen.getByRole('list', { name: 'Similar typefaces' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(list).getByText('A')).toHaveStyle({ fontFamily: "'pair-a'" });
+    expect(container.innerHTML).toContain("font-family:'pair-a'");
   });
 });

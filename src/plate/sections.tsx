@@ -154,7 +154,8 @@ const REASON = {
   'missing-coverage': 'Fills a coverage gap', 'mono-for-code': 'Monospace for code',
 } as const;
 const familyOf = (slug: string) => `pair-${slug}`;
-const wghtRange = (f: PairingFace) => (f.wght ? `${f.wght.min} ${f.wght.max}` : 'normal');
+const fontFaceCss = (f: { slug: string; fontUrl: string; wght: PairingFace['wght'] }) =>
+  `@font-face{font-family:'${familyOf(f.slug)}';src:url('${f.fontUrl}') format('truetype');font-weight:${f.wght ? `${f.wght.min} ${f.wght.max}` : 'normal'};font-display:swap}`;
 
 function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }) {
   const [mainRole, secRole] = PAIR_ROLE[p.kind];
@@ -192,7 +193,7 @@ const SHOWN = 3;
 
 function Pairings({ view }: { view: PlateView }) {
   const partners = new Map(view.pairings.flatMap(p => [p.main, p.secondary]).map(f => [f.slug, f]));
-  const fontFaces = [...partners.values()].map(f => `@font-face{font-family:'${familyOf(f.slug)}';src:url('${f.fontUrl}') format('truetype');font-weight:${wghtRange(f)};font-display:swap}`).join('');
+  const fontFaces = [...partners.values()].map(fontFaceCss).join('');
   const shown = view.pairings.slice(0, SHOWN); const more = view.pairings.slice(SHOWN);
   return (
     <div className={css.pairs}>
@@ -217,9 +218,20 @@ export function Related({ view }: { view: PlateView }) {
   return (
     <Block id="related" title="Related">
       <div className={css.rel}>
-        <div><h3>Similar — computed from Characteristics</h3>
-          {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more typefaces.</p>
-            : view.similar.slice(0, SHOWN).map(s => <a key={s.slug} href={`/typefaces/${s.slug}`}>{s.name}<small>Shares: {s.shared.join(', ')}</small></a>)}</div>
+        <div className={css.pairs}><h3>Similar — computed from Characteristics</h3>
+          {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more typefaces.</p> : (
+            <>
+              <style>{view.similar.slice(0, SHOWN).map(fontFaceCss).join('')}</style>
+              <ul className={css.similarRow} aria-label="Similar typefaces">
+                {view.similar.slice(0, SHOWN).map(s => (
+                  <li key={s.slug}><a href={`/typefaces/${s.slug}`}>
+                    <span className={css.similarName} style={{ fontFamily: `'${familyOf(s.slug)}'` }}>{s.name}</span>
+                    <small>Shares: {s.shared.join(', ')}</small>
+                  </a></li>
+                ))}
+              </ul>
+            </>
+          )}</div>
         <Pairings view={view} />
       </div>
     </Block>
