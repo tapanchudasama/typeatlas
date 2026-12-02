@@ -15,9 +15,11 @@
 
 .index { padding: 40px var(--m) 0; }
 .indexHead { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 24px; align-items: end; padding-bottom: 18px; }
-.indexHead h2, .atlas h2 { font: 400 clamp(36px, 4.5vw, 56px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+.indexHead h1, .indexHead h2, .atlas h2 { font: 400 clamp(36px, 4.5vw, 56px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
 .facets { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); }
-.facet { padding: 10px 14px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 6px; min-width: 130px; font-size: 13px; }
+.facet { flex: 1 1 auto; padding: 10px 14px; border-right: 1px solid var(--ink); display: flex; flex-direction: column; gap: 6px; min-width: 130px; font-size: 13px; }
+.facet:last-child { border-right: 0; }
+.facets { border-right: 1px solid var(--ink); }
 .facet:last-child { border-right: 0; }
 .facetLabel { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
 .facet a { margin-right: 10px; text-decoration: none; padding: 1px 4px; display: inline-block; }

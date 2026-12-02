@@ -65,4 +65,16 @@ describe('Home', () => {
     expect(screen.queryByText(/Type in the Wild/)).toBeNull();
     expect(screen.queryByText(/Stories/)).toBeNull();
   });
+  it('hides the Letter of the Week while a filter is active, so the Index opens at the top', () => {
+    const f = { class: 'monospace' };
+    render(<Home view={view({ cards: [ALL[1]], filters: f, facets: buildFacets(ALL, f) })} />);
+    expect(screen.queryByRole('region', { name: 'Letter of the Week' })).toBeNull();
+    expect(screen.queryByRole('heading', { level: 1, name: 'The ear of the g' })).toBeNull();
+    expect(screen.getByRole('heading', { level: 1, name: 'The Index' })).toBeInTheDocument();
+  });
+  it('shows the Letter again once filters are cleared', () => {
+    render(<Home view={view()} />);
+    expect(screen.getByRole('region', { name: 'Letter of the Week' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'The Index' })).toBeInTheDocument();
+  });
 });

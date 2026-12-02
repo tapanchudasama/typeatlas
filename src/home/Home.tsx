@@ -7,11 +7,11 @@ const pad = (n: number) => String(n).padStart(3, '0');
 const weekLabel = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
-function faces(view: HomeView) {
+function faces(view: HomeView, showLetter: boolean) {
   const rule = (family: string, url: string, wght: [number, number] | null) =>
     `@font-face{font-family:${JSON.stringify(family)};src:url(${JSON.stringify(url)}) format("truetype");font-weight:${wght ? wght.join(' ') : 'normal'};font-display:swap}`;
   const list = view.all.map(c => rule(`idx-${c.slug}`, c.fontUrl, c.wght));
-  if (view.letter) list.push(rule('letter-face', view.letter.typeface.fontUrl, view.letter.typeface.wght));
+  if (showLetter && view.letter) list.push(rule('letter-face', view.letter.typeface.fontUrl, view.letter.typeface.wght));
   return list.join('');
 }
 
@@ -49,12 +49,12 @@ function LetterHero({ letter }: { letter: LetterView }) {
   );
 }
 
-function Index({ view }: { view: HomeView }) {
-  const filtered = Object.keys(view.filters).length > 0;
+function Index({ view, filtered }: { view: HomeView; filtered: boolean }) {
+  const Heading = filtered ? 'h1' : 'h2'; // the page's h1 is the Letter's title unless the Letter is hidden
   return (
     <section className={css.index} aria-labelledby="index-h">
       <div className={css.indexHead}>
-        <h2 id="index-h">The Index</h2>
+        <Heading id="index-h">The Index</Heading>
         <div className={css.facets}>
           {view.facets.map(f => (
             <div key={f.key} className={css.facet}>
@@ -118,11 +118,14 @@ function Atlas({ all }: { all: Card[] }) {
 }
 
 export function Home({ view }: { view: HomeView }) {
+  // A filtered view opens straight on the Index: the full-height Letter would push the results off screen.
+  const filtered = Object.keys(view.filters).length > 0;
+  const showLetter = !filtered && !!view.letter;
   return (
     <>
-      <style>{faces(view)}</style>
-      {view.letter && <LetterHero letter={view.letter} />}
-      <Index view={view} />
+      <style>{faces(view, showLetter)}</style>
+      {showLetter && view.letter && <LetterHero letter={view.letter} />}
+      <Index view={view} filtered={filtered || !view.letter} />
       <Atlas all={view.all} />
     </>
   );
