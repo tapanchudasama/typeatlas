@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Compact over roomy"
-      text: "A tightly spaced sans sets the headline and a slab serif sets the reading text. The two differ in build and in spacing, which keeps their roles easy to tell apart."
+      heading: "Your Week in Review"
+      text: "You opened the app on five days and finished three of your four goals. Tuesday was your busiest day, and Friday your quietest."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Two sans, two jobs"
-      text: "Inter Tight heads the page at display sizes, and Source Sans 3 handles the paragraph. Both are sans serifs, so the pairing leans on spacing and size rather than serif against sans."
+      heading: "Notification Settings"
+      text: "Alerts are on for mentions and replies. Turn them off for a channel, or for everything, and change your mind whenever you like."

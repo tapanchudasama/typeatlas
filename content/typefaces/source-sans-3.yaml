@@ -29,8 +29,8 @@ pairings:
     reason: mono-for-code
     basis: principle
     sample:
-      heading: "A guide that reads and runs"
-      text: "Source Sans 3 sets the instructions and JetBrains Mono sets the commands. The code face is the only monospaced one, so every command stands apart from the prose."
+      heading: "Set Up the Project"
+      text: "Install the packages, then start the development server. The page reloads whenever you save a file."
       code: |-
         pnpm install
         pnpm dev

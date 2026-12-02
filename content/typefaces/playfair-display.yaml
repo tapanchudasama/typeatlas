@@ -33,12 +33,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Letters, set with intent"
-      text: "The headline is set in Playfair Display and this paragraph in Bitter. One face announces the page, the other carries the reading, and each is used at the sizes it was made for."
+      heading: "The Last Train to Aldersgate"
+      text: "The rain had stopped by the time she reached the station, and the platform smelled of wet iron. She counted the lamps twice, then went in to wait."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "The shape of a good sentence"
-      text: "A high-contrast serif over a plain, open sans. The headline gets the drama; the paragraph underneath stays quiet so that longer reading is not tiring."
+      heading: "A Quiet Year in the Archive"
+      text: "Most mornings the reading room is empty. The catalogue cards are soft at the edges, and the only sound is the radiator ticking against the wall."

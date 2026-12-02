@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Type for tools and text"
-      text: "A sans headline over a slab body. The roles are fixed: the sans heads short lines, and the slab carries the reading."
+      heading: "Notes From the Edge of the Network"
+      text: "The first prototype ran for eleven minutes before it overheated. The second one lasted a whole afternoon, and we stopped touching it."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Headlines with some character"
-      text: "Space Grotesk takes the title and Source Sans 3 takes the body. The headline has a distinct personality while the paragraph stays plain and easy to read."
+      heading: "Build It, Break It, Write It Down"
+      text: "Most of what we learned came from the second attempt. Keep the notes short, date every entry, and never trust the first reading."

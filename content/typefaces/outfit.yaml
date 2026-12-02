@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Round letters, firm slabs"
-      text: "Outfit sets a geometric headline and Bitter sets the paragraph. The even, circular forms of the heading contrast with the heavier serifs of the text."
+      heading: "Hello, We Are Open"
+      text: "Pull up a chair. The coffee is fresh, the tables are quiet, and the window seat is yours if you want it."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Clean lines, clear text"
-      text: "A geometric sans headline above a humanist sans paragraph. This is the weakest of the pairings here: the two are close in kind, so the difference is mostly in shape."
+      heading: "Bookings Open Every Day"
+      text: "Come in from eight in the morning. Bring a friend, a laptop, or nothing at all."

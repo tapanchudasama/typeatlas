@@ -32,7 +32,8 @@ pairings:
     reason: mono-for-code
     basis: principle
     sample:
-      heading: "Documentation, set properly"
-      text: "Bitter carries the explanation and JetBrains Mono carries the code. Keeping code in its own face makes a snippet easy to find in the middle of a paragraph."
+      heading: "Getting Started"
+      text: "Run the install command from the project folder. The first time takes a minute, and after that it is instant."
       code: |-
-        const pair = { text: "Bitter", code: "JetBrains Mono" };
+        pnpm install
+        pnpm build

@@ -143,6 +143,10 @@ pairings:
 
 Validation: a pairing may not put a typeface in a role it isn't approved for (§3 rules 1 to 3), and needs a reason.
 
+### Sample text (implemented)
+
+Each pairing's headline and paragraph are specimen copy written by us, in the mood of the faces: a literary line for Playfair Display, a warm kitchen one for Fraunces, product text for Inter Tight, and so on. The moods are our reading, not sourced, and the copy makes no factual claims.
+
 ### Pairing score (implemented)
 
 Each typeface page shows its best three pairings, best first, and tucks the rest away. The score is **ours**, a rule of thumb out of 9, and the page says so. The thresholds are editorial choices (§7).

@@ -32,12 +32,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Soft serif, steady slab"
-      text: "Fraunces carries the headline at a large size, where its detail has room. Bitter takes the paragraph, a sturdier voice for the text that follows the title."
+      heading: "Honey, Salt and Burnt Toast"
+      text: "Grandmother kept the good bread knife in the drawer with the string. We were never allowed to touch it, so of course we did."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "A quiet voice under a loud one"
-      text: "The headline leans on the expressive display serif. The body stays in a calm sans, so the page has one place that performs and one place that reads."
+      heading: "Soft Butter, Slow Mornings"
+      text: "Leave the butter out overnight and the loaf is better the second day, if it lasts that long. Eat it standing up, with the radio on."
