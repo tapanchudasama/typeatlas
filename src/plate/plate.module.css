@@ -58,10 +58,6 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .pairTogether h4 { font-weight: 700; font-size: clamp(32px, 4.5vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 14px; }
 .pairTogether p { font-size: 18px; line-height: 1.55; max-width: 62ch; }
 .pairTogether pre { margin-top: 16px; padding: 12px 14px; background: var(--paper-2); font-size: 15px; line-height: 1.5; overflow-x: auto; }
-.pairWhy { border-top: 1px solid var(--ink); padding: 12px 16px; background: var(--paper-2); font-size: 14px; }
-.pairWhy > summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; }
-.pairWhy p { margin: 10px 0 6px; color: var(--ink-2); }
-.pairWhy li { margin: 6px 0; line-height: 1.45; }
 .pairMore > summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; margin: 0 0 16px; }
 @media (max-width: 800px) { .pairRoles { grid-template-columns: minmax(0, 1fr); } .pairRole + .pairRole { border-left: 0; border-top: 1px solid var(--ink); } }
 .get { background: var(--ink); color: var(--paper); }

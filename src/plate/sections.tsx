@@ -149,10 +149,6 @@ export function Usage({ view }: { view: PlateView }) {
 }
 
 const PAIR_ROLE = { text: ['Heading & display', 'Text'], code: ['Text', 'Code'] } as const;
-const REASON = {
-  'shared-structure': 'Shared structure', 'shared-character': 'Shared character', 'contrast-of-role': 'Contrast of role',
-  'missing-coverage': 'Fills a coverage gap', 'mono-for-code': 'Monospace for code',
-} as const;
 const familyOf = (slug: string) => `pair-${slug}`;
 const fontFaceCss = (f: { slug: string; fontUrl: string; wght: PairingFace['wght'] }) =>
   `@font-face{font-family:'${familyOf(f.slug)}';src:url('${f.fontUrl}') format('truetype');font-weight:${f.wght ? `${f.wght.min} ${f.wght.max}` : 'normal'};font-display:swap}`;
@@ -180,11 +176,6 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
         <p style={{ fontFamily: `'${familyOf(p.kind === 'code' ? p.main.slug : p.secondary.slug)}'` }}>{p.sample.text}</p>
         {p.sample.code && <pre style={{ fontFamily: `'${familyOf(p.secondary.slug)}'` }}>{p.sample.code}</pre>}
       </div>
-      <details className={css.pairWhy}>
-        <summary>Why this pairing · {REASON[p.reason]} · {p.basis}</summary>
-        <p>The pairing is our editorial choice, ranked by our own rule of thumb rather than a published standard.</p>
-        <ul>{p.score.factors.map(f => <li key={f.key}><b>{f.label}.</b> {f.detail}</li>)}</ul>
-      </details>
     </article>
   );
 }

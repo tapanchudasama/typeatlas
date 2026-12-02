@@ -24,14 +24,13 @@ describe('Pairings on the typeface page', () => {
     expect(screen.getByText('1 more pairing').closest('details')).toContainElement(cards[3]);
     expect(screen.getByText('1 more pairing').closest('details')).not.toContainElement(cards[2]);
   });
-  it('shows no score and no evidence label on the card, only the reasons in the fold', () => {
+  it('shows no score, evidence label or reasoning on the card', () => {
     show([pairing('a', 8)]);
-    expect(screen.queryByText(/Roles (sourced|inferred|partly)/)).toBeNull();
     expect(screen.queryByText(/score/i)).toBeNull();
     expect(screen.queryByText(/\d+ of \d+/)).toBeNull();
-    expect(screen.queryByText(/\d\/\d/)).toBeNull();
-    expect(screen.getByText(/rather than a published standard/)).toBeInTheDocument();
-    expect(screen.getByText(/Roles are evidenced\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Roles (sourced|inferred|partly)/)).toBeNull();
+    expect(screen.queryByText(/Why this pairing/)).toBeNull();
+    expect(screen.queryByText(/contrast of role/i)).toBeNull();
   });
   it('fixes the roles: heading face first, text face second, and links only to the partner', () => {
     show([pairing('a', 8)]);
