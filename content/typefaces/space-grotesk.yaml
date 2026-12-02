@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Notes From the Edge of the Network"
-      text: "The first prototype ran for eleven minutes before it overheated. The second one lasted a whole afternoon, and we stopped touching it."
+      heading: "Signal lost over Sector Nine"
+      text: "The probe stopped answering at 03:14. We kept the channel open all night, listening to static and arguing about coffee."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Build It, Break It, Write It Down"
-      text: "Most of what we learned came from the second attempt. Keep the notes short, date every entry, and never trust the first reading."
+      heading: "Field notes, day 12"
+      text: "Battery at 40 percent. The antenna survived the storm, the notebook did not. Moving north at first light."

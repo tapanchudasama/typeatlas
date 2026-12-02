@@ -33,12 +33,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "The Last Train to Aldersgate"
-      text: "The rain had stopped by the time she reached the station, and the platform smelled of wet iron. She counted the lamps twice, then went in to wait."
+      heading: "Chapter One: A Letter Arrives Late"
+      text: "It was past midnight when the letter came, folded small and smelling of the sea. My mother read it twice by the window and said nothing, which was how I knew."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "A Quiet Year in the Archive"
-      text: "Most mornings the reading room is empty. The catalogue cards are soft at the edges, and the only sound is the radiator ticking against the wall."
+      heading: "On Reading in Winter"
+      text: "There is a particular pleasure in a book opened late, with the lamp low and the house gone quiet. The story seems to lean a little closer."

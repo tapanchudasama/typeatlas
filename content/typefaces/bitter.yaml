@@ -32,8 +32,8 @@ pairings:
     reason: mono-for-code
     basis: principle
     sample:
-      heading: "Getting Started"
-      text: "Run the install command from the project folder. The first time takes a minute, and after that it is instant."
+      heading: "Install the package"
+      text: "Open a terminal in the project folder and run the commands below. It takes about a minute, and you only need to do it once."
       code: |-
         pnpm install
         pnpm build

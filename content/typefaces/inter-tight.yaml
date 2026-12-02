@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Your Week in Review"
-      text: "You opened the app on five days and finished three of your four goals. Tuesday was your busiest day, and Friday your quietest."
+      heading: "Your order has shipped"
+      text: "Your parcel left the warehouse at 9:40 and is on its way. Delivery is expected by Thursday, and we will message you when it arrives."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Notification Settings"
-      text: "Alerts are on for mentions and replies. Turn them off for a channel, or for everything, and change your mind whenever you like."
+      heading: "Update available"
+      text: "Version 4.2 fixes sync errors and makes search faster. Install it now, or pick a time that suits you."

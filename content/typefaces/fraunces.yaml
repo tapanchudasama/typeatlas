@@ -32,12 +32,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Honey, Salt and Burnt Toast"
-      text: "Grandmother kept the good bread knife in the drawer with the string. We were never allowed to touch it, so of course we did."
+      heading: "Marmalade Sundays"
+      text: "We made it every January, the whole kitchen steaming, Dad stirring with a wooden spoon older than I am. Nobody was allowed to taste it until it set."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Soft Butter, Slow Mornings"
-      text: "Leave the butter out overnight and the loaf is better the second day, if it lasts that long. Eat it standing up, with the radio on."
+      heading: "The Good Biscuit Tin"
+      text: "Nobody ever kept biscuits in it. It held buttons, a tape measure and one very old stamp, and we all knew better than to ask."

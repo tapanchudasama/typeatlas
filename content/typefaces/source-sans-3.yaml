@@ -29,8 +29,7 @@ pairings:
     reason: mono-for-code
     basis: principle
     sample:
-      heading: "Set Up the Project"
-      text: "Install the packages, then start the development server. The page reloads whenever you save a file."
+      heading: "Run it locally"
+      text: "Start the development server and open the address it prints. Edit a file and the page updates as soon as you save."
       code: |-
-        pnpm install
         pnpm dev

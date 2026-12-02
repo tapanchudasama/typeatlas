@@ -31,12 +31,12 @@ pairings:
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Hello, We Are Open"
-      text: "Pull up a chair. The coffee is fresh, the tables are quiet, and the window seat is yours if you want it."
+      heading: "Plants, but make it easy"
+      text: "Pick a pot, pick a plant, and we handle the rest. Every order comes with a watering guide and a friendly reminder."
   - with: source-sans-3
     kind: text
     reason: contrast-of-role
     basis: convention
     sample:
-      heading: "Bookings Open Every Day"
-      text: "Come in from eight in the morning. Bring a friend, a laptop, or nothing at all."
+      heading: "Your day, sorted"
+      text: "Plan the week in one place. Add a task, set a time, and we will nudge you when it matters."
