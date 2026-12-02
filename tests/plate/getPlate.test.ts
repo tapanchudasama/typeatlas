@@ -30,7 +30,9 @@ describe('getPlate', () => {
     expect((await getPlate(await dbWith({ 'f.yaml': y }), 'fraunces'))!.pairings).toEqual([]);
   });
   it('computes similar typefaces from shared tags', async () => {
-    const a = fraunces.replace('class: null', 'class: old-style');
+    // Pin the tags so the test does not depend on what the real Fraunces content says.
+    const noTags = fraunces.replace(/^tags: .*$/m, 'tags: { class: old-style, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }');
+    const a = noTags;
     const b = a.replace(/slug: fraunces/, 'slug: other').replace('name: Fraunces', 'name: Other').replace('plateNumber: 14', 'plateNumber: 15');
     const p = (await getPlate(await dbWith({ 'a.yaml': a, 'b.yaml': b }), 'fraunces'))!;
     expect(p.similar).toEqual([{ slug: 'other', name: 'Other', shared: ['class'] }]);
