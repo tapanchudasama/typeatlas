@@ -1,0 +1,27 @@
+slug: jetbrains-mono
+name: JetBrains Mono
+plateNumber: 16
+fieldColour: olive
+fontFile: fonts/jetbrains-mono/JetBrainsMono[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/jetbrains-mono/OFL.txt }
+designers:
+  - { name: Philipp Nurullin, role: Type designer, sources: [https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/DESCRIPTION.en_us.html, https://github.com/JetBrains/JetBrainsMono/blob/master/AUTHORS.txt] }
+  - { name: Konstantin Bulenkov, role: Team lead, sources: [https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/DESCRIPTION.en_us.html, https://github.com/JetBrains/JetBrainsMono/blob/master/AUTHORS.txt] }
+foundry: { name: JetBrains, sources: [https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/METADATA.pb, https://www.jetbrains.com/lp/mono/] }
+released: null
+story:
+  - text: JetBrains Mono was made for the specific needs of developers. Its letters keep a standard monospace width, but the lowercase is drawn as tall as it can go. The project says this keeps lines of code at the length developers expect, and helps rendering at small sizes because each letter occupies more pixels.
+    sources: [https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/DESCRIPTION.en_us.html, https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://www.jetbrains.com/lp/mono/]
+  - text: The ovals are pushed toward a rectangular shape, with straight outer sides, so the eye meets fewer obstacles when scanning text vertically. Forms are kept simple and free of extra detail, and strokes end in a hard, radical cut that the project says fits the pixel grid better and gives the face a stricter, more technical personality.
+    sources: [https://www.jetbrains.com/lp/mono/]
+  - text: Characters that are easy to confuse are drawn apart. The 1, l and I are distinct, the zero has a dot inside while the O does not, and the comma has a different shape from the period. The italic leans only 9 degrees rather than the typical 11 to 12, and takes true-italic construction for just a, y and f.
+    sources: [https://www.jetbrains.com/lp/mono/]
+  - text: Code ligatures join operator sequences such as -> or != into single shapes, either to reduce noise by removing details or to balance whitespace by shifting glyphs. A version without ligatures, JetBrains Mono NL, is offered for editors that lack OpenType support. The weight axis runs through eight styles from Thin to ExtraBold, each with a matching italic.
+    sources: [https://github.com/JetBrains/JetBrainsMono/blob/master/README.md, https://www.jetbrains.com/lp/mono/]
+tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: "0O 1lI {[()]}", wght: 400 }
+  - { text: "Handgloves", wght: 100 }
+  - { text: "if (x != 0) -> y;", wght: 600 }
+  - { text: "Quixotic", wght: 800 }
+getIt: { label: JetBrains Mono site, url: https://www.jetbrains.com/lp/mono/ }

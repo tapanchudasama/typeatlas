@@ -50,3 +50,13 @@ describe('URL writes', () => {
     expect(sample()).toBeInTheDocument();
   });
 });
+
+describe('contextual alternates (code ligatures)', () => {
+  it('offers calt as a pressed toggle, because turning it off visibly changes fonts like JetBrains Mono', () => {
+    render(<Tester family="JetBrains Mono" axes={AXES} features={['calt', 'zero', 'kern']} initialState={defaultState(AXES)} syncUrl />);
+    const calt = screen.getByRole('button', { name: 'calt' });
+    expect(calt).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(calt);
+    expect(sample().style.fontFeatureSettings).toMatch(/["']calt["'] 0/);
+  });
+});

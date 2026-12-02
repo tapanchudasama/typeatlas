@@ -8,9 +8,9 @@ const DEFAULTS = { size: 96, leading: 1.1, tracking: 0 };
 const MAX_TEXT = 500;
 
 // Shaping features the browser always applies; toggling them does nothing visible.
-const REQUIRED_FEATURES = ['rvrn', 'ccmp', 'locl', 'mark', 'mkmk', 'rlig', 'abvm', 'blwm', 'curs', 'dist', 'init', 'medi', 'fina', 'isol', 'ljmo', 'vjmo', 'tjmo', 'rclt', 'calt', 'clig', 'vert', 'vrt2'];
+const REQUIRED_FEATURES = ['rvrn', 'ccmp', 'locl', 'mark', 'mkmk', 'rlig', 'abvm', 'blwm', 'curs', 'dist', 'init', 'medi', 'fina', 'isol', 'ljmo', 'vjmo', 'tjmo', 'rclt', 'vert', 'vrt2'];
 // On by default in browsers: their pill starts pressed and toggling emits 'x' 0.
-export const DEFAULT_ON = ['kern', 'liga'];
+export const DEFAULT_ON = ['kern', 'liga', 'calt', 'clig']; // calt = code ligatures in fonts like JetBrains Mono
 /** Features worth offering as toggles. `TesterState.features` holds those toggled away from the browser default. */
 export const userFeatures = (features: string[]) => features.filter(f => !REQUIRED_FEATURES.includes(f));
 

@@ -1,0 +1,24 @@
+slug: inter-tight
+name: Inter Tight
+plateNumber: 15
+fieldColour: terracotta
+fontFile: fonts/inter-tight/InterTight[wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/inter-tight/OFL.txt }
+designers:
+  - { name: Rasmus Andersson, role: Typeface design, sources: [https://github.com/google/fonts/blob/main/ofl/intertight/METADATA.pb, https://github.com/rsms/inter-gf-tight/blob/main/AUTHORS.txt] }
+foundry: null
+released: null
+story:
+  - text: Inter Tight is a specialized version of Inter with tighter spacing, made for display use. The letterforms come from Inter, so the differences are in how the letters sit next to each other rather than in their shapes.
+    sources: [https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html, https://github.com/rsms/inter-gf-tight]
+  - text: The upstream repository says the tighter version was made for Google Workspace, which gives no control over letter spacing, so the tightness is built into the font. It does not receive updates or improvements from standard Inter. Compared with Inter, the spacing change is 0 units at Thin, -48 at Regular and -24 at Black.
+    sources: [https://github.com/rsms/inter-gf-tight]
+  - text: The parent project describes Inter as a typeface designed for computer screens, with a tall x-height. Inter Tight has a single weight axis running from 100 to 900, and the Google Fonts release includes Roman and Italic styles.
+    sources: [https://github.com/rsms/inter, https://github.com/google/fonts/blob/main/ofl/intertight/METADATA.pb, https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html]
+tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Hamburgefonstiv, wght: 100 }
+  - { text: Gypsy quiz, wght: 400 }
+  - { text: "1,024 pages", wght: 600 }
+  - { text: Almanac, wght: 900 }
+getIt: { label: Source on GitHub, url: https://github.com/rsms/inter-gf-tight }
