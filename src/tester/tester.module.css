@@ -13,3 +13,7 @@
 .sample { display: block; width: 100%; min-height: 1.4em; field-sizing: content; resize: vertical; border: 0; background: transparent; color: var(--ink); padding: 16px 16px 28px; }
 .sample:focus-visible { outline: none; }
 .tester:focus-within .readout { color: var(--ink); }
+
+.featureGroups { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 14px 28px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.featureGroup { display: flex; flex-direction: column; gap: 6px; }
+.groupLabel { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }

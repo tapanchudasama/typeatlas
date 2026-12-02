@@ -14,6 +14,26 @@ export const DEFAULT_ON = ['kern', 'liga', 'calt', 'clig']; // calt = code ligat
 /** Features worth offering as toggles. `TesterState.features` holds those toggled away from the browser default. */
 export const userFeatures = (features: string[]) => features.filter(f => !REQUIRED_FEATURES.includes(f));
 
+const GROUPS: { label: string; match: (f: string) => boolean }[] = [
+  { label: 'Ligatures', match: f => ['liga', 'dlig', 'hlig', 'calt', 'clig'].includes(f) },
+  { label: 'Numerals', match: f => ['lnum', 'onum', 'pnum', 'tnum', 'zero'].includes(f) },
+  { label: 'Capitals', match: f => ['smcp', 'c2sc', 'case'].includes(f) },
+  { label: 'Fractions & positions', match: f => ['frac', 'numr', 'dnom', 'sups', 'subs', 'sinf', 'ordn'].includes(f) },
+  { label: 'Alternates', match: f => f === 'salt' || /^(ss|cv)\d\d$/.test(f) },
+];
+/** Feature tags sorted under readable headings, in a fixed order; anything unrecognised goes to "Other". Empty groups are dropped. */
+export function featureGroups(features: string[]): { label: string; features: string[] }[] {
+  const sorted = [...features].sort();
+  const taken = new Set<string>();
+  const groups = GROUPS.map(g => {
+    const mine = sorted.filter(f => g.match(f));
+    mine.forEach(f => taken.add(f));
+    return { label: g.label, features: mine };
+  });
+  groups.push({ label: 'Other', features: sorted.filter(f => !taken.has(f)) });
+  return groups.filter(g => g.features.length > 0);
+}
+
 export const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(hi, Math.max(lo, v));
 const num = (raw: string | null) => (raw === null || raw.trim() === '' ? NaN : Number(raw));
 

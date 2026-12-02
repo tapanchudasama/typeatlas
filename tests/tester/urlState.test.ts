@@ -40,3 +40,26 @@ describe('serialiseState', () => {
     expect(parseState(serialiseState(s, AXES), AXES, FEATS)).toEqual(s);
   });
 });
+
+import { featureGroups } from '@/tester/urlState';
+
+describe('featureGroups', () => {
+  const FONT = ['aalt', 'c2sc', 'case', 'cv01', 'cv02', 'dlig', 'dnom', 'frac', 'kern', 'liga', 'numr', 'onum', 'pnum', 'size', 'smcp', 'ss01', 'sups', 'titl', 'zero'];
+  it('sorts features under readable headings, in a fixed order', () => {
+    expect(featureGroups(FONT).map(g => g.label)).toEqual(['Ligatures', 'Numerals', 'Capitals', 'Fractions & positions', 'Alternates', 'Other']);
+  });
+  it('puts each feature in exactly one group', () => {
+    const g = Object.fromEntries(featureGroups(FONT).map(x => [x.label, x.features]));
+    expect(g.Ligatures).toEqual(['dlig', 'liga']);
+    expect(g.Numerals).toEqual(['onum', 'pnum', 'zero']);
+    expect(g.Capitals).toEqual(['c2sc', 'case', 'smcp']);
+    expect(g['Fractions & positions']).toEqual(['dnom', 'frac', 'numr', 'sups']);
+    expect(g.Alternates).toEqual(['cv01', 'cv02', 'ss01']);
+    expect(g.Other).toEqual(['aalt', 'kern', 'size', 'titl']);
+    expect(featureGroups(FONT).flatMap(x => x.features).sort()).toEqual([...FONT].sort());
+  });
+  it('omits empty groups', () => {
+    expect(featureGroups(['kern']).map(g => g.label)).toEqual(['Other']);
+    expect(featureGroups([])).toEqual([]);
+  });
+});

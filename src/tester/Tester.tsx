@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import type { Axis } from '@/fonts/measure';
-import { DEFAULT_ON, LIMITS, serialiseState, styleFor, userFeatures, type TesterState } from './urlState';
+import { DEFAULT_ON, LIMITS, featureGroups, serialiseState, styleFor, userFeatures, type TesterState } from './urlState';
 import { NumberSlider } from './NumberSlider';
 import css from './tester.module.css';
 
@@ -39,13 +39,20 @@ export function Tester({ family, axes, features, initialState, syncUrl = false }
             onChange={v => patch({ axes: { ...s.axes, [a.tag]: v } })} />
         ))}
         {toggles.length > 0 && (
-          <div className={css.pills} role="group" aria-label="OpenType features">
-            {toggles.map(f => {
-              const toggled = s.features.includes(f);
-              const on = DEFAULT_ON.includes(f) !== toggled;
-              return <button key={f} type="button" aria-pressed={on}
-                onClick={() => patch({ features: toggled ? s.features.filter(x => x !== f) : [...s.features, f] })}>{f}</button>;
-            })}
+          <div className={css.featureGroups} role="group" aria-label="OpenType features">
+            {featureGroups(toggles).map(g => (
+              <div key={g.label} role="group" aria-label={g.label} className={css.featureGroup}>
+                <span className={css.groupLabel} aria-hidden="true">{g.label}</span>
+                <div className={css.pills}>
+                  {g.features.map(f => {
+                    const toggled = s.features.includes(f);
+                    const on = DEFAULT_ON.includes(f) !== toggled;
+                    return <button key={f} type="button" aria-pressed={on}
+                      onClick={() => patch({ features: toggled ? s.features.filter(x => x !== f) : [...s.features, f] })}>{f}</button>;
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, act, within } from '@testing-library/react';
 import { Tester } from '@/tester/Tester';
 import { defaultState } from '@/tester/urlState';
 
@@ -55,5 +55,13 @@ describe('Tester', () => {
     const readout = screen.getByText(/96px/);
     expect(readout.textContent).not.toMatch(/fraunces/i);
     expect(readout.textContent).toContain('wght 400');
+  });
+  it('groups the feature pills under headings', () => {
+    setup(AXES, ['liga', 'onum', 'smcp', 'ss01']);
+    for (const name of ['Ligatures', 'Numerals', 'Capitals', 'Alternates']) {
+      expect(screen.getByRole('group', { name })).toBeInTheDocument();
+    }
+    expect(within(screen.getByRole('group', { name: 'Numerals' })).getByRole('button', { name: 'onum' })).toBeInTheDocument();
+    expect(within(screen.getByRole('group', { name: 'Alternates' })).getByRole('button', { name: 'ss01' })).toBeInTheDocument();
   });
 });
