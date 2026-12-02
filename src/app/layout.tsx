@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+import './fonts.css';
+import './globals.css';
+
+export const metadata: Metadata = { title: 'Typeatlas' };
+const NOT_BUILT = ['Explore', 'Stories', 'Playground', 'Collections'];
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <header className="mast">
+          <Link className="logo" href="/">Typeatlas</Link>
+          <nav aria-label="Main">
+            {NOT_BUILT.map(n => <span key={n} aria-disabled="true" title="Not built yet">{n}</span>)}
+          </nav>
+        </header>
+        <main>{children}</main>
+      </body>
+    </html>
+  );
+}

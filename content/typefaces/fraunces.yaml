@@ -1,0 +1,25 @@
+slug: fraunces
+name: Fraunces
+plateNumber: 14
+fieldColour: olive
+fontFile: fonts/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf
+licence: { name: SIL Open Font License 1.1, file: fonts/fraunces/OFL.txt }
+designers:
+  - { name: Phaedra Charles, role: Typeface design, sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces/blob/master/AUTHORS.txt] }
+  - { name: Flavia Zimbardi, role: Typeface design, sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces/blob/master/AUTHORS.txt] }
+foundry: { name: Undercase Type, sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/google/fonts/blob/main/ofl/fraunces/METADATA.pb] }
+released: null
+story:
+  - text: Fraunces is a display "Old Style" soft serif. It is inspired by the mannerisms of early twentieth-century typefaces such as Windsor, Souvenir and the Cooper series.
+    sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces]
+  - text: It is a variable font with four axes. Optical size ties several changes together. As the size setting goes down, the x-height grows, spacing opens up and letters widen. Weight runs from Thin to Black.
+    sources: [https://github.com/undercasetype/Fraunces]
+  - text: Two custom axes sit alongside them. Softness controls how "wet" or "inky" the letters feel, rounding them off. Wonky is a switch that substitutes quirkier characters, such as the leaning h, n and m of the roman.
+    sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces]
+tags: { class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null }
+specimenWords:
+  - { text: Quixotic, wght: 100, axes: { opsz: 144 } }
+  - { text: Handgloves, wght: 400, axes: { opsz: 144, WONK: 1 } }
+  - { text: Bramble, wght: 900, axes: { opsz: 144, SOFT: 100 } }
+  - { text: Rag & bone, wght: 400, axes: { opsz: 9 } }
+getIt: { label: Source on GitHub, url: https://github.com/google/fonts/tree/main/ofl/fraunces }
