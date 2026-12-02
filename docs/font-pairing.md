@@ -134,6 +134,9 @@ pairings:
     relation: editorial             # same-family | superfamily | same-designer | companion | editorial
     reason: shared-structure        # from the small controlled set in §4
     note: One sentence, written by an editor.
+    sample:                         # written per pairing by an editor (decided)
+      heading: A short headline in the heading face
+      text: A paragraph or two in the text face, showing how the pair reads together.
     basis: principle                # principle | convention | trend (with year)
     evidence: []                    # Fonts In Use entries naming both faces
 ```
@@ -145,7 +148,7 @@ Validation: a pairing may not put a typeface in a role it isn't approved for (§
 1. Approve the role table (§9), especially Outfit (inferred only) and Space Grotesk (long Text inferred).
 2. Approve pairings 1 to 6, and reject or amend any.
 3. Confirm "one face for Display and Heading, one for Text" as the grouping.
-4. Choose the preview text: one shared default, or an editor-written headline and paragraph per pairing.
+4. ~~Preview text.~~ Decided: **one written per pairing.** Each pairing carries an editor-written headline and paragraph (`sample` in §10), so the preview shows that pair's intended use. A pairing without its own sample is not published.
 5. Decide whether the pairing page also shows the x-height numbers and the `font-size-adjust` correction.
 
 ## 12. Known gaps in the research
