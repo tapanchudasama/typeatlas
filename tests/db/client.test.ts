@@ -9,5 +9,5 @@ describe('createDb', () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), 'ta-')), 'nested', 'pglite');
     await migrate(createDb(dir));
     expect(existsSync(dir)).toBe(true);
-  });
+  }, 30_000); // PGlite start-up can exceed the 5s default when the whole suite runs in parallel
 });
