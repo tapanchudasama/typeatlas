@@ -163,7 +163,7 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
     <article className={css.pair} aria-label={`${p.main.name} with ${p.secondary.name}`}>
       <div className={css.pairBar}>
         <span>Pairing {n}</span>
-        <span>Our score {p.score.total} of {p.score.max} · Roles {p.score.evidence}</span>
+        <span>Roles {p.score.evidence}</span>
       </div>
       <div className={css.pairRoles}>
         {faces.map(([f, role], i) => (
@@ -182,8 +182,8 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
       </div>
       <details className={css.pairWhy}>
         <summary>Why this pairing · {REASON[p.reason]} · {p.basis}</summary>
-        <p>Our rule of thumb, not a published standard. The pairing itself is an editorial choice.</p>
-        <ul>{p.score.factors.map(f => <li key={f.key}><b>{f.label} {f.points}/{f.max}</b> {f.detail}</li>)}</ul>
+        <p>The pairing is our editorial choice, ranked by our own rule of thumb rather than a published standard.</p>
+        <ul>{p.score.factors.map(f => <li key={f.key}><b>{f.label}.</b> {f.detail}</li>)}</ul>
       </details>
     </article>
   );
@@ -201,7 +201,7 @@ function Pairings({ view }: { view: PlateView }) {
       {view.pairings.length === 0 ? <p className={css.note}>No pairings from The Pairing Desk yet.</p> : (
         <>
           <style>{fontFaces}</style>
-          <p className={css.sub}>Best first. Each pairing fixes the roles: one face for headings, one for text, as our recommendation.</p>
+          <p className={css.sub}>Best match first. Each pairing fixes the roles: one face for headings, one for text, as our recommendation.</p>
           {shown.map((p, i) => <PairingCard key={`${p.main.slug}-${p.secondary.slug}`} p={p} n={i + 1} self={view.slug} />)}
           {more.length > 0 && (
             <details className={css.pairMore}>
