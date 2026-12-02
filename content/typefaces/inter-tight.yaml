@@ -22,3 +22,6 @@ specimenWords:
   - { text: "1,024 pages", wght: 600 }
   - { text: Almanac, wght: 900 }
 getIt: { label: Source on GitHub, url: https://github.com/rsms/inter-gf-tight }
+roles:
+  - { role: display, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html, https://github.com/rsms/inter-gf-tight/blob/main/README.md] }
+  - { role: heading, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html, https://github.com/rsms/inter-gf-tight/blob/main/README.md] }

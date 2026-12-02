@@ -14,6 +14,9 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
     const licence = path.join(publicDir, c.licence.file);
     if (!existsSync(licence)) throw new Error(`${c.slug}: licence file not found at ${licence}`);
     const measured = measureFont(path.join(publicDir, c.fontFile));
+    const roles = c.roles.map(r => r.role);
+    if (measured.isMonospace && roles.some(r => r !== 'code')) throw new Error(`${c.slug}: a monospaced typeface may only be approved for code`);
+    if (!measured.isMonospace && roles.includes('code')) throw new Error(`${c.slug}: only a monospaced typeface may be approved for code`);
     const row = { slug: c.slug, plateNumber: c.plateNumber, name: c.name, content: c, measured, updatedAt: new Date() };
     await db.insert(typefaces).values(row).onConflictDoUpdate({ target: typefaces.slug, set: row });
     measuredBySlug.set(c.slug, measured);

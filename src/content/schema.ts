@@ -9,6 +9,8 @@ export const VOCAB = {
   contrast: ['low', 'moderate', 'high'],
 } as const;
 
+export const ROLES = ['display', 'heading', 'text', 'ui', 'code'] as const;
+
 const httpsUrl = z.string().url().refine(u => u.startsWith('https://'), 'must be https');
 const sources = z.array(httpsUrl).min(1, 'at least one source is required');
 const tag = <T extends readonly [string, ...string[]]>(v: T) => z.enum(v).nullable();
@@ -37,6 +39,12 @@ export const TypefaceContent = z.object({
     artworkYear: z.number().int().nullable(), addedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     image: z.string().min(1), identification: z.string().min(1),
   })).default([]),
+  // Jobs this typeface is approved for. "sourced" needs a source; "inferred" is our own judgement from measurement.
+  roles: z.array(z.object({
+    role: z.enum(ROLES), basis: z.enum(['sourced', 'inferred']), sources: z.array(httpsUrl).default([]),
+  }).refine(r => r.basis === 'inferred' || r.sources.length > 0, 'a sourced role needs at least one source'))
+    .default([])
+    .refine(rs => new Set(rs.map(r => r.role)).size === rs.length, 'a role may be listed only once'),
   pairings: z.array(z.object({ slug: z.string(), reason: z.string().min(1) })).default([]),
 });
 export type TypefaceContentT = z.infer<typeof TypefaceContent>;

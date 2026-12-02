@@ -12,6 +12,7 @@ export type PlateView = {
   story: TypefaceContentT['story']; tags: Record<TagKey, string | null>; measured: MeasuredFacts;
   specimenWords: TypefaceContentT['specimenWords']; getIt: TypefaceContentT['getIt'];
   usage: TypefaceContentT['usage'];
+  roles: TypefaceContentT['roles'];
   pairings: { slug: string; name: string; reason: string }[];
   similar: { slug: string; name: string; shared: string[] }[];
 };
@@ -43,6 +44,7 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     credits: { designers: c.designers, foundry: c.foundry, released: c.released },
     story: c.story, tags: c.tags, measured: row.measured,
     specimenWords: c.specimenWords, getIt: c.getIt, usage: c.usage,
+    roles: c.roles,
     pairings: c.pairings.filter(p => names.has(p.slug)).map(p => ({ ...p, name: names.get(p.slug)! })),
     similar,
   };

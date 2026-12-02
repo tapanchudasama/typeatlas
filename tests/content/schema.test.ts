@@ -35,4 +35,21 @@ describe('TypefaceContent', () => {
     expect(p.usage).toEqual([]);
     expect(p.pairings).toEqual([]);
   });
+  it('defaults roles to none', () => {
+    expect(TypefaceContent.parse(valid).roles).toEqual([]);
+  });
+  it('accepts a sourced role and an inferred role', () => {
+    const roles = [
+      { role: 'text', basis: 'sourced', sources: ['https://example.org/readme'] },
+      { role: 'ui', basis: 'inferred' },
+    ];
+    expect(TypefaceContent.parse({ ...valid, roles }).roles.map(r => r.basis)).toEqual(['sourced', 'inferred']);
+  });
+  it('rejects a sourced role with no source', () => {
+    expect(() => TypefaceContent.parse({ ...valid, roles: [{ role: 'text', basis: 'sourced', sources: [] }] })).toThrow();
+  });
+  it('rejects a role outside the vocabulary and a repeated role', () => {
+    expect(() => TypefaceContent.parse({ ...valid, roles: [{ role: 'mascot', basis: 'inferred' }] })).toThrow();
+    expect(() => TypefaceContent.parse({ ...valid, roles: [{ role: 'ui', basis: 'inferred' }, { role: 'ui', basis: 'inferred' }] })).toThrow();
+  });
 });

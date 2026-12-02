@@ -29,4 +29,21 @@ describe('seed', () => {
     writeFileSync(path.join(dir, 'fraunces.yaml'), yaml);
     await expect(seed(await freshDb(), { contentDir: dir })).rejects.toThrow(/licence file/);
   });
+  it('refuses a monospaced typeface approved for anything but code', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
+    const yaml = readFileSync('content/typefaces/jetbrains-mono.yaml', 'utf8').replace(/^roles:[\s\S]*$/m, '') + 'roles:\n  - { role: text, basis: inferred }\n';
+    writeFileSync(path.join(dir, 'jetbrains-mono.yaml'), yaml);
+    await expect(seed(await freshDb(), { contentDir: dir })).rejects.toThrow(/monospaced/);
+  });
+  it('refuses a proportional typeface approved for code', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
+    const yaml = readFileSync('content/typefaces/bitter.yaml', 'utf8').replace(/^roles:[\s\S]*$/m, '') + 'roles:\n  - { role: code, basis: inferred }\n';
+    writeFileSync(path.join(dir, 'bitter.yaml'), yaml);
+    await expect(seed(await freshDb(), { contentDir: dir })).rejects.toThrow(/code/);
+  });
+  it('stores the approved roles', async () => {
+    const db = await freshDb(); await seed(db);
+    const [row] = await db.select().from(typefaces).where(eq(typefaces.slug, 'bitter'));
+    expect(row.content.roles.map(r => r.role)).toEqual(['text']);
+  });
 });

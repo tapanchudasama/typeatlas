@@ -25,3 +25,5 @@ specimenWords:
   - { text: "if (x != 0) -> y;", wght: 600 }
   - { text: "Quixotic", wght: 800 }
 getIt: { label: JetBrains Mono site, url: https://www.jetbrains.com/lp/mono/ }
+roles:
+  - { role: code, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/jetbrainsmono/DESCRIPTION.en_us.html, https://www.jetbrains.com/lp/mono/] }

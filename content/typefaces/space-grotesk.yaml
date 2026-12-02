@@ -22,3 +22,6 @@ specimenWords:
   - { text: Skylab, wght: 400 }
   - { text: Quixotic, wght: 700 }
 getIt: { label: Space Grotesk site, url: https://floriankarsten.github.io/space-grotesk/ }
+roles:
+  - { role: heading, basis: inferred }
+  - { role: ui, basis: sourced, sources: [https://github.com/floriankarsten/space-grotesk/blob/master/README.md] }

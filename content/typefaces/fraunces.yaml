@@ -23,3 +23,6 @@ specimenWords:
   - { text: Bramble, wght: 900, axes: { opsz: 144, SOFT: 100 } }
   - { text: Rag & bone, wght: 400, axes: { opsz: 9 } }
 getIt: { label: Source on GitHub, url: https://github.com/google/fonts/tree/main/ofl/fraunces }
+roles:
+  - { role: display, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces/blob/master/README.md] }
+  - { role: heading, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/fraunces/DESCRIPTION.en_us.html, https://github.com/undercasetype/Fraunces/blob/master/README.md] }
