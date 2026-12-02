@@ -23,3 +23,14 @@ getIt: { label: Source Sans on GitHub, url: https://github.com/adobe-fonts/sourc
 roles:
   - { role: ui, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/sourcesans3/DESCRIPTION.en_us.html] }
   - { role: text, basis: inferred }
+pairings:
+  - with: jetbrains-mono
+    kind: code
+    reason: mono-for-code
+    basis: principle
+    sample:
+      heading: "A guide that reads and runs"
+      text: "Source Sans 3 sets the instructions and JetBrains Mono sets the commands. The code face is the only monospaced one, so every command stands apart from the prose."
+      code: |-
+        pnpm install
+        pnpm dev

@@ -38,6 +38,29 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .rel h3 { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 8px; }
 .rel a { display: block; border-top: 1px solid var(--ink); padding: 10px 0; font-size: 40px; text-decoration: none; }
 .rel small { display: block; font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.pairs { grid-column: 1 / -1; }
+.pair { border: 1px solid var(--ink); margin-bottom: 24px; background: var(--paper); }
+.pairBar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--ink); font: 11px var(--mono); text-transform: uppercase; }
+.pairRoles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--ink); }
+.pairRole { padding: 14px 16px 18px; min-width: 0; }
+.pairRole + .pairRole { border-left: 1px solid var(--ink); }
+.pairTag { display: inline-block; font: 500 10px var(--mono); text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--ink); }
+.pairTagMain { background: var(--ink); color: var(--paper); }
+.pairName { font-size: clamp(28px, 4vw, 54px); line-height: 1.05; letter-spacing: -.02em; margin: 10px 0 2px; overflow-wrap: anywhere; }
+.pairMeta { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.pairLink, .pairHere { display: inline-block; margin-top: 10px; font: 11px var(--mono); text-transform: uppercase; }
+.pairHere { color: var(--ink-2); }
+.rel a.pairLink { border-top: 0; padding: 0; font: 11px var(--mono); }
+.pairTogether { padding: 28px 16px 32px; max-width: 760px; }
+.pairTogether h4 { font-weight: 700; font-size: clamp(32px, 4.5vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 14px; }
+.pairTogether p { font-size: 18px; line-height: 1.55; max-width: 62ch; }
+.pairTogether pre { margin-top: 16px; padding: 12px 14px; background: var(--paper-2); font-size: 15px; line-height: 1.5; overflow-x: auto; }
+.pairWhy { border-top: 1px solid var(--ink); padding: 12px 16px; background: var(--paper-2); font-size: 14px; }
+.pairWhy > summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; }
+.pairWhy p { margin: 10px 0 6px; color: var(--ink-2); }
+.pairWhy li { margin: 6px 0; line-height: 1.45; }
+.pairMore > summary { cursor: pointer; font: 11px var(--mono); text-transform: uppercase; margin: 0 0 16px; }
+@media (max-width: 800px) { .pairRoles { grid-template-columns: minmax(0, 1fr); } .pairRole + .pairRole { border-left: 0; border-top: 1px solid var(--ink); } }
 .get { background: var(--ink); color: var(--paper); }
 .get :focus-visible { outline-color: var(--paper); }
 .get .label h2 { color: var(--paper); }

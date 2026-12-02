@@ -25,3 +25,18 @@ getIt: { label: Outfit on GitHub, url: https://github.com/Outfitio/Outfit-Fonts 
 roles:
   - { role: display, basis: inferred }
   - { role: heading, basis: inferred }
+pairings:
+  - with: bitter
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "Round letters, firm slabs"
+      text: "Outfit sets a geometric headline and Bitter sets the paragraph. The even, circular forms of the heading contrast with the heavier serifs of the text."
+  - with: source-sans-3
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "Clean lines, clear text"
+      text: "A geometric sans headline above a humanist sans paragraph. This is the weakest of the pairings here: the two are close in kind, so the difference is mostly in shape."

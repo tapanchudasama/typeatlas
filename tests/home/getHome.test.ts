@@ -6,9 +6,10 @@ import { migrate } from '@/db/client';
 import { createDb } from '@/db/local';
 import { seed } from '@/db/seed';
 import { getHome } from '@/home/getHome';
+import { readTypeface } from '../fixtures/content';
 
-const fraunces = readFileSync('content/typefaces/fraunces.yaml', 'utf8');
-const jb = readFileSync('content/typefaces/jetbrains-mono.yaml', 'utf8');
+const fraunces = readTypeface('fraunces');
+const jb = readTypeface('jetbrains-mono');
 const tagged = (y: string, t: string) => y.replace(/^tags: .*$/m, `tags: ${t}`);
 const letterYaml = readFileSync('content/letters/2026-12-01-ear-of-the-g.yaml', 'utf8');
 

@@ -21,6 +21,19 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
     await db.insert(typefaces).values(row).onConflictDoUpdate({ target: typefaces.slug, set: row });
     measuredBySlug.set(c.slug, measured);
   }
+  const rolesBySlug = new Map(all.map(c => [c.slug, c.roles.map(r => r.role)]));
+  for (const c of all) {
+    for (const p of c.pairings) {
+      const partner = rolesBySlug.get(p.with);
+      if (!partner) throw new Error(`${c.slug}: pairing partner "${p.with}" does not exist`);
+      if (p.with === c.slug) throw new Error(`${c.slug}: a typeface cannot be paired with itself`);
+      const lead = rolesBySlug.get(c.slug)!;
+      if (p.kind === 'text' && !lead.some(r => r === 'heading' || r === 'display')) throw new Error(`${c.slug}: leads a text pairing but has no heading or display role`);
+      if (p.kind === 'text' && !partner.includes('text')) throw new Error(`${c.slug}: partner "${p.with}" has no text role`);
+      if (p.kind === 'code' && !lead.includes('text')) throw new Error(`${c.slug}: leads a code pairing but has no text role`);
+      if (p.kind === 'code' && !partner.includes('code')) throw new Error(`${c.slug}: partner "${p.with}" has no code role`);
+    }
+  }
   for (const l of loadLetters(opts.lettersDir)) {
     const m = measuredBySlug.get(l.typeface);
     if (!m) throw new Error(`${l.slug}: unknown typeface "${l.typeface}"`);

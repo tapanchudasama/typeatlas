@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { PlateView, TagKey } from './getPlate';
+import type { PairingFace, PairingView, PlateView, TagKey } from './getPlate';
 import { publicUrl } from './getPlate';
 import css from './plate.module.css';
 
@@ -148,6 +148,73 @@ export function Usage({ view }: { view: PlateView }) {
   );
 }
 
+const PAIR_ROLE = { text: ['Heading & display', 'Text'], code: ['Text', 'Code'] } as const;
+const REASON = {
+  'shared-structure': 'Shared structure', 'shared-character': 'Shared character', 'contrast-of-role': 'Contrast of role',
+  'missing-coverage': 'Fills a coverage gap', 'mono-for-code': 'Monospace for code',
+} as const;
+const familyOf = (slug: string) => `pair-${slug}`;
+const wghtRange = (f: PairingFace) => (f.wght ? `${f.wght.min} ${f.wght.max}` : 'normal');
+
+function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }) {
+  const [mainRole, secRole] = PAIR_ROLE[p.kind];
+  const faces = [[p.main, mainRole], [p.secondary, secRole]] as const;
+  return (
+    <article className={css.pair} aria-label={`${p.main.name} with ${p.secondary.name}`}>
+      <div className={css.pairBar}>
+        <span>Pairing {n}</span>
+        <span>Our score {p.score.total} of {p.score.max} · Roles {p.score.evidence}</span>
+      </div>
+      <div className={css.pairRoles}>
+        {faces.map(([f, role], i) => (
+          <div key={f.slug} className={css.pairRole}>
+            <span className={`${css.pairTag} ${i === 0 ? css.pairTagMain : ''}`}>{role}</span>
+            <div className={css.pairName} style={{ fontFamily: `'${familyOf(f.slug)}'` }}>{f.name}</div>
+            <div className={css.pairMeta}>{f.cls ?? 'Class not tagged'}{f.wght ? ` · wght ${f.wght.min}–${f.wght.max}` : ''}</div>
+            {f.slug === self ? <span className={css.pairHere}>This typeface</span> : <a className={css.pairLink} href={`/typefaces/${f.slug}`}>Open typeface →</a>}
+          </div>
+        ))}
+      </div>
+      <div className={css.pairTogether}>
+        <h4 style={{ fontFamily: `'${familyOf(p.main.slug)}'` }}>{p.sample.heading}</h4>
+        <p style={{ fontFamily: `'${familyOf(p.kind === 'code' ? p.main.slug : p.secondary.slug)}'` }}>{p.sample.text}</p>
+        {p.sample.code && <pre style={{ fontFamily: `'${familyOf(p.secondary.slug)}'` }}>{p.sample.code}</pre>}
+      </div>
+      <details className={css.pairWhy}>
+        <summary>Why this pairing · {REASON[p.reason]} · {p.basis}</summary>
+        <p>Our rule of thumb, not a published standard. The pairing itself is an editorial choice.</p>
+        <ul>{p.score.factors.map(f => <li key={f.key}><b>{f.label} {f.points}/{f.max}</b> {f.detail}</li>)}</ul>
+      </details>
+    </article>
+  );
+}
+
+const SHOWN = 3;
+
+function Pairings({ view }: { view: PlateView }) {
+  const partners = new Map(view.pairings.flatMap(p => [p.main, p.secondary]).map(f => [f.slug, f]));
+  const fontFaces = [...partners.values()].map(f => `@font-face{font-family:'${familyOf(f.slug)}';src:url('${f.fontUrl}') format('truetype');font-weight:${wghtRange(f)};font-display:swap}`).join('');
+  const shown = view.pairings.slice(0, SHOWN); const more = view.pairings.slice(SHOWN);
+  return (
+    <div className={css.pairs}>
+      <h3>Pairings — The Pairing Desk</h3>
+      {view.pairings.length === 0 ? <p className={css.note}>No pairings from The Pairing Desk yet.</p> : (
+        <>
+          <style>{fontFaces}</style>
+          <p className={css.sub}>Best first. Each pairing fixes the roles: one face for headings, one for text, as our recommendation.</p>
+          {shown.map((p, i) => <PairingCard key={`${p.main.slug}-${p.secondary.slug}`} p={p} n={i + 1} self={view.slug} />)}
+          {more.length > 0 && (
+            <details className={css.pairMore}>
+              <summary>{more.length} more {more.length === 1 ? 'pairing' : 'pairings'}</summary>
+              {more.map((p, i) => <PairingCard key={`${p.main.slug}-${p.secondary.slug}`} p={p} n={SHOWN + i + 1} self={view.slug} />)}
+            </details>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 export function Related({ view }: { view: PlateView }) {
   return (
     <Block id="related" title="Related">
@@ -155,9 +222,7 @@ export function Related({ view }: { view: PlateView }) {
         <div><h3>Similar — computed from Characteristics</h3>
           {view.similar.length === 0 ? <p className={css.note}>Similar typefaces appear once the Atlas has more typefaces.</p>
             : view.similar.map(s => <a key={s.slug} href={`/typefaces/${s.slug}`}>{s.name}<small>Shares: {s.shared.join(', ')}</small></a>)}</div>
-        <div><h3>Pairings — The Pairing Desk</h3>
-          {view.pairings.length === 0 ? <p className={css.note}>No pairings from The Pairing Desk yet.</p>
-            : view.pairings.map(p => <a key={p.slug} href={`/typefaces/${p.slug}`}>{p.name}<small>{p.reason}</small></a>)}</div>
+        <Pairings view={view} />
       </div>
     </Block>
   );

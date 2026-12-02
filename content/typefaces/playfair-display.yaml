@@ -27,3 +27,18 @@ getIt: { label: Source on GitHub, url: https://github.com/google/fonts/tree/main
 roles:
   - { role: display, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html] }
   - { role: heading, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/playfairdisplay/FONTLOG.txt, https://github.com/google/fonts/blob/main/ofl/playfairdisplay/DESCRIPTION.en_us.html] }
+pairings:
+  - with: bitter
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "Letters, set with intent"
+      text: "The headline is set in Playfair Display and this paragraph in Bitter. One face announces the page, the other carries the reading, and each is used at the sizes it was made for."
+  - with: source-sans-3
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "The shape of a good sentence"
+      text: "A high-contrast serif over a plain, open sans. The headline gets the drama; the paragraph underneath stays quiet so that longer reading is not tiring."

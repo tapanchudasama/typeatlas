@@ -3,8 +3,19 @@ import type { Db } from '@/db/client';
 import { typefaces } from '@/db/schema';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
 import type { MeasuredFacts } from '@/fonts/measure';
+import { scorePairing, type Score } from '@/pairing/score';
 
 export type TagKey = keyof typeof VOCAB;
+export type PairingFace = { slug: string; name: string; cls: string | null; fontUrl: string; wght: { min: number; max: number } | null; xHeightEm: number };
+export type PairingView = {
+  kind: 'text' | 'code';
+  main: PairingFace;        // the heading face (kind "text") or the text face (kind "code")
+  secondary: PairingFace;   // the text face (kind "text") or the code face (kind "code")
+  reason: TypefaceContentT['pairings'][number]['reason']; basis: TypefaceContentT['pairings'][number]['basis'];
+  sample: TypefaceContentT['pairings'][number]['sample'];
+  score: Score;
+};
+
 export type PlateView = {
   slug: string; name: string; plateNumber: number; fieldColour: 'terracotta' | 'olive' | null;
   fontUrl: string; licence: { name: string; url: string };
@@ -13,7 +24,7 @@ export type PlateView = {
   specimenWords: TypefaceContentT['specimenWords']; getIt: TypefaceContentT['getIt'];
   usage: TypefaceContentT['usage'];
   roles: TypefaceContentT['roles'];
-  pairings: { slug: string; name: string; reason: string }[];
+  pairings: PairingView[];
   similar: { slug: string; name: string; shared: string[] }[];
 };
 
@@ -21,6 +32,37 @@ export const publicUrl = (file: string) => '/' + file.split('/').map(encodeURICo
 
 function sharedTags(a: TypefaceContentT['tags'], b: TypefaceContentT['tags']) {
   return (Object.keys(VOCAB) as TagKey[]).filter(k => a[k] !== null && a[k] === b[k]);
+}
+
+type Row = typeof typefaces.$inferSelect;
+const EVIDENCE_RANK = { sourced: 0, 'partly sourced': 1, inferred: 2 } as const;
+
+function faceOf(r: Row): PairingFace & { roles: TypefaceContentT['roles'] } {
+  const wght = r.measured.axes.find(a => a.tag === 'wght');
+  return {
+    slug: r.slug, name: r.name, cls: r.content.tags.class, roles: r.content.roles, fontUrl: publicUrl(r.content.fontFile),
+    wght: wght ? { min: wght.min, max: wght.max } : null,
+    xHeightEm: Math.round((r.measured.xHeight / r.measured.unitsPerEm) * 1000) / 1000,
+  };
+}
+
+function pairingsFor(self: Row, others: Row[]): PairingView[] {
+  const partnerName = (p: PairingView) => (p.main.slug === self.slug ? p.secondary.name : p.main.name);
+  const bySlug = new Map([self, ...others].map(r => [r.slug, r]));
+  const pairs: { lead: Row; p: TypefaceContentT['pairings'][number] }[] = [
+    ...self.content.pairings.map(p => ({ lead: self, p })),
+    ...others.flatMap(o => o.content.pairings.filter(p => p.with === self.slug).map(p => ({ lead: o, p }))),
+  ];
+  return pairs.flatMap(({ lead, p }) => {
+    const partner = bySlug.get(p.with);
+    if (!partner) return [];
+    const [main, secondary] = [faceOf(lead), faceOf(partner)];
+    const score = scorePairing(main, secondary, p.kind);
+    const strip = (f: typeof main): PairingFace => ({ slug: f.slug, name: f.name, cls: f.cls, fontUrl: f.fontUrl, wght: f.wght, xHeightEm: f.xHeightEm });
+    return [{ kind: p.kind, main: strip(main), secondary: strip(secondary), reason: p.reason, basis: p.basis, sample: p.sample, score }];
+  }).sort((a, b) => b.score.total - a.score.total
+    || EVIDENCE_RANK[a.score.evidence] - EVIDENCE_RANK[b.score.evidence]
+    || partnerName(a).localeCompare(partnerName(b)));
 }
 
 export async function getPlate(db: Db, slug: string): Promise<PlateView | null> {
@@ -35,7 +77,6 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     const hit = shared.includes('class') || (sameMono && shared.length >= 1);
     return hit ? [{ slug: o.slug, name: o.name, shared }] : [];
   });
-  const names = new Map(others.map(o => [o.slug, o.name]));
 
   return {
     slug: row.slug, name: row.name, plateNumber: row.plateNumber, fieldColour: c.fieldColour,
@@ -45,7 +86,7 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     story: c.story, tags: c.tags, measured: row.measured,
     specimenWords: c.specimenWords, getIt: c.getIt, usage: c.usage,
     roles: c.roles,
-    pairings: c.pairings.filter(p => names.has(p.slug)).map(p => ({ ...p, name: names.get(p.slug)! })),
+    pairings: pairingsFor(row, others),
     similar,
   };
 }

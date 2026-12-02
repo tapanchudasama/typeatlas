@@ -11,6 +11,8 @@ export const VOCAB = {
 
 export const ROLES = ['display', 'heading', 'text', 'ui', 'code'] as const;
 
+export const PAIRING_REASONS = ['shared-structure', 'shared-character', 'contrast-of-role', 'missing-coverage', 'mono-for-code'] as const;
+
 const httpsUrl = z.string().url().refine(u => u.startsWith('https://'), 'must be https');
 const sources = z.array(httpsUrl).min(1, 'at least one source is required');
 const tag = <T extends readonly [string, ...string[]]>(v: T) => z.enum(v).nullable();
@@ -45,6 +47,16 @@ export const TypefaceContent = z.object({
   }).refine(r => r.basis === 'inferred' || r.sources.length > 0, 'a sourced role needs at least one source'))
     .default([])
     .refine(rs => new Set(rs.map(r => r.role)).size === rs.length, 'a role may be listed only once'),
-  pairings: z.array(z.object({ slug: z.string(), reason: z.string().min(1) })).default([]),
+  // Pairings this typeface leads: it is the heading face (kind "text") or the text face (kind "code").
+  // The partner page shows the same pairing from its side. A pairing is published only with its own written sample.
+  pairings: z.array(z.object({
+    with: z.string().regex(/^[a-z0-9-]+$/),
+    kind: z.enum(['text', 'code']),
+    reason: z.enum(PAIRING_REASONS),
+    basis: z.enum(['principle', 'convention']),
+    sample: z.object({ heading: z.string().min(1), text: z.string().min(1), code: z.string().min(1).optional() }),
+  }).refine(p => (p.kind === 'code') === (p.sample.code !== undefined), 'a code sample is needed for, and only for, a code pairing'))
+    .default([])
+    .refine(ps => new Set(ps.map(p => p.with)).size === ps.length, 'a partner may be listed only once'),
 });
 export type TypefaceContentT = z.infer<typeof TypefaceContent>;

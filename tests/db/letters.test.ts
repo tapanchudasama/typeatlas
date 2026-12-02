@@ -1,13 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { migrate } from '@/db/client';
 import { createDb } from '@/db/local';
 import { letters } from '@/db/schema';
 import { seed } from '@/db/seed';
+import { readTypeface } from '../fixtures/content';
 
-const fraunces = readFileSync('content/typefaces/fraunces.yaml', 'utf8');
+const fraunces = readTypeface('fraunces');
 const letter = (over = '') => `slug: l1\nweek: "2026-12-01"\ntypeface: fraunces\nglyph: g\ntitle: The ear of the g\nnotes:\n  - { term: Ear, text: A short stroke., sources: [https://example.org/a] }\n${over}`;
 async function run(letterYaml: string) {
   const types = mkdtempSync(path.join(tmpdir(), 'ta-')), lets = mkdtempSync(path.join(tmpdir(), 'ta-'));

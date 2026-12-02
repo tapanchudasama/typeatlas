@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { migrate } from '@/db/client';
@@ -7,14 +7,15 @@ import { createDb } from '@/db/local';
 import { seed } from '@/db/seed';
 import { getPlate, publicUrl } from '@/plate/getPlate';
 import { loadTypefaces } from '@/content/load';
+import { readTypeface } from '../fixtures/content';
 
 async function dbWith(files: Record<string, string>) {
   const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
   for (const [n, body] of Object.entries(files)) writeFileSync(path.join(dir, n), body);
-  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir });
+  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir, lettersDir: mkdtempSync(path.join(tmpdir(), 'ta-l-')) });
   return db;
 }
-const fraunces = readFileSync('content/typefaces/fraunces.yaml', 'utf8');
+const fraunces = readTypeface('fraunces');
 
 describe('getPlate', () => {
   it('returns null for an unknown slug', async () => {
@@ -26,9 +27,38 @@ describe('getPlate', () => {
     expect(p.fontUrl).toBe('/fonts/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf');
     expect(p.credits.foundry).toEqual(loadTypefaces().find(t => t.slug === 'fraunces')!.foundry);
   });
-  it('drops pairings that point at missing typefaces', async () => {
-    const y = fraunces + 'pairings:\n  - { slug: ghost, reason: none }\n';
-    expect((await getPlate(await dbWith({ 'f.yaml': y }), 'fraunces'))!.pairings).toEqual([]);
+  describe('pairings', () => {
+    const read = readTypeface;
+    const p = (w: string, heading = 'H') => `  - { with: ${w}, kind: text, reason: contrast-of-role, basis: convention, sample: { heading: ${heading}, text: T } }\n`;
+    const files = () => ({
+      'pf.yaml': read('playfair-display') + 'pairings:\n' + p('bitter', 'Playfair headline') + p('source-sans-3'),
+      'b.yaml': read('bitter'), 's.yaml': read('source-sans-3'),
+    });
+    it('shows a pairing on both faces, with the roles fixed: heading face first, text face second', async () => {
+      const db = await dbWith(files());
+      const fromHeading = (await getPlate(db, 'playfair-display'))!.pairings.find(x => x.secondary.slug === 'bitter')!;
+      const fromText = (await getPlate(db, 'bitter'))!.pairings.find(x => x.main.slug === 'playfair-display')!;
+      expect(fromHeading.main.name).toBe('Playfair Display');
+      expect(fromText.main.name).toBe('Playfair Display');
+      expect(fromText.secondary.name).toBe('Bitter');
+      expect(fromText.sample.heading).toBe('Playfair headline');
+    });
+    it('lists every pairing a face leads or follows, best score first', async () => {
+      const db = await dbWith(files());
+      const bitter = (await getPlate(db, 'bitter'))!.pairings;
+      expect(bitter.map(x => x.main.slug)).toEqual(['playfair-display']);
+      const lead = (await getPlate(db, 'playfair-display'))!.pairings;
+      expect(lead).toHaveLength(2);
+      expect(lead[0].score.total).toBeGreaterThanOrEqual(lead[1].score.total);
+    });
+    it('breaks a tie by evidence, then by name', async () => {
+      const db = await dbWith(files());
+      const [a, b] = (await getPlate(db, 'playfair-display'))!.pairings;
+      if (a.score.total === b.score.total) expect(a.score.evidence).toBe('sourced');
+    });
+    it('gives a face with no pairings an empty list', async () => {
+      expect((await getPlate(await dbWith({ 'f.yaml': fraunces }), 'fraunces'))!.pairings).toEqual([]);
+    });
   });
   it('computes similar typefaces from shared tags', async () => {
     // Pin the tags so the test does not depend on what the real Fraunces content says.

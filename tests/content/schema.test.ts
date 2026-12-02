@@ -52,4 +52,23 @@ describe('TypefaceContent', () => {
     expect(() => TypefaceContent.parse({ ...valid, roles: [{ role: 'mascot', basis: 'inferred' }] })).toThrow();
     expect(() => TypefaceContent.parse({ ...valid, roles: [{ role: 'ui', basis: 'inferred' }, { role: 'ui', basis: 'inferred' }] })).toThrow();
   });
+  const pairing = { with: 'bitter', kind: 'text', reason: 'contrast-of-role', basis: 'convention', sample: { heading: 'A headline', text: 'A paragraph.' } };
+  it('accepts a pairing with an editor-written sample', () => {
+    expect(TypefaceContent.parse({ ...valid, pairings: [pairing] }).pairings[0].with).toBe('bitter');
+  });
+  it('rejects a pairing with no reason, no sample, or an unknown reason', () => {
+    const without = (k: string) => Object.fromEntries(Object.entries(pairing).filter(([key]) => key !== k));
+    for (const bad of [without('reason'), without('sample'), { ...pairing, reason: 'looks nice' }]) {
+      expect(() => TypefaceContent.parse({ ...valid, pairings: [bad] })).toThrow();
+    }
+  });
+  it('needs a code sample for a code pairing, and only then', () => {
+    const code = { ...pairing, kind: 'code', reason: 'mono-for-code' };
+    expect(() => TypefaceContent.parse({ ...valid, pairings: [code] })).toThrow();
+    expect(TypefaceContent.parse({ ...valid, pairings: [{ ...code, sample: { ...code.sample, code: 'x = 1' } }] }).pairings).toHaveLength(1);
+    expect(() => TypefaceContent.parse({ ...valid, pairings: [{ ...pairing, sample: { ...pairing.sample, code: 'x = 1' } }] })).toThrow();
+  });
+  it('rejects the same partner listed twice', () => {
+    expect(() => TypefaceContent.parse({ ...valid, pairings: [pairing, pairing] })).toThrow();
+  });
 });

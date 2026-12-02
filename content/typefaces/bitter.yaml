@@ -26,3 +26,13 @@ specimenWords:
 getIt: { label: Bitter Pro project on GitHub, url: https://github.com/googlefonts/BitterPro }
 roles:
   - { role: text, basis: sourced, sources: [https://github.com/googlefonts/BitterPro/blob/master/README.md, https://github.com/google/fonts/blob/main/ofl/bitter/DESCRIPTION.en_us.html] }
+pairings:
+  - with: jetbrains-mono
+    kind: code
+    reason: mono-for-code
+    basis: principle
+    sample:
+      heading: "Documentation, set properly"
+      text: "Bitter carries the explanation and JetBrains Mono carries the code. Keeping code in its own face makes a snippet easy to find in the middle of a paragraph."
+      code: |-
+        const pair = { text: "Bitter", code: "JetBrains Mono" };

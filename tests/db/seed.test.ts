@@ -7,6 +7,7 @@ import { migrate } from '@/db/client';
 import { createDb } from '@/db/local';
 import { typefaces } from '@/db/schema';
 import { seed } from '@/db/seed';
+import { readTypeface } from '../fixtures/content';
 
 async function freshDb() { const db = createDb('memory://'); await migrate(db); return db; }
 
@@ -45,5 +46,34 @@ describe('seed', () => {
     const db = await freshDb(); await seed(db);
     const [row] = await db.select().from(typefaces).where(eq(typefaces.slug, 'bitter'));
     expect(row.content.roles.map(r => r.role)).toEqual(['text']);
+  });
+
+  describe('pairings', () => {
+    const read = readTypeface;
+    const line = (w: string, kind = 'text') =>
+      `pairings:\n  - { with: ${w}, kind: ${kind}, reason: contrast-of-role, basis: convention, sample: { heading: H, text: T${kind === 'code' ? ', code: C' : ''} } }\n`;
+    const run = (files: Record<string, string>) => {
+      const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
+      for (const [n, body] of Object.entries(files)) writeFileSync(path.join(dir, n), body);
+      return freshDb().then(db => seed(db, { contentDir: dir, lettersDir: mkdtempSync(path.join(tmpdir(), 'ta-l-')) }));
+    };
+    it('accepts a heading face led pairing with a text face', async () => {
+      await expect(run({ 'p.yaml': read('playfair-display') + line('bitter'), 'b.yaml': read('bitter') })).resolves.toBe(2);
+    });
+    it('refuses an unknown partner', async () => {
+      await expect(run({ 'p.yaml': read('playfair-display') + line('ghost') })).rejects.toThrow(/ghost/);
+    });
+    it('refuses a lead face with no heading or display role', async () => {
+      await expect(run({ 'b.yaml': read('bitter') + line('source-sans-3'), 's.yaml': read('source-sans-3') })).rejects.toThrow(/heading or display/);
+    });
+    it('refuses a partner that is not approved for text', async () => {
+      await expect(run({ 'p.yaml': read('playfair-display') + line('fraunces'), 'f.yaml': read('fraunces') })).rejects.toThrow(/text role/);
+    });
+    it('refuses a code pairing whose partner is not approved for code', async () => {
+      await expect(run({ 'b.yaml': read('bitter') + line('source-sans-3', 'code'), 's.yaml': read('source-sans-3') })).rejects.toThrow(/code role/);
+    });
+    it('refuses a pairing with itself', async () => {
+      await expect(run({ 'p.yaml': read('playfair-display') + line('playfair-display') })).rejects.toThrow(/itself/);
+    });
   });
 });

@@ -143,6 +143,18 @@ pairings:
 
 Validation: a pairing may not put a typeface in a role it isn't approved for (§3 rules 1 to 3), and needs a reason.
 
+### Pairing score (implemented)
+
+Each typeface page shows its best three pairings, best first, and tucks the rest away. The score is **ours**, a rule of thumb out of 9, and the page says so. The thresholds are editorial choices (§7).
+
+| Factor | Points | Rule |
+|---|---|---|
+| Roles are evidenced | 0–4 | 2 for each face whose role is sourced, 1 if inferred, 0 if not approved |
+| Structural contrast | 0–3 | 3 serif against sans; 1 two different serifs, or two different sans; 0 the same class or an untagged class. A code face against a text face gets 2 |
+| Matching x-height | 0–2 | 2 if the gap is 0.02 em or less, 1 if 0.05 or less, else 0. Measured at the font's default instance |
+
+Ties go to the pairing with sourced roles, then to the partner's name. Known limit: Fraunces' x-height is measured at its default optical size (9), but it is used at display sizes, where it is smaller (0.434 at opsz 144, per research note 07).
+
 ## 11. Decisions for the editor
 
 1. Approve the role table (§9), especially Outfit (inferred only) and Space Grotesk (long Text inferred).

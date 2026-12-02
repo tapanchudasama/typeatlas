@@ -25,3 +25,18 @@ getIt: { label: Source on GitHub, url: https://github.com/rsms/inter-gf-tight }
 roles:
   - { role: display, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html, https://github.com/rsms/inter-gf-tight/blob/main/README.md] }
   - { role: heading, basis: sourced, sources: [https://github.com/google/fonts/blob/main/ofl/intertight/DESCRIPTION.en_us.html, https://github.com/rsms/inter-gf-tight/blob/main/README.md] }
+pairings:
+  - with: bitter
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "Compact over roomy"
+      text: "A tightly spaced sans sets the headline and a slab serif sets the reading text. The two differ in build and in spacing, which keeps their roles easy to tell apart."
+  - with: source-sans-3
+    kind: text
+    reason: contrast-of-role
+    basis: convention
+    sample:
+      heading: "Two sans, two jobs"
+      text: "Inter Tight heads the page at display sizes, and Source Sans 3 handles the paragraph. Both are sans serifs, so the pairing leans on spacing and size rather than serif against sans."
