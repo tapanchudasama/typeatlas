@@ -8,10 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "fonts": "bash scripts/fetch-fonts.sh"
+    "fonts": "bash scripts/fetch-fonts.sh",
+    "db:seed": "tsx scripts/db-seed.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
     "fontkit": "^3.0.0",
     "next": "16.4.6",
