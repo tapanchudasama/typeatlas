@@ -4,9 +4,11 @@ import { loadTypefaces } from '@/content/load';
 import { measureFont } from '@/fonts/measure';
 import type { Db } from './client';
 import { loadLetters } from '@/content/letter';
-import { letters, typefaces } from './schema';
+import { loadFieldnotes } from '@/content/fieldnote';
+import { readImageSize } from '@/media/dimensions';
+import { fieldnotes, letters, typefaces } from './schema';
 
-export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; lettersDir?: string } = {}) {
+export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; lettersDir?: string; fieldnotesDir?: string } = {}) {
   const publicDir = opts.publicDir ?? 'public';
   const all = loadTypefaces(opts.contentDir);
   const measuredBySlug = new Map<string, ReturnType<typeof measureFont>>();
@@ -47,6 +49,27 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
     }
     const row = { slug: l.slug, week: l.week, typeface: l.typeface, content: l };
     await db.insert(letters).values(row).onConflictDoUpdate({ target: letters.slug, set: row });
+  }
+  const notes = loadFieldnotes(opts.fieldnotesDir);
+  const slugs = new Set(notes.map(n => n.slug));
+  const numbers = new Set<number>();
+  if (notes.filter(n => n.featured).length > 1) throw new Error('only one fieldnote may be featured');
+  for (const n of notes) {
+    if (numbers.has(n.number)) throw new Error(`${n.slug}: fieldnote number ${n.number} is already used`);
+    numbers.add(n.number);
+    for (const img of n.images) {
+      const file = path.join(publicDir, img.file);
+      if (!existsSync(file)) throw new Error(`${n.slug}: image file not found at ${file}`);
+      const real = readImageSize(file);
+      if (real.width !== img.width || real.height !== img.height) {
+        throw new Error(`${n.slug}: ${img.file} is ${real.width}x${real.height}, but the content says ${img.width}x${img.height}`);
+      }
+    }
+    const t = n.typography?.typeface;
+    if (t && !rolesBySlug.has(t)) throw new Error(`${n.slug}: typeface "${t}" is not in the catalogue`);
+    for (const r of n.related) if (!slugs.has(r)) throw new Error(`${n.slug}: related fieldnote "${r}" does not exist`);
+    const row = { slug: n.slug, number: n.number, category: n.category, added: n.added, content: n };
+    await db.insert(fieldnotes).values(row).onConflictDoUpdate({ target: fieldnotes.slug, set: row });
   }
   return all.length;
 }
