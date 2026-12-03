@@ -34,10 +34,12 @@ const Credit = z.object({
  * A Fieldnote whose typeface is verified is that typeface's Usage (CONTEXT.md).
  */
 export const FieldnoteContent = z.object({
-  slug: z.string().regex(/^[a-z0-9-]+$/),
+  slug: z.string().regex(/^[a-z0-9-]+$/).refine(s => s !== 'archive', 'archive is the archive page, not a fieldnote'),
   number: z.number().int().positive(),
+  // The monthly issue it belongs to. It is published on the 1st of that month (UTC) and hidden until then.
+  issue: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'issue must be YYYY-MM'),
   added: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  featured: z.boolean().default(false),
+  featured: z.boolean().default(false),          // leads its issue; at most one per issue
   title: text,
   category: z.enum(categoryKeys),
   application: text.nullable().default(null),

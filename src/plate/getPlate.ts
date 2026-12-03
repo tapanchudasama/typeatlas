@@ -2,7 +2,7 @@ import { eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { fieldnotes, typefaces } from '@/db/schema';
 import { publicUrl } from '@/media/publicUrl';
-import { toSummary, type FnSummary } from '@/fieldnotes/summary';
+import { published, toSummary, type FnSummary } from '@/fieldnotes/summary';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
 import type { MeasuredFacts } from '@/fonts/measure';
 import { scorePairing, type Score } from '@/pairing/score';
@@ -68,7 +68,7 @@ function pairingsFor(self: Other, others: Other[]): PairingView[] {
     || partnerName(a).localeCompare(partnerName(b)));
 }
 
-export async function getPlate(db: Db, slug: string): Promise<PlateView | null> {
+export async function getPlate(db: Db, slug: string, now = new Date()): Promise<PlateView | null> {
   const [row] = await db.select().from(typefaces).where(eq(typefaces.slug, slug));
   if (!row) return null;
   // Other typefaces only need their content and summary facts, not their full glyph lists.
@@ -77,6 +77,7 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     measured: sql<Omit<MeasuredFacts, 'glyphs'>>`${typefaces.measured} - 'glyphs'`,
   }).from(typefaces).where(ne(typefaces.slug, slug));
   const c = row.content;
+  const notes = (await db.select().from(fieldnotes)).map(r => r.content);
 
   const similar = others.flatMap(o => {
     const shared = sharedTags(c.tags, o.content.tags);
@@ -93,7 +94,10 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     credits: { designers: c.designers, foundry: c.foundry, released: c.released },
     story: c.story, tags: c.tags, measured: row.measured,
     specimenWords: c.specimenWords, getIt: c.getIt,
-    usage: (await db.select().from(fieldnotes)).map(r => r.content).filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(toSummary),
+    usage: (() => {
+      const { entries, ref } = published(notes, now);
+      return entries.filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(f => toSummary(f, ref(f.issue)));
+    })(),
     roles: c.roles,
     pairings: pairingsFor(row, others),
     similar,

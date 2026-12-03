@@ -1,18 +1,20 @@
 import Link from 'next/link';
 import { FieldImage } from './FieldImage';
 import { Credit } from './Credit';
+import { pad } from './Grid';
 import type { FnView } from './getFieldnotes';
 import css from './fieldnotes.module.css';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
-const pad = (n: number) => String(n).padStart(3, '0');
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 
 export function Entry({ view }: { view: FnView }) {
   const [main, ...more] = view.images;
   const t = view.typography;
   const cat = view.catalogue;
+  const issueName = `Issue ${view.issue.number} · ${view.issue.label}`;
   const details: [string, string][] = [
+    ['Issue', issueName],
     ['Category', view.categoryName],
     ...(view.application ? [['Application', view.application] as [string, string]] : []),
     ...(view.where ? [['Location', view.where] as [string, string]] : []),
@@ -21,7 +23,9 @@ export function Entry({ view }: { view: FnView }) {
   ];
   return (
     <article>
-      <p className={css.crumb}><Link href="/fieldnotes">Fieldnotes</Link> / <Link href={`/fieldnotes?category=${view.category}`}>{view.categoryName}</Link> / FN {pad(view.number)}</p>
+      <p className={css.crumb}>
+        <Link href="/fieldnotes">Fieldnotes</Link> / <Link href={view.issue.current ? '/fieldnotes' : `/fieldnotes/archive#issue-${view.issue.number}`}>{issueName}</Link> / FN {pad(view.number)}
+      </p>
       <figure className={css.hero}>
         <FieldImage image={main} title={view.title} sizes="100vw" priority className={css.heroImg} />
       </figure>

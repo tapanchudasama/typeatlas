@@ -33,9 +33,11 @@ describe('seeding fieldnotes', () => {
     const { go } = await project([note({ related: ['nope'] })]);
     await expect(go()).rejects.toThrow(/nope/);
   });
-  it('refuses two featured fieldnotes and a repeated number', async () => {
-    const two = [note({ featured: true }), note({ slug: 'b', number: 2, featured: true, images: [{ ...note().images[0], file: 'fieldnotes/a-sign/1.png' }] })];
-    await expect((await project(two)).go()).rejects.toThrow(/featured/);
+  it('refuses two featured fieldnotes in one issue, allows one per issue, and refuses a repeated number', async () => {
+    const two = [note({ featured: true }), note({ slug: 'b', number: 2, featured: true })];
+    await expect((await project(two)).go()).rejects.toThrow(/2026-12.*featured|featured.*2026-12/);
+    const perIssue = [note({ featured: true }), note({ slug: 'b', number: 2, issue: '2027-01', featured: true })];
+    await expect((await project(perIssue)).go()).resolves.toBeGreaterThan(0);
     const dup = [note(), note({ slug: 'b' })];
     await expect((await project(dup)).go()).rejects.toThrow(/number 1/);
   });

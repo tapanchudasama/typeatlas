@@ -1,7 +1,8 @@
 slug: simpson-street
 number: 6
+issue: "2027-01"
 added: "2026-12-03"
-featured: false
+featured: true
 title: "Station name, Simpson Street"
 category: signage-wayfinding
 application: "Platform sign"

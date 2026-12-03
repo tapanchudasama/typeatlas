@@ -10,19 +10,18 @@ vi.mock('@/db/client', async importOriginal => {
 });
 
 import ListPage from '@/app/fieldnotes/(archive)/page';
+import ArchivePage from '@/app/fieldnotes/(archive)/archive/page';
 import EntryPage, { generateMetadata } from '@/app/fieldnotes/[slug]/page';
 
 describe('/fieldnotes routes', () => {
-  it('lists fieldnotes and reads the category and page from the URL', async () => {
-    const el = await ListPage({ searchParams: Promise.resolve({ category: 'signage-wayfinding', page: '1' }) });
-    expect(el.props.data.category).toBe('signage-wayfinding');
-    expect(el.props.data.featured).toBeNull();
-    expect(el.props.data.items.map((i: { slug: string }) => i.slug)).toEqual(['a']);
+  it('shows the current issue and knows there is no archive yet', async () => {
+    const el = await ListPage();
+    expect(el.props.current.featured.slug).toBe('a');
+    expect(el.props.hasArchive).toBe(false);
   });
-  it('ignores an unknown category and a non-numeric page', async () => {
-    const el = await ListPage({ searchParams: Promise.resolve({ category: 'memes', page: 'abc' }) });
-    expect(el.props.data.category).toBeNull();
-    expect(el.props.data.page).toBe(1);
+  it('renders the archive', async () => {
+    const el = await ArchivePage();
+    expect(el.props.issues).toEqual([]);
   });
   it('renders an entry and 404s an unknown one', async () => {
     const el = await EntryPage({ params: Promise.resolve({ slug: 'a' }) });

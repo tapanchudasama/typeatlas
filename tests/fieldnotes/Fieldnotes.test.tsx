@@ -2,60 +2,69 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { Landing } from '@/fieldnotes/Landing';
+import { Archive } from '@/fieldnotes/Archive';
 import { Entry } from '@/fieldnotes/Entry';
 import { FieldImage } from '@/fieldnotes/FieldImage';
-import { counts, image, summary, view } from '../fixtures/fieldnoteViews';
+import { image, summary, view } from '../fixtures/fieldnoteViews';
 
 afterEach(cleanup);
-const data = (over = {}) => ({
-  featured: summary(9, { featured: true }), items: [summary(1), summary(2), summary(3)], counts: counts({ 'signage-wayfinding': 4 }),
-  total: 4, page: 1, pages: 1, category: null as null | string, ...over,
-}) as Parameters<typeof Landing>[0]['data'];
+const current = (over = {}) => ({
+  issue: { number: 2, month: '2027-01', label: 'January 2027', count: 4 },
+  featured: summary(9, { featured: true }), items: [summary(1), summary(2), summary(3)], ...over,
+});
 
 describe('Landing', () => {
-  it('introduces Fieldnotes and shows the featured entry with its credit', () => {
-    render(<Landing data={data()} />);
+  it('introduces Fieldnotes and shows the featured entry of the issue with its credit', () => {
+    render(<Landing current={current()} hasArchive />);
     expect(screen.getByRole('heading', { level: 1, name: 'Fieldnotes' })).toBeInTheDocument();
     expect(screen.getByText('Typography, observed in the world.')).toBeInTheDocument();
     const featured = screen.getByRole('region', { name: 'Featured fieldnote' });
     expect(within(featured).getByRole('link', { name: /View fieldnote/ })).toHaveAttribute('href', '/fieldnotes/s9');
     expect(within(featured).getByText(/Image: Jane Doe/)).toBeInTheDocument();
   });
-  it('links the six categories with counts and marks the current one', () => {
-    render(<Landing data={data({ category: 'signage-wayfinding' })} />);
-    const nav = screen.getByRole('navigation', { name: 'Categories' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(7);
-    expect(within(nav).getByRole('link', { name: /Signage & Wayfinding/ })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: /Digital Interfaces/ })).toHaveAttribute('href', '/fieldnotes?category=digital-interfaces');
-    expect(within(nav).getByRole('link', { name: /^All/ })).toHaveAttribute('href', '/fieldnotes');
+  it('names the issue in one plain line and has no filters', () => {
+    render(<Landing current={current()} hasArchive />);
+    expect(screen.getByText('Issue 2 · January 2027 · 4 fieldnotes')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Categories' })).toBeNull();
+    expect(screen.queryAllByRole('link').filter(a => (a.getAttribute('href') ?? '').includes('category='))).toEqual([]);
   });
-  it('shows each archive entry with number, category, place and title, linked to its page', () => {
-    render(<Landing data={data()} />);
-    const archive = screen.getByRole('list', { name: 'Archive' });
-    const first = within(archive).getAllByRole('link')[0];
+  it('shows every other entry of the issue in one flowing list, with no paging', () => {
+    render(<Landing current={current()} hasArchive />);
+    const list = screen.getByRole('list', { name: 'January 2027' });
+    const first = within(list).getAllByRole('link')[0];
+    expect(within(list).getAllByRole('link')).toHaveLength(3);
     expect(first).toHaveAttribute('href', '/fieldnotes/s1');
     expect(first).toHaveTextContent('FN 001');
     expect(first).toHaveTextContent('Signage & Wayfinding');
     expect(first).toHaveTextContent('London');
-    expect(first).toHaveTextContent('Sign 1');
-  });
-  it('says so, and offers other categories, when a category is empty', () => {
-    render(<Landing data={data({ featured: null, items: [], total: 0, category: 'digital-interfaces' })} />);
-    expect(screen.getByText('Nothing filed under Digital Interfaces yet.')).toBeInTheDocument();
-    const empty = screen.getByRole('region', { name: 'No fieldnotes here' });
-    expect(within(empty).getByRole('link', { name: 'Signage & Wayfinding' })).toBeInTheDocument();
-    expect(within(empty).queryByRole('link', { name: 'Digital Interfaces' })).toBeNull();
-  });
-  it('says so when there are no fieldnotes at all', () => {
-    render(<Landing data={data({ featured: null, items: [], total: 0, counts: counts() })} />);
-    expect(screen.getByText('No fieldnotes yet.')).toBeInTheDocument();
-  });
-  it('pages with a plain link that keeps the category', () => {
-    render(<Landing data={data({ pages: 3, page: 1, category: 'signage-wayfinding' })} />);
-    expect(screen.getByRole('link', { name: /More fieldnotes/ })).toHaveAttribute('href', '/fieldnotes?category=signage-wayfinding&page=2');
-    cleanup();
-    render(<Landing data={data({ pages: 3, page: 3 })} />);
     expect(screen.queryByRole('link', { name: /More fieldnotes/ })).toBeNull();
+  });
+  it('links to the archive when there are past issues, and explains it when there are none', () => {
+    render(<Landing current={current()} hasArchive />);
+    expect(screen.getByRole('link', { name: /Archive: past issues/ })).toHaveAttribute('href', '/fieldnotes/archive');
+    cleanup();
+    render(<Landing current={current()} hasArchive={false} />);
+    expect(screen.queryByRole('link', { name: /Archive/ })).toBeNull();
+    expect(screen.getByText(/moves to the archive when the next one arrives/)).toBeInTheDocument();
+  });
+  it('says so when no issue has come out yet', () => {
+    render(<Landing current={null} hasArchive={false} />);
+    expect(screen.getByText('The first issue is on its way.')).toBeInTheDocument();
+  });
+});
+
+describe('Archive', () => {
+  const issue = (number: number, month: string, label: string, n: number[]) => ({ number, month, label, count: n.length, entries: n.map(i => summary(i)) });
+  it('lists each past issue under its own heading, newest first, with a linkable anchor', () => {
+    render(<Archive issues={[issue(2, '2027-01', 'January 2027', [5, 4]), issue(1, '2026-12', 'December 2026', [2, 1])]} />);
+    const heads = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
+    expect(heads).toEqual(['Issue 2 · January 2027', 'Issue 1 · December 2026']);
+    expect(document.getElementById('issue-1')).not.toBeNull();
+    expect(within(screen.getByRole('list', { name: 'December 2026' })).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/fieldnotes/s2', '/fieldnotes/s1']);
+  });
+  it('has a quiet empty state', () => {
+    render(<Archive issues={[]} />);
+    expect(screen.getByText(/No past issues yet/)).toBeInTheDocument();
   });
 });
 
@@ -82,6 +91,14 @@ describe('Entry', () => {
     const licence = screen.getAllByRole('link', { name: 'CC BY-SA 4.0' })[0];
     expect(licence).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
     expect(screen.getAllByRole('link', { name: /Wikimedia Commons/ })[0].getAttribute('rel')).toContain('noopener');
+  });
+  it('places the entry in its issue: the current one links to Fieldnotes, a past one to its place in the archive', () => {
+    render(<Entry view={view()} />);
+    expect(screen.getByRole('link', { name: 'Issue 1 · December 2026' })).toHaveAttribute('href', '/fieldnotes');
+    cleanup();
+    render(<Entry view={view({ issue: { number: 1, month: '2026-12', label: 'December 2026', current: false } })} />);
+    expect(screen.getByRole('link', { name: 'Issue 1 · December 2026' })).toHaveAttribute('href', '/fieldnotes/archive#issue-1');
+    expect(screen.getByRole('list', { name: 'Details' })).toHaveTextContent('Issue 1 · December 2026');
   });
   it('lists only the metadata we know', () => {
     render(<Entry view={view()} />);

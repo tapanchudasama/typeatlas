@@ -22,13 +22,12 @@
 .featureCard p.cap { margin-top: 0; font-size: 10px; }
 .featureCard a { display: inline-block; margin-top: 12px; font: 11px var(--mono); text-transform: uppercase; border-bottom: 1px solid var(--ink); text-decoration: none; }
 .featureCredit { text-align: right; }
-.index { padding: 14px var(--m); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); display: flex; flex-wrap: wrap; gap: 6px 22px; font: 11px var(--mono); text-transform: uppercase; }
-.indexAfterFeature { margin-top: 24px; }
-.index a { text-decoration: none; }
-.index a[aria-current='page'] { text-decoration: underline; text-underline-offset: 4px; }
-.index .zero { color: #7d766a; }
-.index sup { font-size: 9px; }
 
+.issueLine { margin-top: 24px; padding: 14px var(--m); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font: 11px var(--mono); text-transform: uppercase; }
+.archiveLink { padding: 8px var(--m) 72px; font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.archiveLink a { color: var(--ink); border-bottom: 1px solid var(--ink); text-decoration: none; }
+.issueSection { border-top: 1px solid var(--ink); }
+.issueHead { padding: 14px var(--m) 0; font: 500 11px var(--mono); text-transform: uppercase; }
 .archive { list-style: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 20px; row-gap: 56px; padding: 40px var(--m) 32px; align-items: start; }
 .item { grid-column: span 6; }
 .item a { display: block; text-decoration: none; }
@@ -47,12 +46,8 @@
 .archive > .item:nth-child(10n + 8) { grid-column: 8 / span 5; }
 .archive > .item:nth-child(10n + 9) { grid-column: 1 / span 6; margin-top: -120px; }
 .archive > .item:nth-child(10n + 10) { grid-column: 4 / span 6; }
-.more { padding: 8px var(--m) 64px; font: 11px var(--mono); text-transform: uppercase; }
-.more a { border-bottom: 1px solid var(--ink); text-decoration: none; }
 .empty { padding: 56px var(--m) 96px; }
 .empty p { font: 300 clamp(28px, 4vw, 44px)/1.15 var(--display); font-variation-settings: 'opsz' 72; }
-.emptyLinks { margin-top: 16px; font: 11px var(--mono); text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 6px 16px; }
-.emptyLinks a { border-bottom: 1px solid var(--ink); text-decoration: none; }
 
 /* loading */
 .skel { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; padding: 40px var(--m); }
