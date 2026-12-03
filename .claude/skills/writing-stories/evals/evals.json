@@ -1,0 +1,23 @@
+{
+  "skill_name": "writing-stories",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "write a story about why jetbrains mono's lowercase is so tall, for the typeface stories series",
+      "expected_output": "content/stories/<slug>.md featuring jetbrains-mono, sourced to the JetBrains Mono site/README with exact quotes, x-height measured from the font file, passes the story tests, byline flagged",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can you do an anatomy of type piece on the ear of the g? use our fraunces and bitter as examples",
+      "expected_output": "anatomy story featuring fraunces and bitter, definitions from a cited source, no invented claims, passes validation",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Draft a Pairing Desk story on Playfair Display with Source Sans 3 — when would you use it and why",
+      "expected_output": "pairing-desk story consistent with docs/font-pairing.md roles (Playfair heading, Source Sans 3 text), judgement labelled as ours, sourced role statements, passes validation",
+      "files": []
+    }
+  ]
+}
