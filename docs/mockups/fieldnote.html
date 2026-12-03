@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typeatlas — Fieldnote (mockup)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .crumb { padding: 14px var(--m); font: 11px var(--mono); text-transform: uppercase; display:flex; gap: 10px; color: var(--ink-2); }
+  .crumb a { border-bottom: 1px solid currentColor; }
+  .hero img { display:block; width:100%; height: min(82vh, 900px); object-fit: cover; }
+  .credit { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); padding: 8px var(--m) 0; }
+  .credit a { border-bottom: 1px solid currentColor; }
+  .body { display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 24px; padding: 40px var(--m) 24px; }
+  .meta { grid-column: 1 / span 3; font: 11px var(--mono); text-transform: uppercase; }
+  .meta div { border-top: 1px solid var(--ink); padding: 8px 0 12px; display:grid; gap: 2px; }
+  .meta dt { color: var(--ink-2); font-size: 10px; }
+  .text { grid-column: 5 / span 7; }
+  .text .no { font: 11px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+  .text h1 { font: 400 clamp(40px, 6vw, 84px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; margin: 8px 0 24px; }
+  .text p { font: 20px/1.55 var(--display); font-variation-settings: 'opsz' 18; max-width: 58ch; margin-bottom: .9em; }
+  .text .label { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 10px; }
+  .strip { display:grid; grid-template-columns: 5fr 3fr; gap: 20px; padding: 16px var(--m) 8px; align-items: end; }
+  .strip img { display:block; width: 100%; object-fit: cover; }
+  .strip .a img { aspect-ratio: 16/9; object-position: 30% 50%; }
+  .strip .b img { aspect-ratio: 3/4; object-position: 62% 40%; }
+  .strip figcaption { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-top: 6px; }
+  .type { margin: 40px var(--m) 0; border-top: 1px solid var(--ink); display:grid; grid-template-columns: 220px minmax(0,1fr); gap: 24px; padding: 24px 0 32px; }
+  .type h2 { font: 500 11px var(--mono); text-transform: uppercase; }
+  .type .name { font: 500 64px/1 var(--ui); letter-spacing: -.01em; }
+  .type dl { display:flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 14px; font: 11px var(--mono); text-transform: uppercase; }
+  .type dt { color: var(--ink-2); font-size: 10px; }
+  .type .note { margin-top: 14px; font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+  .type .note a { border-bottom: 1px solid currentColor; }
+  .alt { margin-top: 20px; border: 1px dashed var(--ink-2); padding: 14px 16px; max-width: 560px; }
+  .alt b { font: 500 11px var(--mono); text-transform: uppercase; display:block; margin-bottom: 6px; }
+  .related { border-top: 1px solid var(--ink); margin: 0 var(--m); padding: 24px 0 80px; display:grid; grid-template-columns: 220px repeat(3, minmax(0,1fr)); gap: 24px; }
+  .related h2 { font: 500 11px var(--mono); text-transform: uppercase; }
+  .related img { display:block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .related .cap { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); margin-top: 6px; }
+  .related .t { font: 400 20px var(--display); }
+  @media (max-width: 900px) { .meta, .text { grid-column: 1 / -1; } .strip, .type, .related { grid-template-columns: 1fr; } }
+</style></head><body>
+<header class="mast">
+  <a class="logo" href="home.html">Typeatlas<sup>v0</sup></a>
+  <nav><a href="home.html">Explore</a><a class="on" href="fieldnotes.html">Fieldnotes</a><a href="playground.html">Playground</a><a href="#">Collections</a></nav>
+  <div class="search">Search the atlas… <kbd>/</kbd></div>
+</header>
+<p class="crumb"><a href="fieldnotes.html">Fieldnotes</a> / <a href="#">Signage &amp; Wayfinding</a> / FN 003</p>
+<figure class="hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victoria%20underground%20platform%20sign.jpg?width=2400" alt="Platform sign at Victoria station: VICTORIA in blue capitals on white, under green and yellow bands"></figure>
+<p class="credit">Photo: R/DV/RS · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Victoria_underground_platform_sign.jpg">Source: Wikimedia Commons</a></p>
+
+<section class="body">
+  <dl class="meta">
+    <div><dt>Category</dt><dd>Signage &amp; Wayfinding</dd></div>
+    <div><dt>Application</dt><dd>Platform name sign</dd></div>
+    <div><dt>Location</dt><dd>Victoria station, London</dd></div>
+    <div><dt>Photographed</dt><dd>June 2007</dd></div>
+  </dl>
+  <div class="text">
+    <div class="no">Fieldnote No. 003</div>
+    <h1>Platform sign, Victoria</h1>
+    <div class="label">Observation</div>
+    <p>The station name runs along the platform in blue capitals on a white panel, under a green and a yellow band. Seen from below at this angle, the letters keep their shape: the round C and O stay open, and the wide spacing keeps each letter apart.</p>
+    <p>At the left end, a much smaller line of the same letters reads Victoria line, with an arrow. One set of letters does both jobs, the name to be read from across the platform and the direction to be read up close.</p>
+  </div>
+</section>
+
+<section class="strip">
+  <figure class="a"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victoria%20underground%20platform%20sign.jpg?width=1600" alt=""><figcaption>Detail · the small direction line</figcaption></figure>
+  <figure class="b"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/LU%20Leytonstone%20sign.jpg?width=1200" alt=""><figcaption>Related · Leytonstone, enamel · Photo: Chris McKenna · CC BY-SA 4.0</figcaption></figure>
+</section>
+
+<section class="type">
+  <h2>Typography</h2>
+  <div>
+    <div class="name">Johnston</div>
+    <dl><div><dt>Designer</dt><dd>Edward Johnston</dd></div><div><dt>Classification</dt><dd>Humanist sans</dd></div><div><dt>In the Typeatlas catalogue</dt><dd>No</dd></div></dl>
+    <p class="note">Verified: <a href="#">Wikipedia, Johnston (typeface)</a>. Johnston is not freely licensed, so there is no typeface page to open, and we don't suggest look-alikes for faces outside the catalogue.</p>
+    <div class="alt"><b>When the typeface is in the catalogue</b>The name links to its typeface page, with "Test it →" opening the tester and its Similar typefaces listed below.</div>
+    <div class="alt"><b>When it is not identified</b>Typeface not identified. We only name a typeface when a source names it for this object.</div>
+  </div>
+</section>
+
+<section class="related">
+  <h2>Related fieldnotes</h2>
+  <a href="#"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/LU%20Leytonstone%20sign.jpg?width=900" alt=""><div class="cap">FN 010 · Signage &amp; Wayfinding</div><div class="t">Station sign, Leytonstone</div></a>
+  <a href="#"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Simpson%20Street%20Helvetica%20Sign%3B%20NB%20Platform.JPG?width=900" alt=""><div class="cap">FN 006 · Signage &amp; Wayfinding</div><div class="t">Station name, Simpson Street</div></a>
+  <a href="#"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/01%20Guimard%27s%20M%C3%A9tropolitain.jpg?width=900" alt=""><div class="cap">FN 001 · Signage &amp; Wayfinding</div><div class="t">Métropolitain, entrance sign</div></a>
+</section>
+<div class="stamp">MOCKUP · REAL COMMONS PHOTOS, DRAFT COPY</div>
+</body></html>
