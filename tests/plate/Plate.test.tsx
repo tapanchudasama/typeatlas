@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, within } from '@testing-library/react';
 import { Plate } from '@/plate/Plate';
 import { defaultState } from '@/tester/urlState';
 import { plateView } from '../fixtures/plateView';
+import { summary } from '../fixtures/fieldnoteViews';
 
 afterEach(cleanup);
 const show = (over = {}) => { const v = plateView(over); render(<Plate view={v} tester={defaultState(v.measured.axes)} />); };
@@ -36,6 +37,14 @@ describe('Plate', () => {
     expect(screen.getByText('No verified Usage yet.')).toBeInTheDocument();
     expect(screen.getByText(/Similar typefaces appear once/)).toBeInTheDocument();
     expect(screen.getByText(/No pairings from The Pairing Desk yet/)).toBeInTheDocument();
+  });
+  it('shows the fieldnotes that verifiably use the typeface as its Usage, with credit and a link', () => {
+    show({ usage: [summary(7, { title: 'Station sign' })] });
+    const usage = screen.getByRole('region', { name: 'Usage' });
+    expect(within(usage).getByRole('link', { name: /Station sign/ })).toHaveAttribute('href', '/fieldnotes/s7');
+    expect(within(usage).getByText(/FN 007/)).toBeInTheDocument();
+    expect(within(usage).getByText(/Photo: Jane Doe/)).toBeInTheDocument();
+    expect(screen.queryByText('No verified Usage yet.')).toBeNull();
   });
   it('links out to get the font safely', () => {
     show();

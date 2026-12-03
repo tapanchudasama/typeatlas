@@ -1,6 +1,8 @@
 import { eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
-import { typefaces } from '@/db/schema';
+import { fieldnotes, typefaces } from '@/db/schema';
+import { publicUrl } from '@/media/publicUrl';
+import { toSummary, type FnSummary } from '@/fieldnotes/summary';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
 import type { MeasuredFacts } from '@/fonts/measure';
 import { scorePairing, type Score } from '@/pairing/score';
@@ -22,13 +24,13 @@ export type PlateView = {
   credits: Pick<TypefaceContentT, 'designers' | 'foundry' | 'released'>;
   story: TypefaceContentT['story']; tags: Record<TagKey, string | null>; measured: MeasuredFacts;
   specimenWords: TypefaceContentT['specimenWords']; getIt: TypefaceContentT['getIt'];
-  usage: TypefaceContentT['usage'];
+  usage: FnSummary[];   // fieldnotes that verifiably show this typeface
   roles: TypefaceContentT['roles'];
   pairings: PairingView[];
   similar: { slug: string; name: string; shared: string[]; fontUrl: string; wght: { min: number; max: number } | null }[];
 };
 
-export const publicUrl = (file: string) => '/' + file.split('/').map(encodeURIComponent).join('/');
+export { publicUrl };
 
 function sharedTags(a: TypefaceContentT['tags'], b: TypefaceContentT['tags']) {
   return (Object.keys(VOCAB) as TagKey[]).filter(k => a[k] !== null && a[k] === b[k]);
@@ -90,7 +92,8 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     licence: { name: c.licence.name, url: publicUrl(c.licence.file) },
     credits: { designers: c.designers, foundry: c.foundry, released: c.released },
     story: c.story, tags: c.tags, measured: row.measured,
-    specimenWords: c.specimenWords, getIt: c.getIt, usage: c.usage,
+    specimenWords: c.specimenWords, getIt: c.getIt,
+    usage: (await db.select().from(fieldnotes)).map(r => r.content).filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(toSummary),
     roles: c.roles,
     pairings: pairingsFor(row, others),
     similar,

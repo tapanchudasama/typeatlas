@@ -33,6 +33,9 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .dl { display: grid; grid-template-columns: 200px 1fr; gap: 6px; padding-top: 10px; }
 .usage { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .usage img { width: 100%; height: auto; display: block; }
+.usage a { text-decoration: none; }
+.usageTitle { font: 400 20px var(--display); text-transform: none; }
+.usageCredit { padding: 4px 0 0; }
 .usage figcaption { font: 10px var(--mono); text-transform: uppercase; padding-top: 6px; line-height: 1.5; }
 .rel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
 .rel h3 { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 8px; }

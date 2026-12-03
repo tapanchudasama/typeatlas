@@ -36,11 +36,6 @@ export const TypefaceContent = z.object({
     text: z.string().min(1), wght: z.number(), axes: z.record(z.string(), z.number()).default({}),
   })).min(1),
   getIt: z.object({ label: z.string().min(1), url: httpsUrl }),
-  usage: z.array(z.object({
-    project: z.string().min(1), credit: z.string().min(1), sourceUrl: httpsUrl,
-    artworkYear: z.number().int().nullable(), addedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    image: z.string().min(1), identification: z.string().min(1),
-  })).default([]),
   // Jobs this typeface is approved for. "sourced" needs a source; "inferred" is our own judgement from measurement.
   roles: z.array(z.object({
     role: z.enum(ROLES), basis: z.enum(['sourced', 'inferred']), sources: z.array(httpsUrl).default([]),

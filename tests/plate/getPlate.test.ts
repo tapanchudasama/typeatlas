@@ -80,3 +80,15 @@ describe('getPlate', () => {
     expect(publicUrl('fonts/a b/[x].ttf')).toBe('/fonts/a%20b/%5Bx%5D.ttf');
   });
 });
+
+describe('getPlate usage', () => {
+  it('lists the fieldnotes whose verified typeface is this one', async () => {
+    const { project, note, png } = await import('../fixtures/fieldnote');
+    const t = (slug: string) => ({ typography: { name: slug, typeface: slug, verification: 'https://example.org/v' } });
+    const mk = (slug: string, n: number, over = {}) => note({ slug, number: n, images: [{ ...note().images[0], file: `fieldnotes/${slug}/1.png` }], ...over });
+    const p = await project([mk('a', 1, t('fraunces')), mk('b', 2, t('bitter')), mk('c', 3)], Object.fromEntries(['a', 'b', 'c'].map(s => [`fieldnotes/${s}/1.png`, png(400, 300)])));
+    await p.go();
+    expect((await getPlate(p.db, 'fraunces'))!.usage.map(u => u.slug)).toEqual(['a']);
+    expect((await getPlate(p.db, 'bitter'))!.usage.map(u => u.slug)).toEqual(['b']);
+  });
+});

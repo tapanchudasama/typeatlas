@@ -30,9 +30,8 @@ describe('TypefaceContent', () => {
   it('rejects a non-https get-it link', () => {
     expect(() => TypefaceContent.parse({ ...valid, getIt: { label: 'x', url: 'javascript:alert(1)' } })).toThrow();
   });
-  it('defaults usage and pairings to empty lists', () => {
+  it('defaults pairings to an empty list', () => {
     const p = TypefaceContent.parse(valid);
-    expect(p.usage).toEqual([]);
     expect(p.pairings).toEqual([]);
   });
   it('defaults roles to none', () => {

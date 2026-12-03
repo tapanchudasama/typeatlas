@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { FieldImage } from '@/fieldnotes/FieldImage';
+import { Credit } from '@/fieldnotes/Credit';
 import type { PairingFace, PairingView, PlateView, TagKey } from './getPlate';
 import { publicUrl } from './getPlate';
 import css from './plate.module.css';
@@ -138,10 +140,12 @@ export function Usage({ view }: { view: PlateView }) {
     <Block id="usage" title="Usage" aside="Verified only">
       {view.usage.length === 0 ? <p className={css.note}>No verified Usage yet.</p> : (
         <ul className={css.usage}>{view.usage.map(u => (
-          <li key={u.sourceUrl}><figure>
-            <img src={publicUrl(u.image)} alt={`${u.project}, credit ${u.credit}`} loading="lazy" />
-            <figcaption>{u.project} · {u.credit}<br />{u.identification}<br />
-              Artwork {u.artworkYear ?? 'date unknown'} · Added {u.addedOn} · <a href={u.sourceUrl} {...ext}>Source ↗</a></figcaption>
+          <li key={u.slug}><figure>
+            <Link href={`/fieldnotes/${u.slug}`}>
+              <FieldImage image={u.image} title={u.title} sizes="(max-width: 800px) 100vw, 30vw" />
+              <figcaption>FN {pad(u.number)} · {u.categoryName}{u.where ? ` · ${u.where}` : ''}<br /><span className={css.usageTitle}>{u.title}</span></figcaption>
+            </Link>
+            <Credit image={u.image} className={css.usageCredit} />
           </figure></li>
         ))}</ul>
       )}

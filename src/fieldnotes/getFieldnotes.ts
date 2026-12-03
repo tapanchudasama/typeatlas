@@ -2,15 +2,13 @@ import { eq } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { fieldnotes } from '@/db/schema';
 import { CATEGORIES, type CategoryKey, type FieldnoteContentT } from '@/content/fieldnote';
-import { getPlate, publicUrl } from '@/plate/getPlate';
+import { getPlate } from '@/plate/getPlate';
+import { fullPlace, toImage, toSummary, type FnImage, type FnSummary } from './summary';
+
+export type { FnImage, FnSummary };
 
 export const PAGE_SIZE = 12;
 
-export type FnImage = Omit<FieldnoteContentT['images'][number], 'file'> & { url: string };
-export type FnSummary = {
-  slug: string; number: number; title: string; category: CategoryKey; categoryName: string; where: string | null;
-  featured: boolean; image: FnImage; lead: string;
-};
 export type FnView = FnSummary & {
   application: string | null; year: FieldnoteContentT['year']; designer: FieldnoteContentT['designer'];
   images: FnImage[]; observation: FieldnoteContentT['observation']; typography: FieldnoteContentT['typography'];
@@ -18,17 +16,6 @@ export type FnView = FnSummary & {
   similar: { slug: string; name: string; shared: string[] }[];
   related: FnSummary[];
 };
-
-const image = ({ file, ...rest }: FieldnoteContentT['images'][number]): FnImage => ({ ...rest, url: publicUrl(file) });
-const placeOf = (l: FieldnoteContentT['location']) => (l ? (l.city ?? l.place ?? l.country) : null);
-const fullPlace = (l: FieldnoteContentT['location']) => (l ? ([l.place, l.city, l.country].filter(Boolean).join(', ') || null) : null);
-
-function summary(c: FieldnoteContentT): FnSummary {
-  return {
-    slug: c.slug, number: c.number, title: c.title, category: c.category, categoryName: CATEGORIES[c.category], where: placeOf(c.location),
-    featured: c.featured, image: image(c.images[0]), lead: c.observation[0].text,
-  };
-}
 
 async function all(db: Db): Promise<FieldnoteContentT[]> {
   return (await db.select().from(fieldnotes)).map(r => r.content).sort((a, b) => b.number - a.number);
@@ -47,8 +34,8 @@ export async function listFieldnotes(db: Db, opts: { category?: string | null; p
   const page = opts.page && opts.page >= 1 && opts.page <= pages ? Math.floor(opts.page) : 1;
 
   return {
-    featured: lead && page === 1 ? summary(lead) : null,
-    items: rest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(summary),
+    featured: lead && page === 1 ? toSummary(lead) : null,
+    items: rest.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(toSummary),
     counts, total: pool.length, page, pages, category,
   };
 }
@@ -64,11 +51,11 @@ export async function getFieldnote(db: Db, slug: string): Promise<FnView | null>
   const catalogue = plate ? { slug: plate.slug, name: plate.name, fontUrl: plate.fontUrl, wght: plate.measured.axes.find(a => a.tag === 'wght') ?? null } : null;
 
   const listed = c.related.map(s => everything.find(f => f.slug === s)).filter((f): f is FieldnoteContentT => !!f);
-  const related = (listed.length ? listed : everything.filter(f => f.slug !== c.slug && f.category === c.category).slice(0, 3)).map(summary);
+  const related = (listed.length ? listed : everything.filter(f => f.slug !== c.slug && f.category === c.category).slice(0, 3)).map(toSummary);
 
   return {
-    ...summary(c), where: fullPlace(c.location), application: c.application, year: c.year, designer: c.designer,
-    images: c.images.map(image), observation: c.observation, typography: c.typography,
+    ...toSummary(c), where: fullPlace(c.location), application: c.application, year: c.year, designer: c.designer,
+    images: c.images.map(toImage), observation: c.observation, typography: c.typography,
     catalogue: catalogue && { slug: catalogue.slug, name: catalogue.name, fontUrl: catalogue.fontUrl, wght: catalogue.wght && { min: catalogue.wght.min, max: catalogue.wght.max } },
     similar: plate ? plate.similar.slice(0, 3).map(({ slug: s, name, shared }) => ({ slug: s, name, shared })) : [],
     related,
@@ -77,5 +64,5 @@ export async function getFieldnote(db: Db, slug: string): Promise<FnView | null>
 
 /** The fieldnotes that verifiably show a catalogue typeface: its Usage. */
 export async function fieldnotesUsing(db: Db, typeface: string): Promise<FnSummary[]> {
-  return (await all(db)).filter(f => f.typography?.typeface === typeface).map(summary);
+  return (await all(db)).filter(f => f.typography?.typeface === typeface).map(toSummary);
 }
