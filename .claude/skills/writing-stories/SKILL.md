@@ -1,98 +1,65 @@
 ---
 name: writing-stories
-description: Research and write a Typeatlas Story, the site's sourced editorial articles in content/stories/*.md (histories, anatomy pieces, comparisons, typefaces in use). Use this whenever the user asks to write, draft, add, research, edit or fact-check a story, article, essay, feature or post for Typeatlas, or says things like "write something about Fraunces", "a piece on the ear of the g", "story for The Pairing Desk", "Anatomy of Type entry", "add a story about why monospace fonts…", even if they don't say the word "story". Not for the short Story paragraphs inside a typeface's YAML file, Letter of the Week notes, or pairing sample text.
+description: Write, edit or rewrite a Typeatlas Story, the site's editorial articles in content/stories/*.md, in the house voice, with every claim sourced. Use this whenever the user asks to write, draft, add, research, edit, fix the tone of, or fact-check a story, article, essay, feature or post for Typeatlas, or says things like "write something about Fraunces", "a piece on the ear of the g", "Pairing Desk story", "Anatomy of Type entry", "this story sounds like AI", even if they don't say the word "story". Not for the short Story paragraphs inside a typeface's YAML file, Letter of the Week notes, or pairing sample text.
 ---
 
 # Writing a Typeatlas Story
 
-A Story is a Markdown file in `content/stories/<slug>.md`. It is validated by `src/content/story.ts`, seeded into the database by `pnpm db:seed`, and shown at `/stories/<slug>` and on the page of every typeface it features. The format reference for editors is `docs/stories.md`; read it if anything below is unclear.
+A Story is a Markdown file in `content/stories/<slug>.md`, shown at `/stories/<slug>` and on the page of every typeface it features. The file format and validation rules are in `docs/stories.md`.
 
-Typeatlas's whole value is that it can be trusted. Readers come because the facts are checked, the credits are right, and nothing is made up. A story that reads well but contains one invented date or a misquoted designer does more harm than no story. So most of the work is research; the writing is the short part.
+Two things make a Typeatlas story worth reading: **it sounds like a person who knows type, not like a machine**, and **nothing in it is made up**. The user has pushed back on AI-sounding copy on this site more than once, so tone is the part to get right. Sourcing is the floor that makes the tone believable: a confident voice is only earned when every fact behind it is checked.
 
-## 1. Pin down the story
+## The voice
 
-Before researching, settle with the user (or decide, and say so):
+**A well-read type designer explaining letters to a curious friend across a desk.** Confident, specific and unhurried. Serious about the subject without being solemn. No humour: no jokes, wordplay or winks at the reader. The interest comes from what the letters do, not from the writing performing. British spelling.
 
-- **Angle**: one idea a reader can take away, in a sentence. "Fraunces changes shape as it grows" works; "Everything about Fraunces" does not.
-- **Series**: `anatomy` (parts of letters, terms), `typeface-stories` (one typeface's design or history), `type-in-the-wild` (real use, with sources for every credit), `pairing-desk` (two faces together; follow `docs/font-pairing.md`).
-- **Featured typefaces**: slugs that exist in `content/typefaces/`. Check with `ls content/typefaces`. A story may feature none.
+Read `references/tone.md` before writing. It holds the principles with their reasons, the stance for each series, before-and-after rewrites, a model paragraph per series and the read-aloud check. The short version:
 
-## 2. Research from primary sources
+- **Point at the letter.** Describe what a reader can see: where a stroke thickens, which letters lean, how wide the n is. Specific description is what makes the rest trustworthy.
+- **Plain words, each term defined once** in a clause the first time it appears.
+- **Vary sentence length.** One long sentence carrying detail, one short one landing the point. Most under 30 words.
+- **Facts flat, opinions owned.** Sourced facts are stated plainly with a footnote. Our judgement says "we".
+- **Open on something concrete** (a letter, a measurement, a dated fact), **end on substance** (a fact or a practical point, never a summary or a moral).
+- **Earn every adjective.** Replace "beautiful", "elegant", "versatile" with what the face actually does.
 
-Rank sources and prefer the top of the list:
+Stance by series: `anatomy` is a patient teacher; `typeface-stories` a biographer who follows the sources and says where they are silent; `type-in-the-wild` a field reporter who credits everything; `pairing-desk` an editor with a view, reasoned from `docs/font-pairing.md`.
 
-1. The typeface's own repository: README, FONTLOG, AUTHORS, DESCRIPTION and METADATA files in `github.com/google/fonts/tree/main/ofl/<family>` or the designer's repo.
-2. The designer's or foundry's own site.
-3. Standards and reference docs (MDN, W3C, Microsoft OpenType spec) for technical behaviour.
-4. Secondary sources (Wikipedia, articles) only for general definitions or context, and say who is speaking.
+## Workflow
 
-Fetch text so you can quote it exactly. For GitHub files, use `curl -sL https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>` and save the result under `/tmp/story-sources/<slug>/`. MDN pages have raw Markdown at `https://raw.githubusercontent.com/mdn/content/main/files/en-us/<path>/index.md`. A summarising fetch tool paraphrases, so never take a quotation from one. If you can only get a summary, either paraphrase it with the source cited or leave the point out.
+### 1. Settle the angle
 
-Numbers about the fonts we host come from the font files in `public/fonts/`, measured, not remembered. Use the bundled script:
+One idea the reader takes away, in a sentence. "Fraunces changes shape as it grows" works; "everything about Fraunces" does not. Pick the series and the featured typefaces (slugs from `content/typefaces/`).
 
-```bash
-node .claude/skills/writing-stories/scripts/measure.cjs "public/fonts/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf" opsz=9,wght=400 opsz=144,wght=400
-```
+### 2. Gather the facts
 
-It prints x-height, cap height, and the advance width of n and o, as fractions of the em, at each instance. Cite measurements to the font's upstream source (for example its google/fonts directory) and say "measured by Typeatlas".
+The voice can only be confident about what is checked, so research comes before writing:
 
-Keep a list as you go: every claim, the exact source sentence it rests on, and the URL. Anything that ends up with no line in that list does not go in the story.
+- Prefer primary sources: the typeface's repository (README, FONTLOG, DESCRIPTION, METADATA in `github.com/google/fonts/tree/main/ofl/<family>` or the designer's repo), then the designer's or foundry's site, then reference docs such as MDN, then secondary sources for general definitions only.
+- Fetch raw text so quotes are exact: `curl -sL https://raw.githubusercontent.com/<owner>/<repo>/<branch>/<path>`, saved under `/tmp/story-sources/<slug>/`. A summarising fetch tool paraphrases; never quote from one.
+- Measure numbers about our fonts from the files: `node .claude/skills/writing-stories/scripts/measure.cjs "public/fonts/<dir>/<file>.ttf" opsz=9,wght=400` prints x-height, cap height and n and o widths per em.
+- Keep a list: claim, the source sentence it rests on, URL. Anything without a line in that list stays out.
+- Never claim a face is "dyslexia-friendly", "more readable on screen" or "better for print", or invent a numeric threshold (`docs/font-pairing.md` §7).
 
-Things we never claim (from `docs/font-pairing.md` §7): that a face is "dyslexia-friendly", "more readable on screen" or "better for print" as a categorical fact; serif-for-print, sans-for-screen; any invented numeric threshold. Release years often disagree between sources; if they do, say so or leave the year out.
+### 3. Write
 
-## 3. Write
+Front matter (`slug`, `title`, `standfirst`, `byline`, `published`, `series`, `typefaces`), then the body with `[^key]` footnote references and lines like `[^key]: Publisher, title, https://…`. The byline is a real editor; if the user hasn't named one, use `Typeatlas` and ask. 300 to 900 words, two to four `##` sections.
 
-Front matter, then the body:
+The title and standfirst follow the voice too: the title names the subject plainly ("Fraunces at two sizes"), the standfirst says in one sentence what the reader will learn.
 
-```markdown
----
-slug: fraunces-at-two-sizes
-title: Fraunces at two sizes
-standfirst: One sentence that sets the story up.
-byline: <ask the user; never invent a person>
-published: YYYY-MM-DD
-series: typeface-stories
-typefaces: [fraunces]
----
-Body. Every claim carries a footnote.[^readme]
-
-## A short section heading
-
-[^readme]: Undercase Type, Fraunces README, https://github.com/undercasetype/Fraunces/blob/master/README.md
-```
-
-Footnote lines read `Publisher or author, title, https-URL`. Each footnote must be cited at least once and each citation must have a footnote; the validator refuses the file otherwise. Raw HTML is not rendered, so don't use it.
-
-How it should read:
-
-- Short, concrete sentences in plain English. Say the specific thing: "the n is 0.620 of the em wide at size 9 and 0.498 at 144", not "the letters change noticeably".
-- Quote sparingly and exactly, inside straight double quotes, followed by the footnote.
-- Our own judgement is allowed when it is labelled as ours ("we think", "to our eye"). A reader must always be able to tell a sourced fact from an opinion.
-- 300 to 900 words is a good range. Two to four `##` sections. No conclusion paragraph that repeats the story.
-- The site has been told off for AI-sounding copy. Avoid the tells: em-dash asides, "it's not X, it's Y", groups of three adjectives, words like "delve", "robust", "seamless", "testament", "elevate", "captivating", rhetorical questions, and closing lines that sum up or inspire.
-
-If the user hasn't given a byline, put `byline: Typeatlas` and tell them to replace it.
-
-## 4. Check
-
-Run these and fix what they report:
+### 4. Check the tone, then the facts
 
 ```bash
+python3 .claude/skills/writing-stories/scripts/tone_lint.py content/stories/<slug>.md
 python3 .claude/skills/writing-stories/scripts/check_quotes.py content/stories/<slug>.md /tmp/story-sources/<slug>
 pnpm vitest run tests/content/story.test.ts tests/db/stories.test.ts
 ```
 
-`check_quotes.py` lists every double-quoted passage in the body and whether it appears word for word in a saved source file. A quote that isn't found is either misquoted or came from a summary; fix it or turn it into a paraphrase. Then run `pnpm test` and `pnpm tsc --noEmit`.
+`tone_lint.py` flags the countable tells: banned words, em dashes, "not X, it's Y", rhetorical questions, stock openers and closers, adjective triads, long sentences and American spelling. Fix each one by rewriting the sentence, not by swapping a synonym in. The script cannot hear the voice, so then do the read-aloud check in `references/tone.md` §7 and rewrite any sentence that fails it.
 
-To look at it: `DATABASE_URL= pnpm dev`, then open `http://127.0.0.1:3000/stories/<slug>`. Without the empty `DATABASE_URL` the dev server reads Neon, which won't have the new story until it is seeded.
+`check_quotes.py` confirms each quotation appears word for word in a saved source. Then run `pnpm test`.
 
-## 5. Hand over
+Preview with `DATABASE_URL= pnpm dev` and open `http://127.0.0.1:3000/stories/<slug>` (without the empty `DATABASE_URL`, dev reads Neon, which won't have the story yet).
 
-Tell the user, briefly:
+### 5. Hand over
 
-- the angle and the file path;
-- a table of every claim with its source, marking quotes that were checked word for word, and any measurement you ran;
-- anything you left out because you couldn't source it;
-- that the byline needs their name, if it does.
-
-Do not run `pnpm db:seed`, commit or push unless the user asks. Seeding writes to the production database and is their call.
+Tell the user briefly: the angle and file path; a table of claims and sources, marking quotes checked word for word and measurements run; anything left out for lack of a source; whether the byline needs their name. Don't seed, commit or push unless asked; seeding writes to the production database.
