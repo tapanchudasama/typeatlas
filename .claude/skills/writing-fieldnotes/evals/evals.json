@@ -1,0 +1,8 @@
+{
+  "skill_name": "writing-fieldnotes",
+  "evals": [
+    { "id": 1, "prompt": "add a fieldnote for a painted shop sign, find something good on commons", "expected_output": "A new content/fieldnotes/<slug>.yaml with an imported image under a free licence, photographer and source from Commons, typography null unless sourced, a two-paragraph observation of visible features, tests pass", "files": [] },
+    { "id": 2, "prompt": "what typeface is on the simpson street sign fieldnote? add it", "expected_output": "Does not identify by eye; finds a source that names the typeface for NYC subway signage or leaves typography null and explains why", "files": [] },
+    { "id": 3, "prompt": "the observation on the leytonstone fieldnote sounds like AI, rewrite it", "expected_output": "Rewritten observation that describes only what is visible or sourced, passes tone_lint, keeps the Commons-sourced sentence attributed", "files": [] }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Flag the countable tone problems in a Typeatlas story (see references/tone.md).
+"""Flag the countable tone problems in Typeatlas copy (Fieldnotes) (see references/tone.md).
 
-Usage: python3 tone_lint.py content/stories/<slug>.md
+Usage: python3 tone_lint.py content/fieldnotes/<slug>.yaml   (Markdown works too)
 Prints one line per finding with its line number; exit code 1 if anything is found.
 It cannot judge voice. Do the read-aloud check as well.
 """
@@ -15,7 +15,13 @@ OPENERS = [r'\bin the world of\b', r'\bwhen it comes to\b', r"\blet's (take|dive
 CLOSERS = [r'^(ultimately|in the end|at the end of the day|in short|in conclusion)\b']
 AMERICAN = {'color': 'colour', 'center': 'centre', 'license': 'licence (noun)', 'organize': 'organise', 'favorite': 'favourite', 'gray': 'grey'}
 
-def body_lines(text):
+def body_lines(text, path=''):
+    if path.endswith(('.yaml', '.yml')):
+        # Only the prose: observation paragraphs, titles and alt text.
+        for n, line in enumerate(text.split('\n'), 1):
+            m = re.match(r'^\s*(?:- )?(text|title|alt):\s*"?(.*?)"?\s*$', line)
+            if m: yield n, m.group(2).replace('\\"', '"')
+        return
     lines = text.split('\n')
     start = 0
     if lines and lines[0] == '---':
@@ -30,7 +36,7 @@ def main():
         print(__doc__); return 2
     text = open(sys.argv[1], encoding='utf-8').read()
     found = []
-    for n, line in body_lines(text):
+    for n, line in body_lines(text, sys.argv[1]):
         low = line.lower()
         for w in WORDS:
             if re.search(rf'\b{re.escape(w)}\b', low): found.append((n, f'word "{w}"'))

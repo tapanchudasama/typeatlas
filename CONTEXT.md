@@ -39,8 +39,9 @@ _Avoid_: Search, filters, browse
 The A–Z directory of every Typeface, Designer and Foundry.
 _Avoid_: Catalogue, directory, list
 
-**Stories**:
-The editorial surface: histories, interviews, anatomy, comparisons and real-world applications.
+**Fieldnotes**:
+The visual archive of typography found in the world, shown as photographs with credit and a short observation. Replaces the earlier plan for long-form articles ("Stories").
+_Avoid_: Stories, articles, blog, gallery
 
 **Playground**:
 The surface for testing catalogue Fonts with custom text, controls and realistic contexts. Only Fonts hosted by Typeatlas can be tested.
@@ -54,8 +55,12 @@ A saved or curated set of Typefaces or comparisons.
 
 ### Imagery
 
+**Fieldnote**:
+One real-world appearance of typography, shown as one or more photographs, each with photographer, licence and source. It names a Typeface only when a source verifies it for that object.
+_Avoid_: Post, entry, sighting
+
 **Usage**:
-A real-world appearance of a Typeface (photo or work), with credit, source link and a verified Typeface identification. The only kind of image shown as "Type in the Wild".
+A Fieldnote whose Typeface is verified and in the catalogue. It is shown on that Typeface's page.
 _Avoid_: Example, case study, sighting
 
 **Mockup**:

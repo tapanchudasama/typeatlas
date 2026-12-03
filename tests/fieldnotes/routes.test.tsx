@@ -9,7 +9,7 @@ vi.mock('@/db/client', async importOriginal => {
   return { ...m, getDb: async () => p.db };
 });
 
-import ListPage from '@/app/fieldnotes/page';
+import ListPage from '@/app/fieldnotes/(archive)/page';
 import EntryPage, { generateMetadata } from '@/app/fieldnotes/[slug]/page';
 
 describe('/fieldnotes routes', () => {

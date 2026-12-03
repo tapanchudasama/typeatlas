@@ -1,9 +1,9 @@
-# Tone of a Typeatlas Story
+# Tone of Typeatlas copy (Fieldnotes)
 
 ## Contents
 1. The voice
 2. Principles
-3. Stance by series
+3. Stance by category
 4. Before and after
 5. Model paragraphs
 6. Words and patterns to avoid
@@ -33,14 +33,16 @@ British spelling throughout (licence, colour, centre, organise), matching the re
 
 **Earn every adjective.** Typeatlas links out and sells nothing (ADR 0001), so praise carries weight only when it is specific. Replace "beautiful", "elegant", "versatile" with what the face actually does.
 
-## 3. Stance by series
+## 3. Stance by category
 
-Same voice, different stance:
+Same voice for every Fieldnote: a careful observer describing one photograph. The category changes what to look at first.
 
-- **Anatomy of Type** (`anatomy`): a patient teacher. Name the part, define it, show it in two typefaces from the catalogue, then say what it changes at reading size.
-- **Typeface Stories** (`typeface-stories`): a biographer. Follow the sources in order. Where the record is silent, say so instead of filling the gap.
-- **Type in the Wild** (`type-in-the-wild`): a field reporter. Describe the object as it is (where, when, what is set in what), credit the designer and the source, and identify the typeface only as firmly as the evidence allows.
-- **The Pairing Desk** (`pairing-desk`): an editor with a view. "We would set the headline in…", with the reasons from `docs/font-pairing.md`, and the role split stated clearly.
+- **Signage & Wayfinding**: how the letters read at distance and angle, spacing, how one system of letters does several jobs.
+- **Editorial & Publishing**: how the title or masthead sits with the image, the hierarchy of sizes, how many kinds of lettering share the page.
+- **Branding & Packaging**: how each name is lettered, colour against ground, how the brand name is weighted against the product.
+- **Food, Hospitality & Retail**: lettering on buildings and shopfronts, how it has aged, what has been added over it.
+- **Digital Interfaces**: hierarchy, size and spacing on screen; only with a screenshot we are free to publish.
+- **Posters & Graphic Art**: drawn lettering, how it shares the style of the image, the order a reader takes in the lines.
 
 ## 4. Before and after
 
@@ -55,25 +57,25 @@ Same voice, different stance:
 | Playfair Display is perfect for headlines. | Playfair Display was drawn for titling and headlines, and its publisher pairs it with a separate face for body text.[^fontlog] | "Perfect" becomes the sourced reason |
 | Many designers believe this is the best pairing. | We would set it this way for an essay: Playfair for the title, Source Sans 3 for the text. | No anonymous authority; the opinion is ours and says so |
 
-## 5. Model paragraphs
+## 5. Model observations
 
-These show the voice at work for each series. Hold new stories against them. Their facts come from sources already used on the site; a story that repeats one still needs its own footnote.
+These are published Fieldnotes. Hold new ones against them: each sentence describes something visible in the photograph, and anything that isn't visible carries a source.
 
-**Anatomy of Type**
+**Signage** (`content/fieldnotes/victoria-platform.yaml`)
 
-> The ear of the g is the small stroke that leaves the top of its upper bowl.[^anatomy] It belongs to the double-storey g, the form with two bowls joined by a link. The single-storey g, as in JetBrains Mono, has none. Fraunces and Bitter both use the double-storey form, so both have an ear. When we compare two serif faces at text size, it is one of the first strokes we look at.
+> The station name runs along the platform in blue capitals on a white panel, under a green and a yellow band. Seen from below at this angle, the letters keep their shape: the round C and O stay open, and the wide spacing keeps each letter apart.
 
-**Typeface Stories**
+**Editorial** (`content/fieldnotes/saturday-evening-post.yaml`)
 
-> Fraunces has an optical size axis that runs from 9 to 144. Its designers tied four things to it: contrast, x-height, spacing and the width of the letters. As the optical size goes down, "the x-height increases, spacing opens up, and the characters expand in width."[^readme] We measured the n at weight 400: 0.620 of the em wide at size 9, 0.498 at 144.
+> The title is set in two lines of heavy italic capitals with curled ends on several letters. The illustration overlaps it: the man's head covers the U in SATURDAY and the G in EVENING, so the picture sits in front of the masthead.
 
-**Type in the Wild** (shape only; every bracket is a sourced fact in a real story)
+**Branding** (`content/fieldnotes/acle-enamel.yaml`)
 
-> [The object] uses [typeface] for [what], set by [designer], according to [source].[^source] The headline is set [how: weight, case, spacing]. The body text below is in [second face], which [what it does differently].
+> Three enamel signs hang on the brick wall of the station building: LYONS TEA in cream letters on dark blue, LYONS CAKES in blue on yellow, and SPRATT'S PUPPY BISCUITS in yellow on blue. Each brand letters its name differently, and on the Spratt's sign the name is larger than the product.
 
-**The Pairing Desk**
+**A sourced fact inside an observation** (`content/fieldnotes/mr-maslo.yaml`)
 
-> We would set an essay with Playfair Display for the title and Source Sans 3 for the text. Playfair was drawn for titling and headlines,[^fontlog] and Source Sans 3 is a sans serif its designers intended to work well in user interfaces.[^sourcesans] We like the split: a serif title over sans text, so the two are never mistaken for each other.
+> Wikimedia Commons describes it as a ghost sign for Mr Masło (butter).
 
 ## 6. Words and patterns to avoid
 
@@ -91,10 +93,10 @@ Patterns:
 
 ## 7. Read-aloud check
 
-Read the story aloud once before handing it over. Stop at any sentence where:
+Read the observation aloud once before handing it over. Stop at any sentence where:
 
 - a type designer would not say it that way to a friend;
-- you cannot point at the letter, number or source it describes;
+- you cannot point at the letter in the photograph, or the source, that it describes;
 - an opinion is not marked "we", or a fact has no footnote;
 - the sentence is there to sound good rather than to say something;
 - the paragraph would read the same about a different typeface.
