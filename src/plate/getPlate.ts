@@ -1,6 +1,6 @@
 import { eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
-import { typefaces } from '@/db/schema';
+import { stories, typefaces } from '@/db/schema';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
 import type { MeasuredFacts } from '@/fonts/measure';
 import { scorePairing, type Score } from '@/pairing/score';
@@ -25,6 +25,7 @@ export type PlateView = {
   usage: TypefaceContentT['usage'];
   roles: TypefaceContentT['roles'];
   pairings: PairingView[];
+  stories: { slug: string; title: string; standfirst: string }[];
   similar: { slug: string; name: string; shared: string[]; fontUrl: string; wght: { min: number; max: number } | null }[];
 };
 
@@ -93,6 +94,10 @@ export async function getPlate(db: Db, slug: string): Promise<PlateView | null> 
     specimenWords: c.specimenWords, getIt: c.getIt, usage: c.usage,
     roles: c.roles,
     pairings: pairingsFor(row, others),
+    stories: (await db.select().from(stories)).map(s => s.content)
+      .filter(s => s.typefaces.includes(row.slug))
+      .sort((a, b) => b.published.localeCompare(a.published))
+      .map(s => ({ slug: s.slug, title: s.title, standfirst: s.standfirst })),
     similar,
   };
 }

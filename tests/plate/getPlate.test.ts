@@ -12,7 +12,7 @@ import { readTypeface } from '../fixtures/content';
 async function dbWith(files: Record<string, string>) {
   const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
   for (const [n, body] of Object.entries(files)) writeFileSync(path.join(dir, n), body);
-  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir, lettersDir: mkdtempSync(path.join(tmpdir(), 'ta-l-')) });
+  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir, lettersDir: mkdtempSync(path.join(tmpdir(), 'ta-l-')), storiesDir: mkdtempSync(path.join(tmpdir(), 'ta-s-')) });
   return db;
 }
 const fraunces = readTypeface('fraunces');
@@ -78,5 +78,14 @@ describe('getPlate', () => {
   });
   it('encodes each path segment', () => {
     expect(publicUrl('fonts/a b/[x].ttf')).toBe('/fonts/a%20b/%5Bx%5D.ttf');
+  });
+});
+
+describe('getPlate stories', () => {
+  it('lists the stories featuring the typeface', async () => {
+    const { createDb: mk } = await import('@/db/local');
+    const db = mk('memory://'); await migrate(db); await seed(db);
+    expect((await getPlate(db, 'fraunces'))!.stories.map(s => s.slug)).toEqual(['fraunces-at-two-sizes']);
+    expect((await getPlate(db, 'bitter'))!.stories).toEqual([]);
   });
 });

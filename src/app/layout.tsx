@@ -5,7 +5,7 @@ import './fonts.css';
 import './globals.css';
 
 export const metadata: Metadata = { title: 'Typeatlas' };
-const NOT_BUILT = ['Explore', 'Stories', 'Playground', 'Collections'];
+const NOT_BUILT = ['Explore', 'Playground', 'Collections'];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="mast">
           <Link className="logo" href="/">Typeatlas</Link>
           <nav aria-label="Main">
+            <Link href="/stories">Stories</Link>
             {NOT_BUILT.map(n => <span key={n} aria-disabled="true" title="Not built yet">{n}</span>)}
           </nav>
         </header>

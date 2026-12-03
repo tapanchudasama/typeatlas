@@ -4,9 +4,10 @@ import { loadTypefaces } from '@/content/load';
 import { measureFont } from '@/fonts/measure';
 import type { Db } from './client';
 import { loadLetters } from '@/content/letter';
-import { letters, typefaces } from './schema';
+import { loadStories } from '@/content/story';
+import { letters, stories, typefaces } from './schema';
 
-export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; lettersDir?: string } = {}) {
+export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; lettersDir?: string; storiesDir?: string } = {}) {
   const publicDir = opts.publicDir ?? 'public';
   const all = loadTypefaces(opts.contentDir);
   const measuredBySlug = new Map<string, ReturnType<typeof measureFont>>();
@@ -47,6 +48,11 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
     }
     const row = { slug: l.slug, week: l.week, typeface: l.typeface, content: l };
     await db.insert(letters).values(row).onConflictDoUpdate({ target: letters.slug, set: row });
+  }
+  for (const st of loadStories(opts.storiesDir)) {
+    for (const t of st.typefaces) if (!rolesBySlug.has(t)) throw new Error(`${st.slug}: features unknown typeface "${t}"`);
+    const row = { slug: st.slug, published: st.published, content: st };
+    await db.insert(stories).values(row).onConflictDoUpdate({ target: stories.slug, set: row });
   }
   return all.length;
 }

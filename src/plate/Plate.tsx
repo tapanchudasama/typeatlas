@@ -2,7 +2,7 @@ import type { PlateView } from './getPlate';
 import type { TesterState } from '@/tester/urlState';
 import { Tester } from '@/tester/Tester';
 import { GlyphInspector } from '@/glyphs/GlyphInspector';
-import { PlateNav, Header, Story, Specimen, Characteristics, Specs, Usage, Related, GetIt } from './sections';
+import { PlateNav, Header, Story, Specimen, Characteristics, Specs, Usage, Stories, Related, GetIt } from './sections';
 import css from './plate.module.css';
 
 export function Plate({ view, tester }: { view: PlateView; tester: TesterState }) {
@@ -26,6 +26,7 @@ export function Plate({ view, tester }: { view: PlateView; tester: TesterState }
       <Characteristics view={view} />
       <Specs view={view} />
       <Usage view={view} />
+      <Stories view={view} />
       <Related view={view} />
       <GetIt view={view} />
     </>

@@ -206,6 +206,17 @@ function Pairings({ view }: { view: PlateView }) {
   );
 }
 
+export function Stories({ view }: { view: PlateView }) {
+  if (view.stories.length === 0) return null;
+  return (
+    <Block id="stories" title="Stories">
+      <ul className={css.storyList}>
+        {view.stories.map(s => <li key={s.slug}><Link href={`/stories/${s.slug}`}>{s.title}</Link><p>{s.standfirst}</p></li>)}
+      </ul>
+    </Block>
+  );
+}
+
 export function Related({ view }: { view: PlateView }) {
   return (
     <Block id="related" title="Related">
