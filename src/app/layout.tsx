@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <header className="mast">
           <Link className="logo" href="/">Typeatlas</Link>
           <nav aria-label="Main">
-            <Link href="/stories">Stories</Link>
+            <Link href="/fieldnotes">Fieldnotes</Link>
             {NOT_BUILT.map(n => <span key={n} aria-disabled="true" title="Not built yet">{n}</span>)}
           </nav>
         </header>

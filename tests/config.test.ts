@@ -8,3 +8,11 @@ describe('next.config', () => {
     expect(fonts?.headers).toContainEqual({ key: 'Cache-Control', value: expect.stringMatching(/max-age=604800/) });
   });
 });
+
+describe('next.config redirects', () => {
+  it('sends the retired Stories URLs to Fieldnotes, permanently', async () => {
+    const rules = await config.redirects!();
+    expect(rules).toContainEqual({ source: '/stories', destination: '/fieldnotes', permanent: true });
+    expect(rules).toContainEqual({ source: '/stories/:slug*', destination: '/fieldnotes', permanent: true });
+  });
+});

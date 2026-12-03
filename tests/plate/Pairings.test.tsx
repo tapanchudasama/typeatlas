@@ -64,15 +64,3 @@ describe('Similar on the typeface page', () => {
     expect(container.innerHTML).toContain("font-family:'pair-a'");
   });
 });
-
-describe('Stories on the typeface page', () => {
-  it('links the stories that feature the typeface', () => {
-    const v = plateView({ stories: [{ slug: 's', title: 'A story', standfirst: 'Set-up.' }] });
-    render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
-    expect(screen.getByRole('link', { name: 'A story' })).toHaveAttribute('href', '/stories/s');
-  });
-  it('leaves the section out when no story features it', () => {
-    const v = plateView(); render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
-    expect(screen.queryByRole('heading', { name: 'Stories' })).toBeNull();
-  });
-});

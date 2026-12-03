@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { '/typefaces/[slug]': ['./content/**/*', './public/fonts/**/*'] },
   // Font files are large and rarely change. Cache them for a week, then revalidate in the background,
   // so moving between pages does not re-check every font.
+  // Stories became Fieldnotes.
+  async redirects() {
+    return [
+      { source: '/stories', destination: '/fieldnotes', permanent: true },
+      { source: '/stories/:slug*', destination: '/fieldnotes', permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: '/fonts/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }];
   },
