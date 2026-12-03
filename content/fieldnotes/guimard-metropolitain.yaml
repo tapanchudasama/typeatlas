@@ -1,0 +1,28 @@
+slug: guimard-metropolitain
+number: 1
+added: "2026-12-03"
+featured: true
+title: "Métropolitain, entrance sign"
+category: signage-wayfinding
+application: "Metro entrance sign"
+location: { place: null, city: "Paris", country: null }
+year: null
+designer: { name: "Hector Guimard", source: https://commons.wikimedia.org/wiki/File:01_Guimard%27s_M%C3%A9tropolitain.jpg }
+images:
+  - file: fieldnotes/guimard-metropolitain/1.jpg
+    alt: "Yellow oval sign reading METROPOLITAIN in green capitals, held in dark curved ironwork above a Paris metro entrance"
+    width: 1024
+    height: 768
+    credit:
+      photographer: "terrazzo (Flickr)"
+      source: https://commons.wikimedia.org/wiki/File:01_Guimard%27s_M%C3%A9tropolitain.jpg
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      attribution: "terrazzo (Flickr), CC BY 2.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "Green capitals on a yellow oval panel, framed by the curved iron of the entrance. The strokes thicken and thin, the bar of each T bends down into its stem, and the leg of the R sweeps under the O beside it."
+    sources: []
+  - text: "A small orange line at the lower right of the panel is signed Hector Guimard. The photographer's description calls the lettering on his entrances \"distinctive hand-drawn letters\"."
+    sources: [https://commons.wikimedia.org/wiki/File:01_Guimard%27s_M%C3%A9tropolitain.jpg]
+related: []

@@ -1,0 +1,28 @@
+slug: saturday-evening-post
+number: 7
+added: "2026-12-03"
+featured: false
+title: "Masthead, 27 August 1927"
+category: editorial-publishing
+application: "Magazine cover"
+location: null
+year: { value: 1927, source: "https://commons.wikimedia.org/wiki/File:Saturday_Evening_Post_Cover-August_27,_1927.jpg" }
+designer: { name: "J. C. Leyendecker", source: "https://commons.wikimedia.org/wiki/File:Saturday_Evening_Post_Cover-August_27,_1927.jpg" }
+images:
+  - file: fieldnotes/saturday-evening-post/1.jpg
+    alt: "Magazine cover: THE SATURDAY EVENING POST in heavy black italic capitals above a couple under a yellow beach umbrella, with Summer in script at the foot"
+    width: 2677
+    height: 3361
+    credit:
+      photographer: "J. C. Leyendecker"
+      source: https://commons.wikimedia.org/wiki/File:Saturday_Evening_Post_Cover-August_27,_1927.jpg
+      licence: Public domain
+      licenceUrl: null
+      attribution: "J. C. Leyendecker, Public domain, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "The title is set in two lines of heavy italic capitals with curled ends on several letters. The illustration overlaps it: the man's head covers the U in SATURDAY and the G in EVENING, so the picture sits in front of the masthead."
+    sources: []
+  - text: "At the foot, Summer is written in a thin script inside a white label, with the contributors' names below in a bold serif. The cover uses three different kinds of lettering and keeps them apart by size and position."
+    sources: []
+related: []

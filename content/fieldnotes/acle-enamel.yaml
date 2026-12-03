@@ -1,0 +1,28 @@
+slug: acle-enamel
+number: 8
+added: "2026-12-03"
+featured: false
+title: "Enamel advertisements, Acle station"
+category: branding-packaging
+application: "Enamel advertising signs"
+location: { place: "Acle railway station", city: "Acle", country: "England" }
+year: null
+designer: null
+images:
+  - file: fieldnotes/acle-enamel/1.jpg
+    alt: "Red brick station wall with three enamel advertising signs: LYONS TEA, LYONS CAKES and SPRATT'S PUPPY BISCUITS, and a Way out sign"
+    width: 3840
+    height: 2880
+    credit:
+      photographer: "Kolforn"
+      source: https://commons.wikimedia.org/wiki/File:-2022-01-18_Enamel_advertising_sign_on_the_railway_station,_Acle,_Norfolk_(2).JPG
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      attribution: "Kolforn, CC BY-SA 4.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "Three enamel signs hang on the brick wall of the station building: LYONS TEA in cream letters on dark blue, LYONS CAKES in blue on yellow, and SPRATT'S PUPPY BISCUITS in yellow on blue. Each brand letters its name differently, and on the Spratt's sign the name is larger than the product."
+    sources: []
+  - text: "At the top right, the Way out sign is in plain mixed-case letters, a different era of lettering on the same wall. Wikimedia Commons describes the old signs as vintage enamel advertising on the wall of Acle railway station."
+    sources: ["https://commons.wikimedia.org/wiki/File:-2022-01-18_Enamel_advertising_sign_on_the_railway_station,_Acle,_Norfolk_(2).JPG"]
+related: []

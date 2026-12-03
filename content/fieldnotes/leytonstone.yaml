@@ -1,0 +1,28 @@
+slug: leytonstone
+number: 10
+added: "2026-12-03"
+featured: false
+title: "Station sign, Leytonstone"
+category: signage-wayfinding
+application: "Enamel station sign"
+location: { place: "Leytonstone station", city: "London", country: null }
+year: null
+designer: null
+images:
+  - file: fieldnotes/leytonstone/1.jpg
+    alt: "White enamel sign with a red ring and LEYTONSTONE in white capitals on a blue bar, with Way out and No smoking labels above"
+    width: 1600
+    height: 1200
+    credit:
+      photographer: "Chris McKenna (Thryduulf)"
+      source: https://commons.wikimedia.org/wiki/File:LU_Leytonstone_sign.jpg
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      attribution: "Chris McKenna (Thryduulf), CC BY-SA 4.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "A red ring crossed by a blue bar carries the name LEYTONSTONE in white capitals on a white enamel panel. Two smaller labels sit above it, a yellow Way out with an arrow and a red No smoking."
+    sources: []
+  - text: "Wikimedia Commons calls it a typical enamel station sign for the outdoor stations on the network."
+    sources: [https://commons.wikimedia.org/wiki/File:LU_Leytonstone_sign.jpg]
+related: []

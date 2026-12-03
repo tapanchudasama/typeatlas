@@ -1,0 +1,28 @@
+slug: created-equal
+number: 5
+added: "2026-12-03"
+featured: false
+title: "Created Equal"
+category: posters-graphic-art
+application: "Theatre poster"
+location: { place: "Springfield Auditorium", city: null, country: null }
+year: { value: 1938, source: https://commons.wikimedia.org/wiki/File:Federal_Theatre_Project_presents_%22Created_equal%22_by_John_Hunter_Booth_LCCN98516893.jpg }
+designer: null
+images:
+  - file: fieldnotes/created-equal/1.jpg
+    alt: "Cream poster in dark blue ink: CREATED EQUAL in tall slanted capitals on a scroll, with a figure writing and a church tower, and the date and venue below"
+    width: 2754
+    height: 4096
+    credit:
+      photographer: "Work Projects Administration Poster Collection"
+      source: https://commons.wikimedia.org/wiki/File:Federal_Theatre_Project_presents_%22Created_equal%22_by_John_Hunter_Booth_LCCN98516893.jpg
+      licence: Public domain
+      licenceUrl: null
+      attribution: "Work Projects Administration Poster Collection, Public domain, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "The title is drawn as tall, slanted capitals with a long tail on the Q, filling a paper scroll. Smaller lines below use a lighter hand-lettered style. AMERICAN YOUTH COUNCIL and TUESDAY, MAY 24, 1938 are heavy and tightly spaced, so the sponsor and the date stand out from the description of the play."
+    sources: []
+  - text: "Everything is printed in one dark blue ink on cream paper. The Library of Congress record, quoted on Wikimedia Commons, lists the print as a silkscreen poster from the Work Projects Administration Poster Collection."
+    sources: [https://commons.wikimedia.org/wiki/File:Federal_Theatre_Project_presents_%22Created_equal%22_by_John_Hunter_Booth_LCCN98516893.jpg]
+related: []

@@ -1,0 +1,28 @@
+slug: harpers-august
+number: 2
+added: "2026-12-03"
+featured: false
+title: "Harper's, August 1897"
+category: posters-graphic-art
+application: "Magazine poster"
+location: null
+year: { value: 1897, source: "https://commons.wikimedia.org/wiki/File:Edward_Penfield,_Harper%27s_August,_1897.jpg" }
+designer: { name: "Edward Penfield", source: "https://commons.wikimedia.org/wiki/File:Edward_Penfield,_Harper%27s_August,_1897.jpg" }
+images:
+  - file: fieldnotes/harpers-august/1.jpg
+    alt: "Poster of a woman with Harper's Magazine beside a covered beach chair, with HARPER'S AUGUST in red capitals"
+    width: 1057
+    height: 1487
+    credit:
+      photographer: "Edward Penfield"
+      source: https://commons.wikimedia.org/wiki/File:Edward_Penfield,_Harper%27s_August,_1897.jpg
+      licence: Public domain
+      licenceUrl: null
+      attribution: "Edward Penfield, Public domain, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "HARPER'S and AUGUST are drawn as large red capitals, one above the other, beside the figure. They share the flat colour and thick outlines of the picture, so the lettering reads as part of the drawing rather than a caption."
+    sources: []
+  - text: "Wikimedia Commons, quoting the Library of Congress record, describes the scene as a woman with the magazine walking by a covered beach chair, with houses on a boardwalk behind. It is a four-colour lithograph in yellow, red, blue and green."
+    sources: ["https://commons.wikimedia.org/wiki/File:Edward_Penfield,_Harper%27s_August,_1897.jpg"]
+related: []

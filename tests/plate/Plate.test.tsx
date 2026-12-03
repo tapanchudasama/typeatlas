@@ -43,7 +43,7 @@ describe('Plate', () => {
     const usage = screen.getByRole('region', { name: 'Usage' });
     expect(within(usage).getByRole('link', { name: /Station sign/ })).toHaveAttribute('href', '/fieldnotes/s7');
     expect(within(usage).getByText(/FN 007/)).toBeInTheDocument();
-    expect(within(usage).getByText(/Photo: Jane Doe/)).toBeInTheDocument();
+    expect(within(usage).getByText(/Image: Jane Doe/)).toBeInTheDocument();
     expect(screen.queryByText('No verified Usage yet.')).toBeNull();
   });
   it('links out to get the font safely', () => {

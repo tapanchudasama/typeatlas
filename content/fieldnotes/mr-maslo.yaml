@@ -1,0 +1,28 @@
+slug: mr-maslo
+number: 4
+added: "2026-12-03"
+featured: false
+title: "Mr Masło, painted wall"
+category: food-hospitality-retail
+application: "Painted advertisement on a side wall"
+location: { place: "Wilda", city: "Poznań", country: "Poland" }
+year: null
+designer: null
+images:
+  - file: fieldnotes/mr-maslo/1.jpg
+    alt: "Faded painted advertisement on a building's side wall: JEDZ MASŁO in white capitals, bands of red, blue and yellow and a round MR MASŁO emblem"
+    width: 3840
+    height: 2560
+    credit:
+      photographer: "GeoMancer448"
+      source: https://commons.wikimedia.org/wiki/File:Ghost_sign_in_Poznan.jpg
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      attribution: "GeoMancer448, CC BY-SA 4.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "JEDZ MASŁO is painted in tall white capitals with a pale green shadow, across bands of yellow, red and blue. Above it a round emblem reads MR MASŁO, and the paint has flaked from the middle of it. Wikimedia Commons describes it as a ghost sign for Mr Masło (butter)."
+    sources: [https://commons.wikimedia.org/wiki/File:Ghost_sign_in_Poznan.jpg]
+  - text: "A newer poster is pasted over the bottom left corner of the old paint. Its heavy black capitals are much denser than the painted letters, so the wall shows two eras of lettering side by side."
+    sources: []
+related: []

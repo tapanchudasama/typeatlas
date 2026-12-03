@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { FieldImage } from '@/fieldnotes/FieldImage';
 import { Credit } from '@/fieldnotes/Credit';
 import type { PairingFace, PairingView, PlateView, TagKey } from './getPlate';
-import { publicUrl } from './getPlate';
 import css from './plate.module.css';
 
 const Missing = () => <span className={css.missing}>Source needed</span>;

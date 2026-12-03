@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "fonts": "bash scripts/fetch-fonts.sh",
-    "db:seed": "tsx --env-file-if-exists=.env.local scripts/db-seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/db-seed.ts",
+    "fieldnote:import": "tsx scripts/fieldnote-import.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

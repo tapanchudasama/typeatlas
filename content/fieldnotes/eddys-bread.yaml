@@ -1,0 +1,28 @@
+slug: eddys-bread
+number: 9
+added: "2026-12-03"
+featured: false
+title: "Eddy's Bread, before restoration"
+category: food-hospitality-retail
+application: "Ghost sign on a hotel wall"
+location: { place: "Iron Front Hotel", city: "Helena, Montana", country: null }
+year: null
+designer: null
+images:
+  - file: fieldnotes/eddys-bread/1.jpg
+    alt: "Brick hotel building with a large faded painted sign on its side wall: a blue 1st Choice badge above the word HOTEL in white capitals"
+    width: 1163
+    height: 930
+    credit:
+      photographer: "Montanabw"
+      source: https://commons.wikimedia.org/wiki/File:Eddys_Ghost_sign_before.jpg
+      licence: CC BY-SA 3.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/3.0
+      attribution: "Montanabw, CC BY-SA 3.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "The sign fills a tall panel on the side of the hotel. HOTEL, in white capitals with a shadow, is the clearest part. Above it, a blue 1st Choice badge and the faded script of the bread's name show through the paint."
+    sources: []
+  - text: "The photograph shows the sign before its 2012 restoration, according to Wikimedia Commons."
+    sources: [https://commons.wikimedia.org/wiki/File:Eddys_Ghost_sign_before.jpg]
+related: []

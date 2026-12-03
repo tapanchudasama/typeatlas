@@ -1,0 +1,28 @@
+slug: simpson-street
+number: 6
+added: "2026-12-03"
+featured: false
+title: "Station name, Simpson Street"
+category: signage-wayfinding
+application: "Platform sign"
+location: { place: "Simpson Street station", city: "New York", country: null }
+year: null
+designer: null
+images:
+  - file: fieldnotes/simpson-street/1.jpg
+    alt: "Black platform sign with Simpson St in white letters on a green steel frame, with a station and sky behind"
+    width: 3840
+    height: 2880
+    credit:
+      photographer: "DanTD"
+      source: https://commons.wikimedia.org/wiki/File:Simpson_Street_Helvetica_Sign;_NB_Platform.JPG
+      licence: CC BY-SA 4.0
+      licenceUrl: https://creativecommons.org/licenses/by-sa/4.0
+      attribution: "DanTD, CC BY-SA 4.0, via Wikimedia Commons"
+typography: null
+observation:
+  - text: "Simpson St is set in white letters on a black panel with a thin white border, mounted on a green steel frame. The letters are mixed case with even strokes and tight spacing, and St is abbreviated so that the name fits on one line."
+    sources: []
+  - text: "Wikimedia Commons places the sign on the northbound platform of the Simpson Street station on the IRT White Plains Road Line."
+    sources: [https://commons.wikimedia.org/wiki/File:Simpson_Street_Helvetica_Sign;_NB_Platform.JPG]
+related: []

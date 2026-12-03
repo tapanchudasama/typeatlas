@@ -19,7 +19,7 @@ describe('Landing', () => {
     expect(screen.getByText('Typography, observed in the world.')).toBeInTheDocument();
     const featured = screen.getByRole('region', { name: 'Featured fieldnote' });
     expect(within(featured).getByRole('link', { name: /View fieldnote/ })).toHaveAttribute('href', '/fieldnotes/s9');
-    expect(within(featured).getByText(/Photo: Jane Doe/)).toBeInTheDocument();
+    expect(within(featured).getByText(/Image: Jane Doe/)).toBeInTheDocument();
   });
   it('links the six categories with counts and marks the current one', () => {
     render(<Landing data={data({ category: 'signage-wayfinding' })} />);
@@ -78,7 +78,7 @@ describe('Entry', () => {
     render(<Entry view={view()} />);
     expect(screen.getByRole('heading', { level: 1, name: 'Sign 3' })).toBeInTheDocument();
     expect(screen.getByText('Para one.')).toBeInTheDocument();
-    expect(screen.getAllByText(/Photo: Jane Doe/).length).toBe(2);              // one under each photograph
+    expect(screen.getAllByText(/Image: Jane Doe/).length).toBe(2);              // one under each photograph
     const licence = screen.getAllByRole('link', { name: 'CC BY-SA 4.0' })[0];
     expect(licence).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
     expect(screen.getAllByRole('link', { name: /Wikimedia Commons/ })[0].getAttribute('rel')).toContain('noopener');

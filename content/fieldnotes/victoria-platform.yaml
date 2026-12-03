@@ -1,0 +1,33 @@
+slug: victoria-platform
+number: 3
+added: "2026-12-03"
+featured: false
+title: "Platform sign, Victoria"
+category: signage-wayfinding
+application: "Platform name sign"
+location: { place: "Victoria station", city: "London", country: null }
+year: null
+designer: null
+images:
+  - file: fieldnotes/victoria-platform/1.jpg
+    alt: "Platform sign at Victoria station: VICTORIA in blue capitals on white, under green and yellow bands"
+    width: 1280
+    height: 960
+    credit:
+      photographer: "R/DV/RS"
+      source: https://commons.wikimedia.org/wiki/File:Victoria_underground_platform_sign.jpg
+      licence: CC BY 2.0
+      licenceUrl: https://creativecommons.org/licenses/by/2.0
+      attribution: "R/DV/RS, CC BY 2.0, via Wikimedia Commons"
+typography:
+  name: "New Johnston"
+  typeface: null
+  foundry: null
+  classification: humanist
+  verification: https://en.wikipedia.org/wiki/Johnston_(typeface)
+observation:
+  - text: "The station name runs along the platform in blue capitals on a white panel, under a green and a yellow band. Seen from below at this angle, the letters keep their shape: the round C and O stay open, and the wide spacing keeps each letter apart."
+    sources: []
+  - text: "At the left end, a much smaller line of the same letters reads Victoria line, with an arrow. One set of letters does both jobs, the name to be read from across the platform and the direction to be read up close."
+    sources: []
+related: []

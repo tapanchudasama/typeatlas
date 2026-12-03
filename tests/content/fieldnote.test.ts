@@ -29,7 +29,7 @@ describe('FieldnoteContent', () => {
   });
   it('needs at least one image, and every image carries its credit', () => {
     expect(() => FieldnoteContent.parse({ ...valid, images: [] })).toThrow();
-    const { photographer: _p, ...noPhotographer } = credit;
+    const noPhotographer = Object.fromEntries(Object.entries(credit).filter(([k]) => k !== 'photographer'));
     expect(() => FieldnoteContent.parse({ ...valid, images: [{ ...valid.images[0], credit: noPhotographer }] })).toThrow();
   });
   it('accepts free licences and refuses non-commercial or no-derivative ones', () => {
