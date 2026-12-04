@@ -16,7 +16,7 @@ async function home(sp: Record<string, string> = {}) {
   const types = mkdtempSync(path.join(tmpdir(), 'ta-'));
   writeFileSync(path.join(types, 'fraunces.yaml'), tagged(fraunces, '{ class: old-style, aStorey: double-storey, gStorey: double-storey, terminals: null, apertures: null, contrast: null }'));
   writeFileSync(path.join(types, 'jb.yaml'), tagged(jb, '{ class: monospace, aStorey: double-storey, gStorey: single-storey, terminals: null, apertures: null, contrast: null }'));
-  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: types, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'ta-f-')) });
+  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: types, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'ta-f-')), collectionsFile: 'none' });
   return getHome(db, sp);
 }
 

@@ -30,11 +30,16 @@ export async function migrate(db: Db) {
     added text NOT NULL,
     content jsonb NOT NULL
   )`);
+  await db.execute(sql`CREATE TABLE IF NOT EXISTS collections (
+    slug text PRIMARY KEY,
+    position integer NOT NULL,
+    content jsonb NOT NULL
+  )`);
   // Keep the read-only app role able to read new tables (no-op where the role does not exist).
   await db.execute(sql`DO $$ BEGIN
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'app_reader') THEN
       GRANT USAGE ON SCHEMA public TO app_reader;
-      GRANT SELECT ON typefaces, fieldnotes TO app_reader;
+      GRANT SELECT ON typefaces, fieldnotes, collections TO app_reader;
     END IF;
   END $$`);
 }

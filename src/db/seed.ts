@@ -5,9 +5,10 @@ import { measureFont } from '@/fonts/measure';
 import type { Db } from './client';
 import { loadFieldnotes } from '@/content/fieldnote';
 import { readImageSize } from '@/media/dimensions';
-import { fieldnotes, typefaces } from './schema';
+import { loadCollections } from '@/content/collection';
+import { collections, fieldnotes, typefaces } from './schema';
 
-export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; fieldnotesDir?: string } = {}) {
+export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; fieldnotesDir?: string; collectionsFile?: string } = {}) {
   const publicDir = opts.publicDir ?? 'public';
   const all = loadTypefaces(opts.contentDir);
   for (const c of all) {
@@ -66,5 +67,10 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
     const row = { slug: n.slug, number: n.number, category: n.category, added: n.added, content: n };
     await db.insert(fieldnotes).values(row).onConflictDoUpdate({ target: fieldnotes.slug, set: row });
   }
+  // Collections are replaced as a whole, so one removed from the file disappears.
+  const cols = loadCollections(opts.collectionsFile);
+  for (const c of cols) for (const m of c.members) if (!rolesBySlug.has(m)) throw new Error(`collection ${c.slug}: member "${m}" is not in the catalogue`);
+  await db.delete(collections);
+  for (const [position, c] of cols.entries()) await db.insert(collections).values({ slug: c.slug, position, content: c });
   return all.length;
 }

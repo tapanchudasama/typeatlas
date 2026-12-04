@@ -1,6 +1,6 @@
-import { eq, ne, sql } from 'drizzle-orm';
+import { asc, eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
-import { fieldnotes, typefaces } from '@/db/schema';
+import { collections as collectionsTable, fieldnotes, typefaces } from '@/db/schema';
 import { publicUrl } from '@/media/publicUrl';
 import { published, toSummary, type FnSummary } from '@/fieldnotes/summary';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
@@ -30,6 +30,7 @@ export type PlateView = {
     metrics: { unitsPerEm: number; ascender: number; descender: number; capHeight: number; xHeight: number; advance: number };
   }) | null;
   pairings: PairingView[];
+  collections: { slug: string; title: string }[];   // collections in Explore that include it
   similar: { slug: string; name: string; shared: string[]; fontUrl: string; wght: { min: number; max: number } | null }[];
 };
 
@@ -109,6 +110,8 @@ export async function getPlate(db: Db, slug: string, now = new Date()): Promise<
       return { ...c.anatomy, metrics: { unitsPerEm: m.unitsPerEm, ascender: m.ascender, descender: m.descender, capHeight: m.capHeight, xHeight: m.xHeight, advance: g.advance } };
     })(),
     pairings: pairingsFor(row, others),
+    collections: (await db.select().from(collectionsTable).orderBy(asc(collectionsTable.position)))
+      .filter(r => r.content.members.includes(row.slug)).map(r => ({ slug: r.slug, title: r.content.title })),
     similar,
   };
 }

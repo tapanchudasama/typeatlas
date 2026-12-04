@@ -228,6 +228,11 @@ export function Related({ view }: { view: PlateView }) {
             </>
           )}</div>
         <Pairings view={view} />
+        {view.collections.length > 0 && (
+          <div className={css.pairs}><h3>In collections</h3>
+            <p className={css.inCollections}>{view.collections.map((c, i) => <span key={c.slug}>{i > 0 && ' · '}<Link href={`/?collection=${c.slug}`}>{c.title}</Link></span>)}</p>
+          </div>
+        )}
       </div>
     </Block>
   );

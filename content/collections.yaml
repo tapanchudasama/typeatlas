@@ -1,0 +1,18 @@
+# Collections inside Explore. Members are catalogue slugs, in display order. Descriptions are ours and make no
+# claim the typeface pages don't already source.
+- slug: display-typefaces
+  title: Display typefaces
+  description: Faces for titles and headlines. Fraunces, Playfair Display and Inter Tight are described for display use by their own publishers; Outfit is our own call.
+  members: [playfair-display, fraunces, inter-tight, outfit]
+- slug: typefaces-for-text
+  title: Typefaces for text
+  description: The faces we approve for long reading. Bitter's designer calls it a slab serif for text; Source Sans 3 is our own call.
+  members: [bitter, source-sans-3]
+- slug: grotesques
+  title: Grotesques
+  description: Sans serifs in the grotesque and neo-grotesque tradition, by our tags.
+  members: [inter-tight, space-grotesk]
+- slug: serifs
+  title: Serifs
+  description: An old-style display serif, a transitional display serif and a slab for text, by our tags.
+  members: [fraunces, playfair-display, bitter]

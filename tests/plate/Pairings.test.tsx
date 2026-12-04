@@ -64,3 +64,11 @@ describe('Similar on the typeface page', () => {
     expect(container.innerHTML).toContain("font-family:'pair-a'");
   });
 });
+
+describe('Collections on the typeface page', () => {
+  it('links the collections that include the typeface back into Explore', () => {
+    const v = plateView({ collections: [{ slug: 'serifs', title: 'Serifs' }] });
+    render(<Plate view={v} tester={defaultState(v.measured.axes)} />);
+    expect(screen.getByRole('link', { name: 'Serifs' })).toHaveAttribute('href', '/?collection=serifs');
+  });
+});

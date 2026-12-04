@@ -16,7 +16,7 @@ async function run(yaml: string) {
   const dir = mkdtempSync(path.join(tmpdir(), 'an-'));
   writeFileSync(path.join(dir, 'f.yaml'), yaml);
   const db = createDb('memory://'); await migrate(db);
-  return { db, go: () => seed(db, { contentDir: dir, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'an-f-')) }) };
+  return { db, go: () => seed(db, { contentDir: dir, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'an-f-')), collectionsFile: 'none' }) };
 }
 
 describe('typeface anatomy', () => {

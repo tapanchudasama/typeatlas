@@ -8,10 +8,10 @@ import type { HomeView } from '@/home/getHome';
 afterEach(cleanup);
 const tags = (t: Partial<Card['tags']> = {}) => ({ class: null, aStorey: null, gStorey: null, terminals: null, apertures: null, contrast: null, ...t });
 const ALL: Card[] = [
-  { slug: 'fraunces', name: 'Fraunces', licence: 'SIL Open Font License 1.1', plateNumber: 14, fontUrl: '/fonts/f.ttf', wght: [100, 900], tags: tags({ class: 'old-style' }), isMonospace: false, axes: ['wght', 'opsz'] },
-  { slug: 'jetbrains-mono', name: 'JetBrains Mono', licence: 'SIL Open Font License 1.1', plateNumber: 16, fontUrl: '/fonts/j.ttf', wght: [100, 800], tags: tags({ class: 'monospace' }), isMonospace: true, axes: ['wght'] },
+  { slug: 'fraunces', name: 'Fraunces', licence: 'SIL Open Font License 1.1', plateNumber: 14, fontUrl: '/fonts/f.ttf', wght: [100, 900], tags: tags({ class: 'old-style' }), isMonospace: false, axes: ['wght', 'opsz'], designers: ['Phaedra Charles'], foundry: 'Undercase Type', roles: ['display'], collections: ['serifs'], pairsWith: [{ slug: 'bitter', name: 'Bitter' }] },
+  { slug: 'jetbrains-mono', name: 'JetBrains Mono', licence: 'SIL Open Font License 1.1', plateNumber: 16, fontUrl: '/fonts/j.ttf', wght: [100, 800], tags: tags({ class: 'monospace' }), isMonospace: true, axes: ['wght'], designers: [], foundry: 'JetBrains', roles: ['code'], collections: [], pairsWith: [] },
 ];
-const view = (o: Partial<HomeView> = {}): HomeView => ({ all: ALL, cards: ALL, facets: buildFacets(ALL, {}), filters: {}, ...o });
+const view = (o: Partial<HomeView> = {}): HomeView => ({ all: ALL, cards: ALL, facets: buildFacets(ALL, {}), filters: {}, collections: [{ slug: 'serifs', title: 'Serifs', description: 'By our tags.', members: [{ slug: 'fraunces', name: 'Fraunces' }, { slug: 'bitter', name: 'Bitter' }] }], ...o });
 
 describe('Home', () => {
   it('opens on Explore: the page heading, the Index and the A–Z, with no Letter of the Week', () => {
@@ -58,5 +58,37 @@ describe('Home', () => {
     expect(row.getAllByText(/Weights/)).toHaveLength(2);
     expect(row.getAllByText('SIL Open Font License 1.1')).toHaveLength(2);
     expect(row.getByText('100–800')).toBeInTheDocument();
+  });
+  it('has a working search form that keeps the other filters', () => {
+    render(<Home view={view({ filters: { class: 'old-style', q: 'frau' } })} />);
+    const form = screen.getByRole('search');
+    expect(form).toHaveAttribute('action', '/');
+    expect(within(form).getByRole('searchbox', { name: /Search/ })).toHaveValue('frau');
+    expect(form.querySelector('input[type=hidden][name=class]')).toHaveAttribute('value', 'old-style');
+    expect(form.querySelector('input[type=hidden][name=q]')).toBeNull();
+  });
+  it('shows collections inside Explore, each linking to its typefaces in the Index', () => {
+    render(<Home view={view()} />);
+    const section = within(screen.getByRole('region', { name: 'Collections' }));
+    expect(section.getByRole('heading', { name: 'Serifs' })).toBeInTheDocument();
+    expect(section.getByRole('link', { name: /Show the 2 typefaces/ })).toHaveAttribute('href', '/?collection=serifs');
+    expect(section.getByRole('link', { name: 'Bitter' })).toHaveAttribute('href', '/typefaces/bitter');
+  });
+  it('names the active collection above the results, with a way to clear it', () => {
+    render(<Home view={view({ filters: { collection: 'serifs' } })} />);
+    expect(screen.getByText(/Collection: Serifs/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Clear collection' })).toHaveAttribute('href', '/');
+  });
+  it('shows what each typeface pairs with on its row', () => {
+    render(<Home view={view()} />);
+    const rows = within(screen.getByRole('list', { name: 'Typefaces' }));
+    expect(rows.getByText(/Pairs with/)).toHaveTextContent('Pairs with Bitter');
+  });
+  it('tucks designer and foundry filters away until used, and drops facets that tell you nothing', () => {
+    render(<Home view={view()} />);
+    const more = screen.getByText('Designer and foundry').closest('details')!;
+    expect(more).not.toHaveAttribute('open');
+    expect(within(more).getByText('Undercase Type')).toBeInTheDocument();
+    expect(screen.queryByText('Variable')).toBeNull();            // every typeface in the fixture is variable
   });
 });

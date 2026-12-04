@@ -12,7 +12,7 @@ import { readTypeface } from '../fixtures/content';
 async function dbWith(files: Record<string, string>) {
   const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
   for (const [n, body] of Object.entries(files)) writeFileSync(path.join(dir, n), body);
-  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'ta-f-')) });
+  const db = createDb('memory://'); await migrate(db); await seed(db, { contentDir: dir, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'ta-f-')), collectionsFile: 'none' });
   return db;
 }
 const fraunces = readTypeface('fraunces');

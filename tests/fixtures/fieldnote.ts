@@ -34,5 +34,5 @@ export async function project(notes: Record<string, unknown>[], images: Record<s
   for (const [rel, data] of Object.entries(images)) { mkdirSync(path.dirname(path.join(pub, rel)), { recursive: true }); writeFileSync(path.join(pub, rel), data); }
   for (const n of notes) writeFileSync(path.join(notesDir, `${n.slug}.yaml`), JSON.stringify(n));
   const db = createDb('memory://'); await migrate(db);
-  return { db, go: () => seed(db, { contentDir: types, fieldnotesDir: notesDir, publicDir: pub }) };
+  return { db, go: () => seed(db, { contentDir: types, fieldnotesDir: notesDir, publicDir: pub, collectionsFile: 'none' }) };
 }
