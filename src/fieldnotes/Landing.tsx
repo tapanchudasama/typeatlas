@@ -30,7 +30,7 @@ export function Landing({ current, hasArchive }: { current: Current; hasArchive:
           </section>
 
           <p className={css.issueLine}>
-            Issue {current.issue.number} · {current.issue.label} · {current.issue.count} {current.issue.count === 1 ? 'fieldnote' : 'fieldnotes'}
+            Issue {current.issue.number} · {current.issue.label}
           </p>
           {current.items.length > 0 && <Grid items={current.items} label={current.issue.label} />}
         </>

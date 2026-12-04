@@ -24,7 +24,8 @@ describe('Landing', () => {
   });
   it('names the issue in one plain line and has no filters', () => {
     render(<Landing current={current()} hasArchive />);
-    expect(screen.getByText('Issue 2 · January 2027 · 4 fieldnotes')).toBeInTheDocument();
+    expect(screen.getByText('Issue 2 · January 2027')).toBeInTheDocument();
+    expect(screen.queryByText(/fieldnotes$/)).toBeNull();
     expect(screen.queryByRole('navigation', { name: 'Categories' })).toBeNull();
     expect(screen.queryAllByRole('link').filter(a => (a.getAttribute('href') ?? '').includes('category='))).toEqual([]);
   });
