@@ -3,6 +3,7 @@ import type { TesterState } from '@/tester/urlState';
 import { Tester } from '@/tester/Tester';
 import { GlyphInspector } from '@/glyphs/GlyphInspector';
 import { PlateNav, Header, Story, Specimen, Characteristics, Specs, Usage, Related, GetIt } from './sections';
+import { Anatomy } from './Anatomy';
 import css from './plate.module.css';
 
 export function Plate({ view, tester }: { view: PlateView; tester: TesterState }) {
@@ -16,6 +17,7 @@ export function Plate({ view, tester }: { view: PlateView; tester: TesterState }
       <Header view={view} family={family} />
       <Story view={view} />
       <Specimen view={view} family={family} />
+      <Anatomy view={view} family={family} />
       <section id="test" className={css.block} aria-labelledby="test-h">
         <div className={css.label}><h2 id="test-h">Test</h2></div>
         <div className={css.stack}>

@@ -41,6 +41,22 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .rel h3 { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 8px; }
 .rel a { display: block; border-top: 1px solid var(--ink); padding: 10px 0; font-size: 40px; text-decoration: none; }
 .rel small { display: block; font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
+.anatomyGrid { display: grid; grid-template-columns: minmax(220px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.anatomyTitle { font: 300 clamp(36px, 4.5vw, 64px)/.95 var(--display); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.03em; margin-bottom: 20px; }
+.anatomyNotes div { border-top: 1px solid var(--ink); padding: 12px 0; }
+.anatomyNotes dt { font: 500 11px var(--mono); text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; }
+.anatomyNotes dd { font-size: 14px; line-height: 1.45; }
+.anatomyNotes a { font: 10px var(--mono); text-transform: uppercase; margin-left: 6px; }
+.anatomyGlyph { width: 100%; max-height: 80vh; display: block; }
+.anatomyGlyph line { stroke: var(--ink-2); stroke-width: 3; stroke-dasharray: 14 14; }
+.anatomyGlyph .lineLabel { font: 500 40px var(--mono); fill: var(--ink-2); }
+.anatomyGlyph .bigGlyph { fill: var(--ink); }
+.callout line { stroke: var(--terracotta); stroke-width: 3; stroke-dasharray: none; }
+.callout circle { fill: var(--paper); stroke: var(--terracotta); stroke-width: 3; }
+.callout .dot { fill: var(--terracotta); stroke: var(--paper); stroke-width: 3; }
+.callout .calloutLetter { font: 500 52px var(--mono); fill: var(--ink); stroke: none; }
+.marker { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border: 1px solid var(--terracotta); border-radius: 50%; margin-right: 8px; font: 500 10px var(--mono); }
+@media (max-width: 800px) { .anatomyGrid { grid-template-columns: minmax(0, 1fr); } }
 .pairs { grid-column: 1 / -1; }
 .similarRow { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding: 0; margin: 0 0 8px; }
 .rel .similarRow a { border-top: 1px solid var(--ink); padding: 12px 0; }

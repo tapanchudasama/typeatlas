@@ -3,25 +3,32 @@ import path from 'node:path';
 import { loadTypefaces } from '@/content/load';
 import { measureFont } from '@/fonts/measure';
 import type { Db } from './client';
-import { loadLetters } from '@/content/letter';
 import { loadFieldnotes } from '@/content/fieldnote';
 import { readImageSize } from '@/media/dimensions';
-import { fieldnotes, letters, typefaces } from './schema';
+import { fieldnotes, typefaces } from './schema';
 
-export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; lettersDir?: string; fieldnotesDir?: string } = {}) {
+export async function seed(db: Db, opts: { contentDir?: string; publicDir?: string; fieldnotesDir?: string } = {}) {
   const publicDir = opts.publicDir ?? 'public';
   const all = loadTypefaces(opts.contentDir);
-  const measuredBySlug = new Map<string, ReturnType<typeof measureFont>>();
   for (const c of all) {
     const licence = path.join(publicDir, c.licence.file);
     if (!existsSync(licence)) throw new Error(`${c.slug}: licence file not found at ${licence}`);
     const measured = measureFont(path.join(publicDir, c.fontFile));
+    if (c.anatomy) {
+      const glyph = measured.glyphs.find(g => g.char === c.anatomy!.glyph);
+      if (!glyph) throw new Error(`${c.slug}: anatomy glyph "${c.anatomy.glyph}" is not in the font`);
+      for (const n of c.anatomy.notes) {
+        // A callout point must lie on (or very near) the glyph: inside its advance box and between descender and ascender, +10%.
+        if (n.at && (n.at.x < -0.1 * glyph.advance || n.at.x > 1.1 * glyph.advance || n.at.y < 1.1 * measured.descender || n.at.y > 1.1 * measured.ascender)) {
+          throw new Error(`${c.slug}: anatomy callout "${n.term}" at (${n.at.x}, ${n.at.y}) is outside the glyph "${c.anatomy.glyph}"`);
+        }
+      }
+    }
     const roles = c.roles.map(r => r.role);
     if (measured.isMonospace && roles.some(r => r !== 'code')) throw new Error(`${c.slug}: a monospaced typeface may only be approved for code`);
     if (!measured.isMonospace && roles.includes('code')) throw new Error(`${c.slug}: only a monospaced typeface may be approved for code`);
     const row = { slug: c.slug, plateNumber: c.plateNumber, name: c.name, content: c, measured, updatedAt: new Date() };
     await db.insert(typefaces).values(row).onConflictDoUpdate({ target: typefaces.slug, set: row });
-    measuredBySlug.set(c.slug, measured);
   }
   const rolesBySlug = new Map(all.map(c => [c.slug, c.roles.map(r => r.role)]));
   for (const c of all) {
@@ -35,20 +42,6 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
       if (p.kind === 'code' && !lead.includes('text')) throw new Error(`${c.slug}: leads a code pairing but has no text role`);
       if (p.kind === 'code' && !partner.includes('code')) throw new Error(`${c.slug}: partner "${p.with}" has no code role`);
     }
-  }
-  for (const l of loadLetters(opts.lettersDir)) {
-    const m = measuredBySlug.get(l.typeface);
-    if (!m) throw new Error(`${l.slug}: unknown typeface "${l.typeface}"`);
-    const glyph = m.glyphs.find(g => g.char === l.glyph);
-    if (!glyph) throw new Error(`${l.slug}: glyph "${l.glyph}" is not in ${l.typeface}`);
-    for (const n of l.notes) {
-      // A callout point must lie on (or very near) the glyph: inside its advance box and between descender and ascender, +10%.
-      if (n.at && (n.at.x < -0.1 * glyph.advance || n.at.x > 1.1 * glyph.advance || n.at.y < 1.1 * m.descender || n.at.y > 1.1 * m.ascender)) {
-        throw new Error(`${l.slug}: callout "${n.term}" at (${n.at.x}, ${n.at.y}) is outside the glyph "${l.glyph}"`);
-      }
-    }
-    const row = { slug: l.slug, week: l.week, typeface: l.typeface, content: l };
-    await db.insert(letters).values(row).onConflictDoUpdate({ target: letters.slug, set: row });
   }
   const notes = loadFieldnotes(opts.fieldnotesDir);
   const slugs = new Set(notes.map(n => n.slug));

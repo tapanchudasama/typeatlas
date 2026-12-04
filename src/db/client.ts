@@ -23,12 +23,6 @@ export async function migrate(db: Db) {
     measured jsonb NOT NULL,
     updated_at timestamp NOT NULL DEFAULT now()
   )`);
-  await db.execute(sql`CREATE TABLE IF NOT EXISTS letters (
-    slug text PRIMARY KEY,
-    week text NOT NULL,
-    typeface text NOT NULL,
-    content jsonb NOT NULL
-  )`);
   await db.execute(sql`CREATE TABLE IF NOT EXISTS fieldnotes (
     slug text PRIMARY KEY,
     number integer NOT NULL UNIQUE,
@@ -40,7 +34,7 @@ export async function migrate(db: Db) {
   await db.execute(sql`DO $$ BEGIN
     IF EXISTS (SELECT FROM pg_roles WHERE rolname = 'app_reader') THEN
       GRANT USAGE ON SCHEMA public TO app_reader;
-      GRANT SELECT ON typefaces, letters, fieldnotes TO app_reader;
+      GRANT SELECT ON typefaces, fieldnotes TO app_reader;
     END IF;
   END $$`);
 }

@@ -29,7 +29,7 @@ _Avoid_: Vendor, publisher, brand
 ### Product surfaces
 
 **Explore**:
-The surface for discovering Typefaces by specimen, category, characteristic or Collection.
+One of the three destinations (Explore, Fieldnotes, Playground) and the homepage: discovering Typefaces through the Index, Collections and the A–Z Atlas.
 
 **Index**:
 The Characteristic-based lookup within Explore, where Typefaces are filtered by visual attributes.
@@ -51,14 +51,14 @@ _Avoid_: Edition, volume, week
 Every past Issue, newest first, on one page.
 
 **Playground**:
-The surface for testing catalogue Fonts with custom text, controls and realistic contexts. Only Fonts hosted by Typeatlas can be tested.
+The surface for testing Fonts with custom text, controls, comparison and realistic contexts. It uses catalogue Fonts, and a visitor's own font file can be previewed in the browser only; it is never uploaded.
 
-**Letter of the Week**:
-A weekly editorial feature on one glyph of one Typeface, annotated with its anatomy. It leads the homepage.
-_Avoid_: Specimen of the Week, featured font
+**Anatomy**:
+One glyph of a Typeface drawn large on its Typeface page, with its parts named, sourced and, where placed, called out on the outline. Formerly the homepage's Letter of the Week, which was retired.
+_Avoid_: Letter of the Week
 
 **Collection**:
-A saved or curated set of Typefaces or comparisons.
+A curated set of Typefaces inside Explore, built only from what the catalogue really holds. Not a separate section.
 
 ### Imagery
 

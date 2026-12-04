@@ -8,11 +8,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { '/typefaces/[slug]': ['./content/**/*', './public/fonts/**/*'] },
   // Font files are large and rarely change. Cache them for a week, then revalidate in the background,
   // so moving between pages does not re-check every font.
-  // Stories became Fieldnotes.
+  // Retired or alias URLs.
   async redirects() {
     return [
       { source: '/stories', destination: '/fieldnotes', permanent: true },
       { source: '/stories/:slug*', destination: '/fieldnotes', permanent: true },
+      // Explore is the homepage.
+      { source: '/explore', destination: '/', permanent: true },
     ];
   },
   async headers() {

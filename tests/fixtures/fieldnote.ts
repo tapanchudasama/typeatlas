@@ -28,11 +28,11 @@ export const note = (over: Record<string, unknown> = {}) => ({
 export async function project(notes: Record<string, unknown>[], images: Record<string, Buffer> = { 'fieldnotes/a-sign/1.png': png(400, 300) }, typefaces = ['fraunces', 'bitter']) {
   const root = mkdtempSync(path.join(tmpdir(), 'fn-'));
   const types = path.join(root, 'types'), notesDir = path.join(root, 'notes'), pub = path.join(root, 'public');
-  for (const d of [types, notesDir, pub, path.join(root, 'letters')]) mkdirSync(d, { recursive: true });
+  for (const d of [types, notesDir, pub]) mkdirSync(d, { recursive: true });
   symlinkSync(path.resolve('public/fonts'), path.join(pub, 'fonts'));
   for (const t of typefaces) writeFileSync(path.join(types, `${t}.yaml`), readTypeface(t).replace(/^pairings:[\s\S]*$/m, ''));
   for (const [rel, data] of Object.entries(images)) { mkdirSync(path.dirname(path.join(pub, rel)), { recursive: true }); writeFileSync(path.join(pub, rel), data); }
   for (const n of notes) writeFileSync(path.join(notesDir, `${n.slug}.yaml`), JSON.stringify(n));
   const db = createDb('memory://'); await migrate(db);
-  return { db, go: () => seed(db, { contentDir: types, lettersDir: path.join(root, 'letters'), fieldnotesDir: notesDir, publicDir: pub }) };
+  return { db, go: () => seed(db, { contentDir: types, fieldnotesDir: notesDir, publicDir: pub }) };
 }

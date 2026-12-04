@@ -55,7 +55,7 @@ describe('seed', () => {
     const run = (files: Record<string, string>) => {
       const dir = mkdtempSync(path.join(tmpdir(), 'ta-'));
       for (const [n, body] of Object.entries(files)) writeFileSync(path.join(dir, n), body);
-      return freshDb().then(db => seed(db, { contentDir: dir, lettersDir: mkdtempSync(path.join(tmpdir(), 'ta-l-')) }));
+      return freshDb().then(db => seed(db, { contentDir: dir, fieldnotesDir: mkdtempSync(path.join(tmpdir(), 'ta-f-')) }));
     };
     it('accepts a heading face led pairing with a text face', async () => {
       await expect(run({ 'p.yaml': read('playfair-display') + line('bitter'), 'b.yaml': read('bitter') })).resolves.toBe(2);

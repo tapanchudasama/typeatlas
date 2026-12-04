@@ -36,6 +36,18 @@ export const TypefaceContent = z.object({
     text: z.string().min(1), wght: z.number(), axes: z.record(z.string(), z.number()).default({}),
   })).min(1),
   getIt: z.object({ label: z.string().min(1), url: httpsUrl }),
+  // One glyph with its parts named and, optionally, placed: a point ON the glyph in font units (x from the
+  // glyph's left origin, y up from the baseline) and which side its label sits on. Each note is sourced.
+  anatomy: z.object({
+    glyph: z.string().refine(g => [...g].length === 1, 'exactly one character'),
+    title: z.string().min(1),
+    notes: z.array(z.object({
+      term: z.string().min(1), text: z.string().min(1),
+      at: z.object({ x: z.number(), y: z.number() }).optional(),
+      side: z.enum(['left', 'right']).default('right'),
+      sources,
+    })).min(1),
+  }).nullable().default(null),
   // Jobs this typeface is approved for. "sourced" needs a source; "inferred" is our own judgement from measurement.
   roles: z.array(z.object({
     role: z.enum(ROLES), basis: z.enum(['sourced', 'inferred']), sources: z.array(httpsUrl).default([]),

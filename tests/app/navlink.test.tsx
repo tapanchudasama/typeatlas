@@ -22,4 +22,12 @@ describe('NavLink', () => {
       cleanup();
     }
   });
+  it('treats Explore as current on the homepage and on typeface pages only', () => {
+    for (const [p, on] of [['/', true], ['/typefaces/fraunces', true], ['/fieldnotes', false]] as const) {
+      path = p; render(<NavLink href="/" also={['/typefaces']}>Explore</NavLink>);
+      const a = screen.getByRole('link', { name: 'Explore' });
+      if (on) expect(a, p).toHaveAttribute('aria-current', 'page'); else expect(a, p).not.toHaveAttribute('aria-current');
+      cleanup();
+    }
+  });
 });

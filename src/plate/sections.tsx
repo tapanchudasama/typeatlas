@@ -20,13 +20,13 @@ function Block({ id, title, aside, children }: { id: string; title: string; asid
   );
 }
 
-const SECTIONS = [['story', 'Story'], ['specimen', 'Specimen'], ['test', 'Test'], ['characteristics', 'Characteristics'], ['specs', 'Specs'], ['usage', 'Usage'], ['related', 'Related']] as const;
+const SECTIONS = [['story', 'Story'], ['specimen', 'Specimen'], ['anatomy', 'Anatomy'], ['test', 'Test'], ['characteristics', 'Characteristics'], ['specs', 'Specs'], ['usage', 'Usage'], ['related', 'Related']] as const;
 
 export function PlateNav({ view }: { view: PlateView }) {
   return (
     <nav className={css.platenav} aria-label="Plate sections">
       <span className={css.mono}>No. {pad(view.plateNumber)} — {view.name}</span>
-      <ul>{SECTIONS.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
+      <ul>{SECTIONS.filter(([id]) => id !== 'anatomy' || view.anatomy).map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}</ul>
       <a className={css.getit} href="#get">Get it ↗</a>
     </nav>
   );

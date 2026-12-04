@@ -26,6 +26,9 @@ export type PlateView = {
   specimenWords: TypefaceContentT['specimenWords']; getIt: TypefaceContentT['getIt'];
   usage: FnSummary[];   // fieldnotes that verifiably show this typeface
   roles: TypefaceContentT['roles'];
+  anatomy: (NonNullable<TypefaceContentT['anatomy']> & {
+    metrics: { unitsPerEm: number; ascender: number; descender: number; capHeight: number; xHeight: number; advance: number };
+  }) | null;
   pairings: PairingView[];
   similar: { slug: string; name: string; shared: string[]; fontUrl: string; wght: { min: number; max: number } | null }[];
 };
@@ -99,6 +102,12 @@ export async function getPlate(db: Db, slug: string, now = new Date()): Promise<
       return entries.filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(f => toSummary(f, ref(f.issue)));
     })(),
     roles: c.roles,
+    anatomy: (() => {
+      const g = c.anatomy && row.measured.glyphs.find(x => x.char === c.anatomy!.glyph);
+      if (!c.anatomy || !g) return null;
+      const m = row.measured;
+      return { ...c.anatomy, metrics: { unitsPerEm: m.unitsPerEm, ascender: m.ascender, descender: m.descender, capHeight: m.capHeight, xHeight: m.xHeight, advance: g.advance } };
+    })(),
     pairings: pairingsFor(row, others),
     similar,
   };
