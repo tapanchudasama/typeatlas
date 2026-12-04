@@ -89,7 +89,7 @@ describe('Entry', () => {
     render(<Entry view={v} />);
     expect(screen.queryByText(/Typeface not identified/)).toBeNull();
     expect(screen.getByRole('link', { name: /Open typeface/ })).toHaveAttribute('href', '/typefaces/fraunces');
-    expect(screen.getByRole('link', { name: /Test it/ })).toHaveAttribute('href', '/typefaces/fraunces#test');
+    expect(screen.getByRole('link', { name: /Try it in the Playground/ })).toHaveAttribute('href', '/playground?f=fraunces');
     expect(screen.getByRole('link', { name: 'Bitter' })).toHaveAttribute('href', '/typefaces/bitter');
     expect(screen.getByRole('link', { name: /Verified/ })).toHaveAttribute('href', 'https://example.org/v');
   });

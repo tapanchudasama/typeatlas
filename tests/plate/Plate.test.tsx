@@ -46,6 +46,10 @@ describe('Plate', () => {
     expect(within(usage).getByText(/Image: Jane Doe/)).toBeInTheDocument();
     expect(screen.queryByText('No verified Usage yet.')).toBeNull();
   });
+  it('opens the typeface in the Playground', () => {
+    show();
+    expect(screen.getByRole('link', { name: /Open in Playground/ })).toHaveAttribute('href', '/playground?f=fraunces');
+  });
   it('links out to get the font safely', () => {
     show();
     const a = screen.getByRole('link', { name: /Source on GitHub/ });

@@ -74,7 +74,7 @@ details.disclosure > summary { cursor: pointer; font: 26px var(--display); font-
 .pairMeta { font: 10px var(--mono); text-transform: uppercase; color: var(--ink-2); }
 .pairLink, .pairHere { display: inline-block; margin-top: 10px; font: 11px var(--mono); text-transform: uppercase; }
 .pairHere { color: var(--ink-2); }
-.rel a.pairLink { border-top: 0; padding: 0; font: 11px var(--mono); }
+.rel a.pairLink, .rel .pairBar a { display: inline; border-top: 0; padding: 0; font: 11px var(--mono); }
 .pairTogether { padding: 28px 16px 32px; max-width: 760px; }
 .pairTogether h4 { font-weight: 700; font-size: clamp(32px, 4.5vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 14px; }
 .pairTogether p { font-size: 18px; line-height: 1.55; max-width: 62ch; }

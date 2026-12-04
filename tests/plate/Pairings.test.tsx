@@ -40,6 +40,7 @@ describe('Pairings on the typeface page', () => {
     expect(within(card).getByText('This typeface')).toBeInTheDocument();
     expect(within(card).getByRole('link', { name: /Open typeface/ })).toHaveAttribute('href', '/typefaces/a');
     expect(within(card).queryByRole('button', { name: /swap/i })).toBeNull();
+    expect(within(card).getByRole('link', { name: /Compare in Playground/ })).toHaveAttribute('href', '/playground?f=fraunces,a&ctx=editorial');
   });
   it('shows a code sample in the code face for a code pairing', () => {
     show([pairing('mono', 7, { kind: 'code', sample: { heading: 'H', text: 'T', code: 'pnpm dev' } })]);

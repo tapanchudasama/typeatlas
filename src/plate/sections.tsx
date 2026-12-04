@@ -164,6 +164,7 @@ function PairingCard({ p, n, self }: { p: PairingView; n: number; self: string }
     <article className={css.pair} aria-label={`${p.main.name} with ${p.secondary.name}`}>
       <div className={css.pairBar}>
         <span>Pairing {n}</span>
+        <Link href={`/playground?f=${p.main.slug},${p.secondary.slug}&ctx=editorial`}>Compare in Playground →</Link>
       </div>
       <div className={css.pairRoles}>
         {faces.map(([f, role], i) => (

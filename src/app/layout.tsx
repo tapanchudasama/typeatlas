@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <nav aria-label="Main">
             <NavLink href="/" also={['/typefaces']}>Explore</NavLink>
             <NavLink href="/fieldnotes">Fieldnotes</NavLink>
+            <NavLink href="/playground">Playground</NavLink>
           </nav>
         </header>
         <main>{children}</main>

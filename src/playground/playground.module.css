@@ -1,0 +1,51 @@
+.pg { padding: 32px var(--m) 80px; }
+.head { display: grid; grid-template-columns: minmax(200px, 340px) minmax(0, 1fr); gap: 24px; align-items: end; padding-bottom: 20px; }
+.head h1 { font: 400 clamp(36px, 4.5vw, 56px)/1 var(--display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+.head p { font-size: 14px; color: var(--ink-2); max-width: 60ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: end; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.textCtl { display: grid; gap: 4px; font: 500 11px var(--mono); text-transform: uppercase; flex: 1 1 280px; }
+.textCtl textarea { font: 15px var(--ui); text-transform: none; border: 1px solid var(--ink); background: var(--paper); padding: 6px 8px; min-height: 2.4em; resize: vertical; }
+.contexts { display: flex; gap: 0; border: 1px solid var(--ink); }
+.contexts button, .actions button, .paneHead button, .glyphToggle { font: 11px var(--mono); text-transform: uppercase; border: 0; background: transparent; padding: 6px 10px; cursor: pointer; }
+.contexts button + button { border-left: 1px solid var(--ink); }
+.contexts button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.actions button { border: 1px solid var(--ink); }
+.add { display: flex; gap: 8px; align-items: center; font: 11px var(--mono); text-transform: uppercase; }
+.add select, .paneHead select { font: 13px var(--ui); border: 1px solid var(--ink); background: var(--paper); padding: 4px 6px; }
+.fileBtn { font: 11px var(--mono); text-transform: uppercase; border: 1px solid var(--ink); padding: 6px 10px; cursor: pointer; position: relative; }
+.fileBtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.fileBtn:focus-within { outline: 2px solid var(--cobalt); outline-offset: 2px; }
+.error { flex: 1 1 100%; font: 12px var(--mono); color: var(--terracotta-field); }
+.panes { display: grid; gap: 0; border-bottom: 1px solid var(--ink); }
+.pane { min-width: 0; padding: 14px 16px 20px; border-left: 1px solid var(--ink); }
+.pane:first-child { border-left: 0; padding-left: 0; }
+.paneHead { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; font: 11px var(--mono); text-transform: uppercase; }
+.paneHead button { border: 1px solid var(--ink); margin-left: auto; }
+.axes { display: flex; flex-wrap: wrap; gap: 12px 20px; padding: 12px 0; border-bottom: 1px solid rgba(21,19,15,.2); }
+.note { font: 11px var(--mono); color: var(--ink-2); }
+.free { padding: 20px 0; overflow-wrap: anywhere; }
+.editorial { padding: 20px 0; }
+.editorial h3 { font-weight: inherit; margin-bottom: 14px; overflow-wrap: anywhere; }
+.editorial p { font-size: 18px; max-width: 60ch; }
+.ui { margin: 20px 0; padding: 16px; border: 1px solid var(--ink); background: var(--paper); max-width: 420px; display: grid; gap: 12px; font-size: 15px; }
+.uiTitle { font-size: 22px; overflow-wrap: anywhere; }
+.uiLabel { display: grid; gap: 4px; font-size: 13px; }
+.uiInput { border: 1px solid var(--ink-2); padding: 8px 10px; font-size: 15px; color: var(--ink-2); }
+.uiButtons { display: flex; gap: 8px; justify-content: flex-end; }
+.uiButton { border: 1px solid var(--ink); padding: 8px 14px; font-size: 14px; }
+.uiPrimary { background: var(--ink); color: var(--paper); }
+.uiList { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.uiList li { border-top: 1px solid rgba(21,19,15,.2); padding: 8px 0; display: flex; justify-content: space-between; }
+.brand { margin: 20px 0; padding: 32px 20px; background: var(--ink); color: var(--paper); overflow: hidden; }
+.brand p { overflow-wrap: anywhere; }
+.brandSmall { margin-top: 18px; font-size: 13px; letter-spacing: .2em !important; }
+.glyphToggle { border: 1px solid var(--ink); margin-top: 8px; }
+.glyphToggle[aria-expanded=true] { background: var(--ink); color: var(--paper); }
+.glyphGrid { list-style: none; padding: 12px 0 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 4px; font-size: 32px; }
+.glyphGrid li { border: 1px solid rgba(21,19,15,.2); text-align: center; padding: 6px 0; }
+@media (max-width: 900px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .panes { grid-template-columns: minmax(0, 1fr) !important; }
+  .pane { border-left: 0; border-top: 1px solid var(--ink); padding-left: 0; }
+}

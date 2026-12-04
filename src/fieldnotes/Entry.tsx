@@ -69,7 +69,7 @@ export function Entry({ view }: { view: FnView }) {
               {!cat && <> This typeface is not in the Typeatlas catalogue, so there is no typeface page to open.</>}
             </p>
             {cat && (
-              <p className={css.typeLinks}><Link href={`/typefaces/${cat.slug}`}>Open typeface →</Link><Link href={`/typefaces/${cat.slug}#test`}>Test it →</Link></p>
+              <p className={css.typeLinks}><Link href={`/typefaces/${cat.slug}`}>Open typeface →</Link><Link href={`/playground?f=${cat.slug}`}>Try it in the Playground →</Link></p>
             )}
             {view.similar.length > 0 && (
               <p className={css.typeNote}>Similar in the catalogue: {view.similar.map((s, i) => <span key={s.slug}>{i > 0 && ', '}<Link href={`/typefaces/${s.slug}`}>{s.name}</Link></span>)}</p>

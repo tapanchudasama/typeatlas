@@ -19,7 +19,7 @@ export function Plate({ view, tester }: { view: PlateView; tester: TesterState }
       <Specimen view={view} family={family} />
       <Anatomy view={view} family={family} />
       <section id="test" className={css.block} aria-labelledby="test-h">
-        <div className={css.label}><h2 id="test-h">Test</h2></div>
+        <div className={css.label}><h2 id="test-h">Test</h2><p><a href={`/playground?f=${view.slug}`}>Open in Playground →</a></p></div>
         <div className={css.stack}>
           <Tester family={family} axes={view.measured.axes} features={view.measured.features} initialState={tester} syncUrl />
           <GlyphInspector family={family} measured={view.measured} />
