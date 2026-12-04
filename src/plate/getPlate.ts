@@ -2,7 +2,7 @@ import { asc, eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '@/db/client';
 import { collections as collectionsTable, fieldnotes, typefaces } from '@/db/schema';
 import { publicUrl } from '@/media/publicUrl';
-import { published, toSummary, type FnSummary } from '@/fieldnotes/summary';
+import { toSummary, type FnSummary } from '@/fieldnotes/summary';
 import { VOCAB, type TypefaceContentT } from '@/content/schema';
 import type { MeasuredFacts } from '@/fonts/measure';
 import { scorePairing, type Score } from '@/pairing/score';
@@ -72,7 +72,7 @@ function pairingsFor(self: Other, others: Other[]): PairingView[] {
     || partnerName(a).localeCompare(partnerName(b)));
 }
 
-export async function getPlate(db: Db, slug: string, now = new Date()): Promise<PlateView | null> {
+export async function getPlate(db: Db, slug: string): Promise<PlateView | null> {
   const [row] = await db.select().from(typefaces).where(eq(typefaces.slug, slug));
   if (!row) return null;
   // Other typefaces only need their content and summary facts, not their full glyph lists.
@@ -98,10 +98,7 @@ export async function getPlate(db: Db, slug: string, now = new Date()): Promise<
     credits: { designers: c.designers, foundry: c.foundry, released: c.released },
     story: c.story, tags: c.tags, measured: row.measured,
     specimenWords: c.specimenWords, getIt: c.getIt,
-    usage: (() => {
-      const { entries, ref } = published(notes, now);
-      return entries.filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(f => toSummary(f, ref(f.issue)));
-    })(),
+    usage: notes.filter(f => f.typography?.typeface === slug).sort((a, b) => b.number - a.number).map(toSummary),
     roles: c.roles,
     anatomy: (() => {
       const g = c.anatomy && row.measured.glyphs.find(x => x.char === c.anatomy!.glyph);

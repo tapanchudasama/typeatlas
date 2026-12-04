@@ -1,12 +1,11 @@
 slug: leytonstone
 number: 10
-issue: "2027-01"
 added: "2026-12-03"
 featured: false
 title: "Station sign, Leytonstone"
 category: signage-wayfinding
 application: "Enamel station sign"
-location: { place: "Leytonstone station", city: "London", country: null }
+location: { place: "Leytonstone station", city: "London", country: "England" }
 year: null
 designer: null
 images:

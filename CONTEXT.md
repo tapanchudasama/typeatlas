@@ -40,15 +40,8 @@ The A–Z directory of every Typeface, Designer and Foundry.
 _Avoid_: Catalogue, directory, list
 
 **Fieldnotes**:
-The visual record of typography found in the world, shown as photographs with credit and a short observation, published as monthly Issues. Replaces the earlier plan for long-form articles ("Stories").
+The visual record of typography found in the world, shown as photographs with credit and a short observation, on one continuous page, newest first. Replaces the earlier plan for long-form articles ("Stories").
 _Avoid_: Stories, articles, blog, gallery
-
-**Issue**:
-One month's set of Fieldnotes. It is shown on the Fieldnotes page from the 1st of its month until the next Issue comes out, then it moves to the Archive. Issues are numbered from the first.
-_Avoid_: Edition, volume, week
-
-**Archive** (of Fieldnotes):
-Every past Issue, newest first, on one page.
 
 **Playground**:
 The surface for testing Fonts with custom text, controls, comparison and realistic contexts. It uses catalogue Fonts, and a visitor's own font file can be previewed in the browser only; it is never uploaded.

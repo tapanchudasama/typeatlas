@@ -2,12 +2,10 @@ import Link from 'next/link';
 import { FieldImage } from './FieldImage';
 import { Credit } from './Credit';
 import { Grid, pad } from './Grid';
-import type { currentIssue } from './getFieldnotes';
+import type { FnSummary } from './summary';
 import css from './fieldnotes.module.css';
 
-type Current = Awaited<ReturnType<typeof currentIssue>>;
-
-export function Landing({ current, hasArchive }: { current: Current; hasArchive: boolean }) {
+export function Landing({ featured, items }: { featured: FnSummary | null; items: FnSummary[] }) {
   return (
     <>
       <header className={css.intro}>
@@ -16,27 +14,22 @@ export function Landing({ current, hasArchive }: { current: Current; hasArchive:
         <p className={css.sub}>A visual collection of type in its natural habitat: on streets, in publications, across identities and in everyday spaces.</p>
       </header>
 
-      {!current ? <section className={css.empty}><p>The first issue is on its way.</p></section> : (
+      {!featured ? <section className={css.empty}><p>No fieldnotes yet.</p></section> : (
         <>
           <section className={css.feature} aria-label="Featured fieldnote">
-            <FieldImage image={current.featured.image} title={current.featured.title} sizes="100vw" priority className={css.featureImg} />
-            <div className={css.featureCard}>
-              <p className={css.cap}><span>FN {pad(current.featured.number)}</span><span>{current.featured.categoryName}</span>{current.featured.where && <span>{current.featured.where}</span>}</p>
-              <h2>{current.featured.title}</h2>
-              <p>{current.featured.lead}</p>
-              <Link href={`/fieldnotes/${current.featured.slug}`}>View fieldnote →</Link>
+            <FieldImage image={featured.image} title={featured.title} sizes="100vw" priority className={css.featureImg} />
+            <div className={css.featureCaption}>
+              <p className={css.capLine}>FN {pad(featured.number)} / {featured.categoryName}</p>
+              {featured.where && <p className={css.capLine}>{featured.where}</p>}
+              <h2>{featured.title}</h2>
+              <p className={css.capLead}>{featured.lead}</p>
+              <Link href={`/fieldnotes/${featured.slug}`}>View fieldnote →</Link>
             </div>
-            <Credit image={current.featured.image} className={css.featureCredit} />
+            <Credit image={featured.image} className={css.featureCredit} />
           </section>
-
-          <p className={css.issueLine}>
-            Issue {current.issue.number} · {current.issue.label}
-          </p>
-          {current.items.length > 0 && <Grid items={current.items} label={current.issue.label} />}
+          {items.length > 0 && <Grid items={items} label="All fieldnotes" />}
         </>
       )}
-
-      {hasArchive && <p className={css.archiveLink}><Link href="/fieldnotes/archive">Archive: past issues →</Link></p>}
     </>
   );
 }

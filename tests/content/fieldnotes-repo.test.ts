@@ -3,7 +3,7 @@ import { migrate } from '@/db/client';
 import { createDb } from '@/db/local';
 import { seed } from '@/db/seed';
 import { loadFieldnotes } from '@/content/fieldnote';
-import { archive, currentIssue, getFieldnote } from '@/fieldnotes/getFieldnotes';
+import { getFieldnote, listFieldnotes } from '@/fieldnotes/getFieldnotes';
 import { getPlate } from '@/plate/getPlate';
 
 describe('published fieldnotes', () => {
@@ -13,8 +13,8 @@ describe('published fieldnotes', () => {
     await expect(seed(db)).resolves.toBeGreaterThanOrEqual(8);
     expect(all.length).toBeGreaterThanOrEqual(10);
   });
-  it('have at most one featured entry per issue, unique numbers and slugs', () => {
-    for (const m of new Set(all.map(f => f.issue))) expect(all.filter(f => f.issue === m && f.featured).length, m).toBeLessThanOrEqual(1);
+  it('have exactly one featured entry, unique numbers and slugs', () => {
+    expect(all.filter(f => f.featured)).toHaveLength(1);
     expect(new Set(all.map(f => f.number)).size).toBe(all.length);
     expect(new Set(all.map(f => f.slug)).size).toBe(all.length);
   });
@@ -24,20 +24,12 @@ describe('published fieldnotes', () => {
       if (f.typography) expect(f.typography.verification, f.slug).toMatch(/^https:\/\//);
     }
   });
-  it('launch as Issue 1 in December 2026, with Issue 2 hidden until January', async () => {
+  it('are all on the Fieldnotes page, led by Guimard, and each entry renders', async () => {
     const db = createDb('memory://'); await migrate(db); await seed(db);
-    const dec = new Date('2026-12-15T12:00:00Z'), jan = new Date('2027-01-01T00:00:00Z');
-    const now = (await currentIssue(db, dec))!;
-    expect(now.issue).toMatchObject({ number: 1, label: 'December 2026', count: 5 });
-    expect(now.featured.slug).toBe('guimard-metropolitain');
-    expect(await archive(db, dec)).toEqual([]);
-    expect(await getFieldnote(db, 'simpson-street', dec)).toBeNull();
-    for (const f of all.filter(f => f.issue === '2026-12')) expect(await getFieldnote(db, f.slug, dec), f.slug).not.toBeNull();
-
-    const later = (await currentIssue(db, jan))!;
-    expect(later.issue).toMatchObject({ number: 2, label: 'January 2027', count: 5 });
-    expect(later.featured.slug).toBe('simpson-street');
-    expect((await archive(db, jan)).map(i => i.number)).toEqual([1]);
-    expect((await getPlate(db, 'fraunces', jan))!.usage).toEqual([]);
+    const page = await listFieldnotes(db);
+    expect(page.featured!.slug).toBe('guimard-metropolitain');
+    expect(page.items.length + 1).toBe(all.length);
+    for (const f of all) expect(await getFieldnote(db, f.slug), f.slug).not.toBeNull();
+    expect((await getPlate(db, 'fraunces'))!.usage).toEqual([]);
   });
 });

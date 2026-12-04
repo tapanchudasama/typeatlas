@@ -47,9 +47,7 @@ export async function seed(db: Db, opts: { contentDir?: string; publicDir?: stri
   const notes = loadFieldnotes(opts.fieldnotesDir);
   const slugs = new Set(notes.map(n => n.slug));
   const numbers = new Set<number>();
-  for (const issue of new Set(notes.map(n => n.issue))) {
-    if (notes.filter(n => n.issue === issue && n.featured).length > 1) throw new Error(`issue ${issue}: only one fieldnote may be featured`);
-  }
+  if (notes.filter(n => n.featured).length > 1) throw new Error('only one fieldnote may be featured');
   for (const n of notes) {
     if (numbers.has(n.number)) throw new Error(`${n.slug}: fieldnote number ${n.number} is already used`);
     numbers.add(n.number);

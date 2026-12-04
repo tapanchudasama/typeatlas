@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { FieldImage } from './FieldImage';
 import { Credit } from './Credit';
+import { Inspect } from './Inspect';
 import { pad } from './Grid';
 import type { FnView } from './getFieldnotes';
 import css from './fieldnotes.module.css';
@@ -12,9 +13,8 @@ export function Entry({ view }: { view: FnView }) {
   const [main, ...more] = view.images;
   const t = view.typography;
   const cat = view.catalogue;
-  const issueName = `Issue ${view.issue.number} · ${view.issue.label}`;
   const details: [string, string][] = [
-    ['Issue', issueName],
+    ['Fieldnote', `No. ${pad(view.number)}`],
     ['Category', view.categoryName],
     ...(view.application ? [['Application', view.application] as [string, string]] : []),
     ...(view.where ? [['Location', view.where] as [string, string]] : []),
@@ -23,11 +23,9 @@ export function Entry({ view }: { view: FnView }) {
   ];
   return (
     <article>
-      <p className={css.crumb}>
-        <Link href="/fieldnotes">Fieldnotes</Link> / <Link href={view.issue.current ? '/fieldnotes' : `/fieldnotes/archive#issue-${view.issue.number}`}>{issueName}</Link> / FN {pad(view.number)}
-      </p>
+      <p className={css.crumb}><Link href="/fieldnotes">Fieldnotes</Link> / FN {pad(view.number)}</p>
       <figure className={css.hero}>
-        <FieldImage image={main} title={view.title} sizes="100vw" priority className={css.heroImg} />
+        <Inspect image={main} title={view.title} sizes="100vw" priority className={css.heroImg} credit={<Credit image={main} />} />
       </figure>
       <Credit image={main} className={css.heroCredit} />
 
@@ -49,7 +47,7 @@ export function Entry({ view }: { view: FnView }) {
         <section className={css.strip} aria-label="More photographs">
           {more.map((img, i) => (
             <figure key={img.url} className={i % 2 === 0 ? css.stripWide : css.stripTall}>
-              <FieldImage image={img} title={view.title} sizes="(max-width: 900px) 100vw, 60vw" />
+              <Inspect image={img} title={view.title} sizes="(max-width: 900px) 100vw, 60vw" credit={<Credit image={img} />} />
               <figcaption>{img.caption && <>{img.caption} · </>}<Credit image={img} className={css.inlineCredit} /></figcaption>
             </figure>
           ))}

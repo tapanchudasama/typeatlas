@@ -9,7 +9,7 @@ const credit = {
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', attribution: 'Jane Doe, CC BY-SA 4.0, via Wikimedia Commons',
 };
 const valid = {
-  slug: 'a-sign', number: 1, issue: '2026-12', added: '2026-12-03', title: 'A sign', category: 'signage-wayfinding',
+  slug: 'a-sign', number: 1, added: '2026-12-03', title: 'A sign', category: 'signage-wayfinding',
   images: [{ file: 'fieldnotes/a-sign/1.jpg', alt: 'A sign', width: 2000, height: 1500, credit }],
   observation: [{ text: 'The letters are wide.' }],
 };
@@ -23,8 +23,8 @@ describe('FieldnoteContent', () => {
     expect(f.featured).toBe(false);
     expect(f.related).toEqual([]);
   });
-  it('knows the six categories', () => {
-    expect(Object.keys(CATEGORIES)).toEqual(['signage-wayfinding', 'editorial-publishing', 'branding-packaging', 'food-hospitality-retail', 'digital-interfaces', 'posters-graphic-art']);
+  it('knows the seven categories', () => {
+    expect(Object.keys(CATEGORIES)).toEqual(['signage-wayfinding', 'editorial-publishing', 'branding-identity', 'products-packaging', 'food-hospitality', 'digital-interfaces', 'posters-graphic-art']);
     expect(() => FieldnoteContent.parse({ ...valid, category: 'memes' })).toThrow();
   });
   it('needs at least one image, and every image carries its credit', () => {
@@ -63,12 +63,7 @@ describe('FieldnoteContent', () => {
   });
 });
 
-describe('FieldnoteContent issue', () => {
-  it('needs a YYYY-MM issue month', () => {
-    for (const issue of ['2026-13', '2026-1', 'December', undefined]) {
-      expect(() => FieldnoteContent.parse({ ...valid, issue }), String(issue)).toThrow();
-    }
-  });
+describe('FieldnoteContent slug', () => {
   it('refuses the slug archive, which is the archive page', () => {
     expect(() => FieldnoteContent.parse({ ...valid, slug: 'archive' })).toThrow(/archive/);
   });

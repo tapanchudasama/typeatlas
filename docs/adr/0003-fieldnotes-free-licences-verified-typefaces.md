@@ -15,4 +15,4 @@ Two rules keep the archive credible.
 - The seed refuses an entry whose image is missing or whose size differs from the record, whose typeface is not in the catalogue, or whose related entry does not exist.
 - The old per-typeface `usage` field is removed. Fieldnotes are the only source of Usage.
 - `/stories` redirects to `/fieldnotes`.
-- Fieldnotes come out as monthly Issues. `/fieldnotes` shows the current Issue as one free-flowing page with no filters or paging; past Issues are on `/fieldnotes/archive`. A future Issue is hidden everywhere (its entries 404) until the 1st of its month, so the next Issue can be prepared in advance and appears without a redeploy.
+- Fieldnotes is one continuous archive on `/fieldnotes`, led by one featured entry, with no filters, issues or paging. (Monthly issues were tried and dropped.)

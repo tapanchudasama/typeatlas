@@ -39,7 +39,7 @@ It refuses unusable licences, downloads a rendition, reads the real pixel size a
 
 Follow the template in `docs/fieldnotes.md`. Notes:
 
-- `number` is the next free number. `issue: "YYYY-MM"` is the month it comes out in; it stays hidden until the 1st of that month. `featured: true` leads its issue, at most one per issue.
+- `number` is the next free number. `featured: true` leads the Fieldnotes page; at most one entry has it.
 - Fill `application`, `location`, `year`, `designer` only from the Commons description or another source; otherwise `null`. `year` and `designer` need a `source`.
 - Quote any URL that contains a comma.
 - `alt` says what the photo shows, for someone who can't see it.
@@ -68,4 +68,4 @@ For numbers about a font we host (rarely needed here), `scripts/measure.cjs` pri
 
 ### 6. Hand over
 
-Tell the user: the entries added and which issue they are in, each image's licence and photographer, which facts came from which source, anything left `null` or unidentified and why. Don't run `pnpm db:seed`, commit or push unless asked; seeding writes to the production database.
+Tell the user: the entries added, each image's licence and photographer, which facts came from which source, anything left `null` or unidentified and why. Don't run `pnpm db:seed`, commit or push unless asked; seeding writes to the production database.

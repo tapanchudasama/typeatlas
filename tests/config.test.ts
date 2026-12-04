@@ -15,5 +15,6 @@ describe('next.config redirects', () => {
     expect(rules).toContainEqual({ source: '/stories', destination: '/fieldnotes', permanent: true });
     expect(rules).toContainEqual({ source: '/stories/:slug*', destination: '/fieldnotes', permanent: true });
     expect(rules).toContainEqual({ source: '/explore', destination: '/', permanent: true });
+    expect(rules).toContainEqual({ source: '/fieldnotes/archive', destination: '/fieldnotes', permanent: true });
   });
 });

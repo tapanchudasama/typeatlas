@@ -7,8 +7,9 @@ import { VOCAB } from './schema';
 export const CATEGORIES = {
   'signage-wayfinding': 'Signage & Wayfinding',
   'editorial-publishing': 'Editorial & Publishing',
-  'branding-packaging': 'Branding & Packaging',
-  'food-hospitality-retail': 'Food, Hospitality & Retail',
+  'branding-identity': 'Branding & Identity',
+  'products-packaging': 'Products & Packaging',
+  'food-hospitality': 'Food & Hospitality',
   'digital-interfaces': 'Digital Interfaces',
   'posters-graphic-art': 'Posters & Graphic Art',
 } as const;
@@ -36,10 +37,8 @@ const Credit = z.object({
 export const FieldnoteContent = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/).refine(s => s !== 'archive', 'archive is the archive page, not a fieldnote'),
   number: z.number().int().positive(),
-  // The monthly issue it belongs to. It is published on the 1st of that month (UTC) and hidden until then.
-  issue: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'issue must be YYYY-MM'),
   added: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  featured: z.boolean().default(false),          // leads its issue; at most one per issue
+  featured: z.boolean().default(false),          // leads the Fieldnotes page; at most one
   title: text,
   category: z.enum(categoryKeys),
   application: text.nullable().default(null),

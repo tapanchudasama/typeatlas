@@ -19,7 +19,7 @@ export const credit = {
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', attribution: 'Jane Doe, CC BY-SA 4.0, via Wikimedia Commons',
 };
 export const note = (over: Record<string, unknown> = {}) => ({
-  slug: 'a-sign', number: 1, issue: '2026-12', added: '2026-12-03', title: 'A sign', category: 'signage-wayfinding', location: { city: 'London' },
+  slug: 'a-sign', number: 1, added: '2026-12-03', title: 'A sign', category: 'signage-wayfinding', location: { city: 'London' },
   images: [{ file: 'fieldnotes/a-sign/1.png', alt: 'A sign', width: 400, height: 300, credit }],
   observation: [{ text: 'The letters are wide.' }], ...over,
 });

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/stories', destination: '/fieldnotes', permanent: true },
       { source: '/stories/:slug*', destination: '/fieldnotes', permanent: true },
+      // Fieldnotes is one archive now; there are no separate issue pages.
+      { source: '/fieldnotes/archive', destination: '/fieldnotes', permanent: true },
       // Explore is the homepage.
       { source: '/explore', destination: '/', permanent: true },
     ];

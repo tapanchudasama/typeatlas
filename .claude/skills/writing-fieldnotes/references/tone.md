@@ -39,8 +39,9 @@ Same voice for every Fieldnote: a careful observer describing one photograph. Th
 
 - **Signage & Wayfinding**: how the letters read at distance and angle, spacing, how one system of letters does several jobs.
 - **Editorial & Publishing**: how the title or masthead sits with the image, the hierarchy of sizes, how many kinds of lettering share the page.
-- **Branding & Packaging**: how each name is lettered, colour against ground, how the brand name is weighted against the product.
-- **Food, Hospitality & Retail**: lettering on buildings and shopfronts, how it has aged, what has been added over it.
+- **Branding & Identity**: how each name is lettered, colour against ground, how the brand name is weighted against the product.
+- **Products & Packaging**: how lettering wraps a product, what is said first, how small type survives on a label.
+- **Food & Hospitality**: lettering on cafés, menus and food advertising, how it has aged, what has been added over it.
 - **Digital Interfaces**: hierarchy, size and spacing on screen; only with a screenshot we are free to publish.
 - **Posters & Graphic Art**: drawn lettering, how it shares the style of the image, the order a reader takes in the lines.
 

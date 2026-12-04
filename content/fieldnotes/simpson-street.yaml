@@ -1,12 +1,11 @@
 slug: simpson-street
 number: 6
-issue: "2027-01"
 added: "2026-12-03"
-featured: true
+featured: false
 title: "Station name, Simpson Street"
 category: signage-wayfinding
 application: "Platform sign"
-location: { place: "Simpson Street station", city: "New York", country: null }
+location: { place: "Simpson Street station", city: "New York", country: "United States" }
 year: null
 designer: null
 images:

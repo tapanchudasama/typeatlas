@@ -10,18 +10,13 @@ vi.mock('@/db/client', async importOriginal => {
 });
 
 import ListPage from '@/app/fieldnotes/(archive)/page';
-import ArchivePage from '@/app/fieldnotes/(archive)/archive/page';
 import EntryPage, { generateMetadata } from '@/app/fieldnotes/[slug]/page';
 
 describe('/fieldnotes routes', () => {
-  it('shows the current issue and knows there is no archive yet', async () => {
+  it('shows every fieldnote, led by the featured one', async () => {
     const el = await ListPage();
-    expect(el.props.current.featured.slug).toBe('a');
-    expect(el.props.hasArchive).toBe(false);
-  });
-  it('renders the archive', async () => {
-    const el = await ArchivePage();
-    expect(el.props.issues).toEqual([]);
+    expect(el.props.featured.slug).toBe('a');
+    expect(el.props.items).toEqual([]);
   });
   it('renders an entry and 404s an unknown one', async () => {
     const el = await EntryPage({ params: Promise.resolve({ slug: 'a' }) });
