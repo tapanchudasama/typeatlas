@@ -36,9 +36,7 @@ export function Landing({ current, hasArchive }: { current: Current; hasArchive:
         </>
       )}
 
-      <p className={css.archiveLink}>
-        {hasArchive ? <Link href="/fieldnotes/archive">Archive: past issues →</Link> : "A new issue comes out each month. Each month's issue moves to the archive when the next one arrives."}
-      </p>
+      {hasArchive && <p className={css.archiveLink}><Link href="/fieldnotes/archive">Archive: past issues →</Link></p>}
     </>
   );
 }

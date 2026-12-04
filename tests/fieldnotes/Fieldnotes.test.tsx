@@ -39,13 +39,13 @@ describe('Landing', () => {
     expect(first).toHaveTextContent('London');
     expect(screen.queryByRole('link', { name: /More fieldnotes/ })).toBeNull();
   });
-  it('links to the archive when there are past issues, and explains it when there are none', () => {
+  it('links to the archive when there are past issues, and says nothing when there are none', () => {
     render(<Landing current={current()} hasArchive />);
     expect(screen.getByRole('link', { name: /Archive: past issues/ })).toHaveAttribute('href', '/fieldnotes/archive');
     cleanup();
     render(<Landing current={current()} hasArchive={false} />);
     expect(screen.queryByRole('link', { name: /Archive/ })).toBeNull();
-    expect(screen.getByText(/moves to the archive when the next one arrives/)).toBeInTheDocument();
+    expect(screen.queryByText(/moves to the archive/)).toBeNull();
   });
   it('says so when no issue has come out yet', () => {
     render(<Landing current={null} hasArchive={false} />);
