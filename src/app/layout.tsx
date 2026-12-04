@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { NavLink } from './_nav/NavLink';
 import './fonts.css';
 import './globals.css';
 
@@ -15,7 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link className="logo" href="/">Typeatlas</Link>
           <nav aria-label="Main">
             {NAV.map(n => n === 'Fieldnotes'
-              ? <Link key={n} href="/fieldnotes">{n}</Link>
+              ? <NavLink key={n} href="/fieldnotes">{n}</NavLink>
               : <span key={n} aria-disabled="true" title="Not built yet">{n}</span>)}
           </nav>
         </header>
